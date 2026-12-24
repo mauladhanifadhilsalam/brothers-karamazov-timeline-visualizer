@@ -214,7 +214,7 @@
         const l = cue.lights[i];
         if (!l) { lights.C.value[i].w = 0; continue; }
         let k = l.k * up;
-        if (l.fade) { const [[a, x], [b, y]] = l.fade; k *= lerp(x, y, ease((time - a) / (b - a))); }
+        if (l.fade) { const f = l.fade; let i = 0; while (i < f.length - 2 && time > f[i + 1][0]) i++; const [a, x] = f[i], [b, y] = f[i + 1]; k *= lerp(x, y, ease((time - a) / (b - a))); }
         if (l.flicker && !still) k *= 1 + l.flicker * (Math.sin(t * 9.1 + i) * 0.5 + Math.sin(t * 17.3 + i * 2) * 0.3 + Math.sin(t * 3.7) * 0.4);
         lights.L.value[i].set(...l.at, l.reach); lights.C.value[i].set(...l.color, k);
       }

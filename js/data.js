@@ -63,9 +63,9 @@ const EVENTS = [
     reveal: 'He spent about half. The other 1,500 he sewed into a rag and has worn round his neck ever since, as the one thing that keeps him from being a thief. He confesses this only after his arrest (Book IX, ch. 7).' },
   { id: 'b13', era: 'back', when: '≈ a week before', title: 'Dmitri drags Captain Snegiryov by the beard', ref: 'IV.6–7', chap: 'A Laceration in the Cottage', place: 'Outside a tavern', chars: ['dm', 'il'], minor: ['Captain Snegiryov', 'the schoolboys'], w: 2, timing: 'inferred',
     text: 'In a rage over his money troubles, Dmitri drags the poor retired captain Snegiryov, who has acted as an agent in his father’s and Grushenka’s dealings, out of a tavern by his beard. The captain’s young son Ilyusha runs alongside, begging people to stop it. The schoolboys tease Ilyusha about “the wisp of tow” afterwards.' },
-  { id: 'b14', era: 'back', when: 'Shortly before', title: 'The envelope for “my angel”', ref: 'III.4', chap: 'The Confession of a Passionate Heart—In Anecdote', place: 'Fyodor’s bedroom', chars: ['fy', 'sm'], minor: [], w: 2, timing: 'inferred',
+  { id: 'b14', era: 'back', when: 'Shortly before', title: 'The envelope for “my angel”', ref: 'III.5', chap: 'The Confession of a Passionate Heart—“Heels Up”', place: 'Fyodor’s bedroom', chars: ['fy', 'sm'], minor: [], w: 2, timing: 'inferred',
     text: 'Fyodor puts 3,000 roubles in a large envelope, seals it, ties it with red tape and hides it behind the icons. Every night he waits for Grushenka. Only Smerdyakov knows the secret knocks that will mean she has come, and Dmitri frightens them out of him.',
-    quote: 'To my angel, Grushenka, when she will come to me.', cite: 'Written on the envelope (III.4)' },
+    quote: 'To my angel, Grushenka, when she will come to me.', cite: 'Written on the envelope (III.5)' },
 
   // ---- Day 1
   { id: 'd1a', era: 'd1', when: '11:30 a.m.', title: 'They arrive at the monastery', ref: 'II.1–4', chap: 'They Arrive at the Monastery', place: 'The monastery and hermitage', chars: ['fy', 'iv', 'al', 'zo'], minor: ['Miusov', 'Kalganov', 'the peasant women', 'Mme Khokhlakova', 'Lise'], w: 2, timing: 'stated',
@@ -258,8 +258,8 @@ const EVENTS = [
     quote: '“Hurrah for Karamazov!” Kolya shouted ecstatically.', cite: 'Epilogue, ch. 3' },
 
   // ---- The author's time (layer)
-  { id: 'f1', era: 'frame', layer: 'frame', when: 'May 1878', title: 'Dostoevsky’s son Alyosha dies', place: 'St Petersburg', chars: [], minor: ['Alexei Dostoevsky, aged three'], w: 2, timing: 'stated',
-    text: 'Dostoevsky’s youngest son, three-year-old Alexei (Alyosha), dies after an epileptic seizure. Dostoevsky had epilepsy too. The youngest Karamazov brother carries the boy’s name.' },
+  { id: 'f1', era: 'frame', layer: 'frame', when: 'May 1878', title: 'Dostoevsky’s son Alyosha dies', place: 'St Petersburg', chars: [], minor: ['Alexei Dostoevsky, aged two'], w: 2, timing: 'stated',
+    text: 'Dostoevsky’s youngest son Alexei (Alyosha), not yet three, dies after an epileptic seizure. Dostoevsky had epilepsy too. The youngest Karamazov brother carries the boy’s name.' },
   { id: 'f2', era: 'frame', layer: 'frame', when: 'June 1878', title: 'The journey to Optina', place: 'Optina Pustyn monastery', chars: [], minor: ['Vladimir Solovyov', 'the elder Amvrosy'], w: 2, timing: 'stated',
     text: 'Grieving, Dostoevsky travels to the Optina Pustyn monastery with the young philosopher Vladimir Solovyov and talks with the elder Amvrosy, one of the models for Zosima.' },
   { id: 'f3', era: 'frame', layer: 'frame', when: '1879–1880', title: 'Serialisation in The Russian Messenger', place: 'Moscow', chars: [], minor: ['Mikhail Katkov, editor'], w: 2, timing: 'stated',
@@ -271,9 +271,9 @@ const EVENTS = [
     text: 'Dostoevsky dies in St Petersburg on 9 February 1881 (28 January, Old Style), less than three months after the epilogue appeared. The preface had promised a second novel about Alyosha, set thirteen years later. It was never written.' },
 
   // ---- Stories told inside the novel (layer)
-  { id: 'x1', layer: 'emb', told: 'd2l', era: 'd2', when: 'Zosima’s boyhood', title: 'Markel', ref: 'VI.2', chap: 'The Duel', place: 'A provincial town in the north', chars: ['zo'], minor: ['Markel, his elder brother', 'their mother'], w: 2,
+  { id: 'x1', layer: 'emb', told: 'd2l', era: 'd2', when: 'Zosima’s boyhood', title: 'Markel', ref: 'VI.1', chap: 'Father Zossima and His Visitors', place: 'A provincial town in the north', chars: ['zo'], minor: ['Markel, his elder brother', 'their mother'], w: 2,
     text: 'Zosima’s elder brother Markel, a mocking freethinker, falls ill with consumption at seventeen. In his last weeks he turns joyful, asks the servants to forgive him, and tells their mother that each of us is guilty before everyone. Zosima, still a small boy, never forgets it.',
-    quote: 'every one of us has sinned against all men, and I more than any.', cite: 'Markel (VI.2)' },
+    quote: 'every one of us has sinned against all men, and I more than any.', cite: 'Markel (VI.1)' },
   { id: 'x2', layer: 'emb', told: 'd2l', era: 'd2', when: 'Zosima as a young officer', title: 'The duel', ref: 'VI.2', chap: 'The Duel', place: 'A garrison town', chars: ['zo'], minor: ['Afanasy, his orderly', 'his rival'], w: 2,
     text: 'As a young officer, the future Zosima picks a quarrel with a rival in love and challenges him. The night before the duel he strikes his orderly Afanasy in the face. At dawn, remembering Markel, he begs Afanasy’s forgiveness, lets his rival fire, throws his own pistol away, and leaves the army to become a monk.' },
   { id: 'x3', layer: 'emb', told: 'd2l', era: 'd2', when: 'Soon after', title: 'The mysterious visitor', ref: 'VI.2', chap: 'The Mysterious Visitor', place: 'The same town', chars: ['zo'], minor: ['Mikhail'], w: 1,

@@ -64,15 +64,18 @@ button:hover { color: var(--gold); }
 <script src="js/people.js"></script>
 <script src="js/people-2.js"></script>
 <script src="js/people-3.js"></script>
+<script src="js/people-4.js"></script>
 <script src="js/poses.js"></script>
 <script src="js/sets.js"></script>
 <script src="js/sets-1.js"></script>
 <script src="js/sets-2.js"></script>
 <script src="js/sets-3.js"></script>
+<script src="js/sets-4.js"></script>
 <script src="js/cues.js"></script>
 <script src="js/cues-1.js"></script>
 <script src="js/cues-2.js"></script>
 <script src="js/cues-3.js"></script>
+<script src="js/cues-4.js"></script>
 <script src="js/stage.js"></script>
 <script>
 {
@@ -80,16 +83,17 @@ button:hover { color: var(--gold); }
   const ERA = Object.fromEntries(KT.ERAS.map(e => [e.id, e])), HUE = { iv: '#3987e5', dm: '#d95926', al: '#199e70', zo: '#c98500', gr: '#d55181', sm: '#2f9a2f', ka: '#9085e9', fy: '#e66767', il: '#bdb5a7' };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   let at = Math.max(0, KT.PLATES.indexOf(location.hash.slice(1))), stage = null;
-  const ref = r => r.split(';')[0].replace(/^(\w+)\.(.+)$/, 'Book $1, chapter $2');
+  const ref = r => r.split(';')[0].replace(/^Ep\.(.+)$/, 'Epilogue, chapter $1').replace(/^([IVX]+)\.(.+)$/, 'Book $1, chapter $2');
+  const where = e => !e.ref ? 'A dated event in Dostoevsky’s life, outside the novel.' : e.layer === 'emb' ? `A story told inside the novel, in ${ref(e.ref)}.` : `${ref(e.ref)}. ${e.timing === 'stated' ? 'The text gives the time.' : 'The time is worked out from the order of events.'}`;
   function card(e) {
     const c = KT.CUES[e.id];
     $('card').innerHTML = `<button id="close" type="button">Close</button><p class="soft">${esc(ERA[e.era].name)}, ${esc(e.when)}</p><h2>${esc(e.title)}</h2>
-      <p class="soft">${esc(ref(e.ref))}. ${e.timing === 'stated' ? 'The text gives the hour.' : 'The hour is worked out from the order of events.'}</p>
+      <p class="soft">${esc(where(e))}</p>
       <p>${esc(e.text)}</p>${e.quote ? `<blockquote>${esc(e.quote)}<footer>${esc(e.cite)}</footer></blockquote>` : ''}
-      <h3>In this scene</h3><p class="who">${e.chars.map(i => `<span style="--c:${HUE[i]}">${esc(CH[i].name)}</span>`).join('')}</p>
-      <h3>Taken from the book</h3><ul>${c.book.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+      ${e.chars.length ? `<h3>In this scene</h3><p class="who">${e.chars.map(i => `<span style="--c:${HUE[i]}">${esc(CH[i].name)}</span>`).join('')}</p>` : ''}
+      <h3>${e.ref ? 'Taken from the book' : 'What is known'}</h3><ul>${c.book.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
       <h3>Invented for the stage</h3><p>${esc(c.ours)}</p>
-      <p class="soft">Quotations are from Constance Garnett’s 1912 translation.</p>`;
+      ${e.ref ? '<p class="soft">Quotations are from Constance Garnett’s 1912 translation.</p>' : ''}`;
   }
   let ahead = 0;
   const prepare = () => { if (!stage) return; if (stage.busy) return ahead = setTimeout(prepare, 400); stage.warm(KT.PLATES[(at + 1) % KT.PLATES.length]); }; // the next set waits in the wings
