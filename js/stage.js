@@ -95,8 +95,21 @@
     }
     for (const [k, z, self] of [['valance', 0.45, 0.2], ['apron', 0.5, 0.12]]) {
       const p = KT.THEATRE[k](), m = new THREE.Mesh(new THREE.PlaneGeometry(p.w, p.h), KT.plateMaterial(THREE, lights, p, { freq: 13, self, bump: 6, curve: 3 }));
-      m.position.set(p.x0 + p.w / 2, p.y0 + p.h / 2, 0); const n = new THREE.Group(); n.add(m); n.position.z = z; if (k === 'valance') n.scale.set(0.62, 0.62, 1); frame.add(n); FRAME_FLATS[k] = n;
+      m.position.set(p.x0 + p.w / 2, p.y0 + p.h / 2, 0); const n = new THREE.Group(); n.add(m); n.position.z = z; if (k === 'valance') { n.scale.set(0.62, 0.62, 1); for (const d of [-1, 1]) { const q = m.clone(); q.position.x += d * p.w; n.add(q); } } frame.add(n); FRAME_FLATS[k] = n;
     }
+
+    /* On a very wide screen the drapes close in, so the scenery always reaches them; beyond is the dark wall of the house. */
+    const HOUSE = 10.3, walls = [-1, 1].map(d => { const m = new THREE.Mesh(new THREE.PlaneGeometry(30, 60), new THREE.MeshBasicMaterial({ color: BLOCK })); m.position.z = 0.6; m.visible = false; frame.add(m); return { m, d }; });
+
+    /* ---------- the front curtain ---------- */
+    const veil = (() => { const p = KT.THEATRE.curtain(), m = new THREE.Mesh(new THREE.PlaneGeometry(p.w, p.h), KT.plateMaterial(THREE, lights, p, { freq: 13, self: 0.3, bump: 7, curve: 3, spot: '#a3262c', spotK: 0.62 })); m.position.z = 0.3; m.visible = false; frame.add(m); return { m, k: 0, to: 0 }; })(); // k: 0 up, 1 down
+    function stepVeil(dt) {
+      if (veil.k !== veil.to) { const d = dt / (veil.to ? 1.1 : 2.6); veil.k = veil.to > veil.k ? Math.min(veil.to, veil.k + d) : Math.max(veil.to, veil.k - d); }
+      veil.m.visible = veil.k > 0.001; if (!veil.m.visible) return;
+      const s = Math.max(1, view.h / 11.2, view.h * view.aspect / 25), up = 1 - ease(veil.k);
+      veil.m.scale.set(s, s, 1); veil.m.position.y = -view.h / 2 + 0.3 + 6 * s + up * (view.h + 1.5);
+    }
+    const drawCurtain = (down, instant = still) => { veil.to = down ? 1 : 0; if (instant) veil.k = veil.to; };
 
     /* ---------- strings: one per character, running the length of the novel ---------- */
     const strings = new THREE.Group(); scene.add(strings);
@@ -230,7 +243,7 @@
       const idle = Object.entries(puppets).filter(([, p]) => !actors.some(a => a.puppet === p)).sort((a, b) => a[1].used - b[1].used);
       for (const [k, p] of idle.slice(0, Math.max(0, idle.length - 14))) { scene.remove(p.group, p.shadow); p.shadow.geometry.dispose(); p.shadow.material.dispose(); p.dispose(); delete puppets[k]; }
     }
-    function show(id, { instant = still, at } = {}) {
+    function show(id, { instant = still || veil.k === 1, at = veil.k === 1 && !still ? 0 : undefined } = {}) { // behind the closed curtain the scene is simply set, ready to start
       const cue = KT.CUES[id]; if (!cue) return;
       const s = buildSet(cue);
       if (cur && cur !== s) { if (old) placeSet(old, 0, true); old = cur; setOut = 1; } else if (cur === s) old = null;
@@ -256,7 +269,9 @@
       frame.position.set(cx, base, 0); frame.scale.setScalar(zf);
       view.half = half; view.top = base + view.h / 2 * zf;
       const e = view.h / 2;
-      FRAME_FLATS.L.position.x = -e * view.aspect + (view.phone ? 0.1 : 1.55); FRAME_FLATS.R.position.x = e * view.aspect - (view.phone ? 0.1 : 1.55);
+      const wing = Math.min(e * view.aspect, HOUSE);
+      FRAME_FLATS.L.position.x = -wing + (view.phone ? 0.1 : 1.55); FRAME_FLATS.R.position.x = wing - (view.phone ? 0.1 : 1.55);
+      for (const w of walls) { w.m.visible = e * view.aspect > HOUSE; w.m.position.x = w.d * (HOUSE + 15.6); }
       FRAME_FLATS.L.position.y = FRAME_FLATS.R.position.y = e - 11.2; FRAME_FLATS.valance.position.y = e - 1.12; FRAME_FLATS.apron.position.y = -e + 0.2;
     }
     function resize() {
@@ -289,7 +304,8 @@
         if (old) { setOut = Math.max(0, setOut - dt / 0.95); placeSet(old, setOut, true); if (!setOut) old = null; }
         if (setIn < 1 && (!old || setOut < 0.45)) { setIn = Math.min(1, setIn + dt / 1.5); placeSet(cur, setIn); }
         if (setIn > 0.72 && lower < 1) lower = Math.min(1, lower + dt / 1.05);
-        if (lower >= 1) { state.run += dt; if (state.time < cue.length) state.time += dt; }
+        stepVeil(dt);
+        if (lower >= 1 && veil.k < 0.6 && !veil.to) { state.run += dt; if (state.time < cue.length) state.time += dt; }
         const up = 0.12 + 0.88 * ease(setIn * 1.5 - 0.5);
         frameCamera(cue, state.time); act(state.time, clock); light(cue, state.time, clock, up); moveFlats(cue, state.time, clock); stepSnow(cue, dt, clock);
         scene.updateMatrixWorld(); stepStrings(clock); stepThreads(cue, state.time, clock);
@@ -302,13 +318,13 @@
       requestAnimationFrame(loop);
       if (KT.paused || document.hidden) { prev = 0; return; }
       const gap = prev ? now - prev : 16; prev = now;
-      const rest = cur && !old && setIn >= 1 && lower >= 1 && state.time >= KT.CUES[state.id].length && !drag && Math.abs(look.tx + look.hx - look.yaw) < 0.002;
+      const rest = cur && !old && setIn >= 1 && lower >= 1 && veil.k === veil.to && (veil.to || state.time >= KT.CUES[state.id].length) && !drag && Math.abs(look.tx + look.hx - look.yaw) < 0.002;
       if (rest && (skip = !skip)) return;
       slow = slow * 0.95 + (gap > 26 && gap < 400 ? 1 : 0) * 0.05;
       if (slow > 0.7 && quality > 0.62) { quality *= 0.8; slow = 0; resize(); }
       tick(now);
     }
-    const stage = { show, replay, state, look, view, tick, lights, get busy() { return !!old || setIn < 1 || lower < 1; }, get frames() { return frames; }, get memory() { return { ...renderer.info.memory, sets: built.size, puppets: Object.keys(puppets).length }; }, warm: id => { const c = KT.CUES[id]; if (!c) return; buildSet(c); c.cast.forEach(q => { const p = callPuppet(q); p.group.visible = p.shadow.visible = actors.some(a => a.puppet === p); }); } };
+    const stage = { show, replay, curtain: drawCurtain, get covered() { return veil.k > 0; }, get done() { return !!cur && !stage.busy && veil.k === 0 && state.time >= KT.CUES[state.id].length; }, state, look, view, tick, lights, get busy() { return !!old || setIn < 1 || lower < 1; }, get frames() { return frames; }, get memory() { return { ...renderer.info.memory, sets: built.size, puppets: Object.keys(puppets).length }; }, warm: id => { const c = KT.CUES[id]; if (!c) return; buildSet(c); c.cast.forEach(q => { const p = callPuppet(q); p.group.visible = p.shadow.visible = actors.some(a => a.puppet === p); }); } };
     requestAnimationFrame(loop);
     onReady && onReady(stage);
     return stage;

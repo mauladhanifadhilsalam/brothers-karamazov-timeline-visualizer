@@ -309,5 +309,14 @@
   }
   function apron() { const p = new Plate(-12, -2.2, 24, 2.4, 82); p.piece(rect(-12, -0.12, 24, 0.3), { tone: 0.5, dir: 0, edge: 0.05 }); p.piece(rect(-12, -2.2, 24, 2.05), { tone: 0.1, dir: 0, edge: 0.04 }); return p; }
 
-  Object.assign(KT, { SETS: { cell, garden, cana }, THEATRE: { drape, valance, apron }, STARS, WIN, seeded, KIT: { open, boards, logs, leaf, branch, folds, icon, hangingLamp, chair, pot, floorPlate, floorGrass, flower } });
+  function curtain() { // the front curtain: heavy folds, a gold band and a fringe along the hem
+    const p = new Plate(-13, -6, 26, 12, 72), r = seeded(17);
+    p.piece(rect(-13, -6, 26, 12), { tone: 0.2, dir: 90, edge: 0.02 });
+    for (let x = -13.4; x < 13; ) { const w = 0.62 + r() * 0.55, a = r() * 0.1 - 0.05; p.piece(blob([[x, 6, 1], [x + w, 6, 1], [x + w * 1.02 + a, 0], [x + w * 1.1, -5.6, 1], [x - w * 0.08, -5.6, 1], [x + a, 0]]), { tone: 0.42 * (0.75 + r() * 0.5), dir: 90, puff: 0.42, edge: 0.045 }); x += w * 0.93; }
+    p.piece(rect(-13, -4.9, 26, 0.42), { tone: 0.95, dir: 0, puff: 0.16, edge: 0.05 });
+    for (let i = 0; i < 52; i++) p.cut(poly([[-12.95 + i * 0.5, -4.69], [-12.75 + i * 0.5, -4.55], [-12.55 + i * 0.5, -4.69], [-12.75 + i * 0.5, -4.83]]), { tone: 0 });
+    for (let i = 0; i < 130; i++) p.piece(blob([[-13 + i * 0.2, -5.45, 1], [-12.84 + i * 0.2, -5.45, 1], [-12.82 + i * 0.2, -5.95], [-13.02 + i * 0.2, -5.95]]), { tone: 0.9, dir: 90, edge: 0.02, puff: 0.05 });
+    return p;
+  }
+  Object.assign(KT, { SETS: { cell, garden, cana }, THEATRE: { drape, valance, apron, curtain }, STARS, WIN, seeded, KIT: { open, boards, logs, leaf, branch, folds, icon, hangingLamp, chair, pot, floorPlate, floorGrass, flower } });
 })();
