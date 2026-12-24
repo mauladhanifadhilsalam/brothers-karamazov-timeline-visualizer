@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karamazov paper theatre</title>
+<meta name="claude:search" content="A draft of an interactive paper theatre for The Brothers Karamazov, in the look of a black-and-white wood engraving. Jointed puppets on coloured strings act out three scenes from the novel among cut-out scenery. You step between scenes, watch the sets change, drag to look around, and open a card with the chapter, a quote and what the picture takes from the book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* One look in both themes: a black wood block, with a caption under the picture like a plate in an old book. */
+:root {
+  color-scheme: dark;
+  --block: #090809; --ink: #f3ecdb; --soft: #b9b09d; --rule: #3b362d; --gold: #efb75c;
+  --gl: max(20px, env(safe-area-inset-left, 0px)); --gr: max(20px, env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--block); color: var(--ink); font: 17px/1.5 "Old Standard TT", "Iowan Old Style", Georgia, serif; display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; }
+[hidden] { display: none !important; }
+#stage { position: relative; min-height: 0; overflow: hidden; }
+#stage canvas { display: block; }
+#stage p { position: absolute; inset: 40% 20px auto; text-align: center; color: var(--soft); margin: 0; }
+button { font: inherit; color: var(--ink); background: none; border: 0; cursor: pointer; min-height: 44px; padding: 0 14px; }
+button:hover { color: var(--gold); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.plate { display: grid; grid-template-columns: 1fr minmax(0, 660px) 1fr; gap: 6px 24px; align-items: center; padding-block: 12px calc(14px + env(safe-area-inset-bottom, 0px)); padding-left: var(--gl); padding-right: var(--gr); }
+.plate h1 { margin: 0; font-weight: 400; font-size: clamp(23px, 2.5vw, 32px); line-height: 1.1; text-align: center; text-wrap: balance; }
+.plate .line { margin: 5px 0 0; text-align: center; color: var(--soft); text-wrap: pretty; }
+.plate .acts { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 8px; margin-top: 2px; }
+.acts button { font-style: italic; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 5px; }
+.turn { font-size: 18px; text-align: left; line-height: 1.25; }
+.turn.next { justify-self: end; text-align: right; }
+.turn small { display: block; font-size: 15px; font-style: italic; color: var(--soft); }
+#card { position: fixed; inset: 0 0 0 auto; width: min(460px, 100%); overflow: auto; background: #131112; border-left: 1px solid var(--rule); padding: 18px 28px 32px; padding-top: calc(18px + env(safe-area-inset-top, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
+#card h2 { font-weight: 400; font-size: 28px; line-height: 1.12; margin: 6px 0 4px; text-wrap: balance; }
+#card h3 { font-weight: 700; font-size: 17px; margin: 22px 0 4px; }
+#card p { margin: 0 0 10px; } #card .soft { color: var(--soft); } #card blockquote { margin: 16px 0; font-style: italic; font-size: 20px; line-height: 1.4; }
+#card blockquote footer { font-style: normal; font-size: 15px; color: var(--soft); margin-top: 4px; }
+#card ul { margin: 0; padding-left: 18px; } #card li { margin-bottom: 6px; }
+#card .who { display: flex; flex-wrap: wrap; gap: 4px 16px; } #card .who span::before { content: ""; display: inline-block; width: 18px; height: 3px; margin-right: 7px; vertical-align: 4px; background: var(--c); }
+#close { float: right; margin-right: -14px; font-style: italic; }
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  body { grid-template-rows: minmax(0, 1.55fr) auto; }
+  .plate { grid-template-columns: 1fr 1fr; padding-top: 8px; } .plate .mid { grid-column: 1 / -1; order: -1; } .turn { font-size: 16px; padding: 0; }
+  .turn.next { padding: 0; }
+}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="The stage"><p id="wait">Setting the stage…</p></main>
+<section class="plate" aria-live="polite">
+  <button class="turn" id="prev" type="button"></button>
+  <div class="mid"><h1 id="title"></h1><p class="line" id="line"></p>
+    <div class="acts"><button id="again" type="button">Play it again</button><button id="read" type="button" aria-expanded="false" aria-controls="card">Read the scene</button></div></div>
+  <button class="turn next" id="next" type="button"></button>
+</section>
+<aside id="card" hidden aria-label="About this scene"></aside>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script src="js/data.js"></script>
+<script src="js/engrave.js"></script>
+<script src="js/puppets.js"></script>
+<script src="js/sets.js"></script>
+<script src="js/cues.js"></script>
+<script src="js/stage.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), EV = Object.fromEntries(KT.EVENTS.map(e => [e.id, e])), CH = Object.fromEntries(KT.CHARS.map(c => [c.id, c]));
+  const ERA = Object.fromEntries(KT.ERAS.map(e => [e.id, e])), HUE = { iv: '#3987e5', dm: '#d95926', al: '#199e70', zo: '#c98500', gr: '#d55181', sm: '#2f9a2f', ka: '#9085e9', fy: '#e66767', il: '#bdb5a7' };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  let at = Math.max(0, KT.PLATES.indexOf(location.hash.slice(1))), stage = null;
+  const ref = r => r.split(';')[0].replace(/^(\w+)\.(.+)$/, 'Book $1, chapter $2');
+  function card(e) {
+    const c = KT.CUES[e.id];
+    $('card').innerHTML = `<button id="close" type="button">Close</button><p class="soft">${esc(ERA[e.era].name)}, ${esc(e.when)}</p><h2>${esc(e.title)}</h2>
+      <p class="soft">${esc(ref(e.ref))}. ${e.timing === 'stated' ? 'The text gives the hour.' : 'The hour is worked out from the order of events.'}</p>
+      <p>${esc(e.text)}</p>${e.quote ? `<blockquote>${esc(e.quote)}<footer>${esc(e.cite)}</footer></blockquote>` : ''}
+      <h3>On stage</h3><p class="who">${e.chars.map(i => `<span style="--c:${HUE[i]}">${esc(CH[i].name)}</span>`).join('')}</p>
+      <h3>Taken from the book</h3><ul>${c.book.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+      <h3>Invented for the stage</h3><p>${esc(c.ours)}</p>
+      <p class="soft">Quotations are from Constance Garnett’s 1912 translation.</p>`;
+  }
+  function open(on) { $('card').hidden = !on; $('read').setAttribute('aria-expanded', on); if (on) $('close').focus(); else $('read').focus(); }
+  function go(i, o) {
+    const n = KT.PLATES.length; at = (i + n) % n;
+    const e = EV[KT.PLATES[at]], p = EV[KT.PLATES[(at + n - 1) % n]], q = EV[KT.PLATES[(at + 1) % n]];
+    $('title').textContent = e.title; $('line').textContent = KT.CUES[e.id].line;
+    $('prev').innerHTML = `<small>Previous</small>${esc(p.title.split(':')[0])}`; $('next').innerHTML = `<small>Next</small>${esc(q.title.split(':')[0])}`;
+    card(e); stage?.show(e.id, o); try { history.replaceState(null, '', '#' + e.id); } catch {}
+  }
+  $('prev').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1); $('again').onclick = () => stage?.replay();
+  $('read').onclick = () => open($('card').hidden); $('card').onclick = e => { if (e.target.id === 'close') open(false); };
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !$('card').hidden) open(false); if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowRight') go(at + 1); if (e.key === 'ArrowLeft') go(at - 1); });
+  addEventListener('hashchange', () => { const i = KT.PLATES.indexOf(location.hash.slice(1)); if (i >= 0 && i !== at) go(i); });
+  go(at);
+  import('three').then(THREE => {
+    stage = KT.boot(THREE, $('stage')); KT.stage = stage; $('wait').hidden = true; go(at);
+    let k = 0; const warm = () => { if (k >= KT.PLATES.length) return; if (stage.busy) return setTimeout(warm, 500); stage.warm(KT.PLATES[k++]); setTimeout(warm, 400); }; setTimeout(warm, 3500);
+  }).catch(err => { console.error(err); $('wait').hidden = false; $('wait').textContent = 'The stage could not open: this browser did not allow 3D graphics. The scenes can still be read below.'; });
+}
+</script>
+</body>
+</html>
