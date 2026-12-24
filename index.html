@@ -61,8 +61,12 @@ button:hover { color: var(--gold); }
 <script src="js/data.js"></script>
 <script src="js/engrave.js"></script>
 <script src="js/puppets.js"></script>
+<script src="js/people.js"></script>
+<script src="js/poses.js"></script>
 <script src="js/sets.js"></script>
+<script src="js/sets-1.js"></script>
 <script src="js/cues.js"></script>
+<script src="js/cues-1.js"></script>
 <script src="js/stage.js"></script>
 <script>
 {
@@ -76,18 +80,20 @@ button:hover { color: var(--gold); }
     $('card').innerHTML = `<button id="close" type="button">Close</button><p class="soft">${esc(ERA[e.era].name)}, ${esc(e.when)}</p><h2>${esc(e.title)}</h2>
       <p class="soft">${esc(ref(e.ref))}. ${e.timing === 'stated' ? 'The text gives the hour.' : 'The hour is worked out from the order of events.'}</p>
       <p>${esc(e.text)}</p>${e.quote ? `<blockquote>${esc(e.quote)}<footer>${esc(e.cite)}</footer></blockquote>` : ''}
-      <h3>On stage</h3><p class="who">${e.chars.map(i => `<span style="--c:${HUE[i]}">${esc(CH[i].name)}</span>`).join('')}</p>
+      <h3>In this scene</h3><p class="who">${e.chars.map(i => `<span style="--c:${HUE[i]}">${esc(CH[i].name)}</span>`).join('')}</p>
       <h3>Taken from the book</h3><ul>${c.book.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
       <h3>Invented for the stage</h3><p>${esc(c.ours)}</p>
       <p class="soft">Quotations are from Constance Garnett’s 1912 translation.</p>`;
   }
+  let ahead = 0;
+  const prepare = () => { if (!stage) return; if (stage.busy) return ahead = setTimeout(prepare, 400); stage.warm(KT.PLATES[(at + 1) % KT.PLATES.length]); }; // the next set waits in the wings
   function open(on) { $('card').hidden = !on; $('read').setAttribute('aria-expanded', on); if (on) $('close').focus(); else $('read').focus(); }
   function go(i, o) {
     const n = KT.PLATES.length; at = (i + n) % n;
     const e = EV[KT.PLATES[at]], p = EV[KT.PLATES[(at + n - 1) % n]], q = EV[KT.PLATES[(at + 1) % n]];
     $('title').textContent = e.title; $('line').textContent = KT.CUES[e.id].line;
     $('prev').innerHTML = `<small>Previous</small>${esc(p.title.split(':')[0])}`; $('next').innerHTML = `<small>Next</small>${esc(q.title.split(':')[0])}`;
-    card(e); stage?.show(e.id, o); try { history.replaceState(null, '', '#' + e.id); } catch {}
+    card(e); stage?.show(e.id, o); clearTimeout(ahead); ahead = setTimeout(prepare, 1500); try { history.replaceState(null, '', '#' + e.id); } catch {}
   }
   $('prev').onclick = () => go(at - 1); $('next').onclick = () => go(at + 1); $('again').onclick = () => stage?.replay();
   $('read').onclick = () => open($('card').hidden); $('card').onclick = e => { if (e.target.id === 'close') open(false); };
@@ -96,7 +102,6 @@ button:hover { color: var(--gold); }
   go(at);
   import('three').then(THREE => {
     stage = KT.boot(THREE, $('stage')); KT.stage = stage; $('wait').hidden = true; go(at);
-    let k = 0; const warm = () => { if (k >= KT.PLATES.length) return; if (stage.busy) return setTimeout(warm, 500); stage.warm(KT.PLATES[k++]); setTimeout(warm, 400); }; setTimeout(warm, 3500);
   }).catch(err => { console.error(err); $('wait').hidden = false; $('wait').textContent = 'The stage could not open: this browser did not allow 3D graphics. The scenes can still be read below.'; });
 }
 </script>

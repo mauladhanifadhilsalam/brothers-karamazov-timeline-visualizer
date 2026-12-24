@@ -26,20 +26,26 @@
       node.add(m);
       if (f.floor !== undefined) { m.rotation.x = -Math.PI / 2; m.position.set(p.x0 + p.w / 2, f.floor, z + p.h / 2); }
       else { const k = f.scale || 1; m.scale.setScalar(k); m.position.set((p.x0 + p.w / 2) * k + (f.shift || 0), (p.y0 + p.h / 2) * k, z); }
-      node.userData = { from: f.from, z };
+      node.userData = { from: f.from, z, id: f.id, drift: f.drift, jog: f.jog, mesh: m, home: m.position.clone(), plate: p };
       return node;
     }
-    const built = {};
-    function buildSet(name) {
-      if (built[name]) return built[name];
-      const def = KT.SETS[name](), group = new THREE.Group(), nodes = def.flats.map(flat);
+    const built = new Map(); // most recently used last
+    function dropSet(s) {
+      scene.remove(s.group);
+      s.group.traverse(o => { if (o.isMesh) { o.geometry.dispose(); o.material.uniforms.map.value.dispose(); o.material.dispose(); } });
+    }
+    function buildSet(cue) {
+      const name = cue.set + JSON.stringify(cue.with || 0);
+      if (built.has(name)) { const s = built.get(name); built.delete(name); built.set(name, s); return s; }
+      for (const [k, s] of built) { if (built.size < 5) break; if (s !== cur && s !== old) { built.delete(k); dropSet(s); } }
+      const def = KT.SETS[cue.set](cue.with || {}), group = new THREE.Group(), nodes = def.flats.map(flat);
       nodes.sort((a, b) => a.userData.z - b.userData.z);
       group.add(...nodes);
       const fl = new THREE.Mesh(new THREE.PlaneGeometry(def.floor.w, def.floor.h), KT.plateMaterial(THREE, lights, def.floor, { freq: 9, bump: 3, curve: 1.5 }));
       fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, -def.floor.h / 2 + 0.2);
       const floor = new THREE.Group(); floor.add(fl); floor.userData = { from: 'down', z: -20 }; nodes.unshift(floor); group.add(floor);
       group.visible = false; scene.add(group);
-      return built[name] = { group, nodes };
+      const s = { group, nodes }; built.set(name, s); return s;
     }
     const OFF = { up: [0, 15, 0], down: [0, -11, 0], left: [-27, 0, 0], right: [27, 0, 0] };
     function placeSet(s, t, out) { // t: 0 away, 1 home
@@ -49,6 +55,35 @@
         d.position.set(o[0] * (1 - k), o[1] * (1 - k), 0);
       });
       s.group.visible = t > 0.001;
+    }
+
+    const track = (keys, time) => { // [[seconds, {x, y, r}], ...]
+      if (time <= keys[0][0]) return keys[0][1];
+      for (let i = 1; i < keys.length; i++) if (time < keys[i][0]) { const k = ease((time - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])), a = keys[i - 1][1], b = keys[i][1], o = {}; for (const n of ['x', 'y', 'r']) o[n] = lerp(a[n] || 0, b[n] || 0, k); return o; }
+      return keys[keys.length - 1][1];
+    };
+    function moveFlats(cue, time, t) {
+      for (const n of cur.nodes) {
+        const u = n.userData; if (!u.mesh || !(u.drift || u.jog || (cue.moves && cue.moves[u.id]))) continue;
+        const m = cue.moves && cue.moves[u.id] ? track(cue.moves[u.id], time) : {}, go = still ? 0 : t;
+        let x = m.x || 0, y = m.y || 0, r = m.r || 0;
+        if (u.drift) x += ((go * u.drift.v) % u.drift.every + u.drift.every) % u.drift.every - u.drift.every;
+        if (u.jog) { const p = go * u.jog.rate + (u.jog.phase || 0); y += Math.abs(Math.sin(p)) * u.jog.up; r += Math.sin(p * 2) * (u.jog.tip || 0); }
+        u.mesh.position.set(u.home.x + x, u.home.y + y, u.home.z); u.mesh.rotation.z = r;
+      }
+    }
+
+    /* ---------- snow ---------- */
+    const SNOW = 520, snowPos = new Float32Array(SNOW * 3), snowV = new Float32Array(SNOW), rs = KT.seeded(99);
+    for (let i = 0; i < SNOW; i++) { snowPos.set([-15 + rs() * 30, rs() * 14, -10 + rs() * 10], i * 3); snowV[i] = 0.7 + rs() * 0.8; }
+    const snowGeo = new THREE.BufferGeometry(); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+    const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ size: 0.36, color: new THREE.Color().setRGB(0.95, 0.94, 0.9), map: (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.beginPath(); g.arc(16, 16, 14, 0, 7); g.fill(); return new THREE.CanvasTexture(c); })(), alphaTest: 0.5 }));
+    snow.frustumCulled = false; snow.visible = false; scene.add(snow);
+    function stepSnow(cue, dt, t) {
+      snow.visible = !!cue.snow && setIn > 0.5; if (!snow.visible || still) return;
+      const w = cue.snow === true ? 0.25 : cue.snow;
+      for (let i = 0; i < SNOW; i++) { let y = snowPos[i * 3 + 1] - snowV[i] * dt, x = snowPos[i * 3] - w * dt * (1 + snowV[i]) + Math.sin(t * 0.8 + i) * dt * 0.25; if (y < 0) { y += 14; } if (x < -15) x += 30; snowPos[i * 3] = x; snowPos[i * 3 + 1] = y; }
+      snowGeo.attributes.position.needsUpdate = true;
     }
 
     /* ---------- the frame: drapes, valance, apron ---------- */
@@ -140,13 +175,14 @@
     }
 
     /* ---------- acting ---------- */
-    const puppets = {}, actors = [];
+    const puppets = {}, actors = []; let calls = 0;
     const shadowTex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 32; const g = c.getContext('2d'); g.scale(1, 0.25); const q = g.createRadialGradient(64, 64, 4, 64, 64, 62); q.addColorStop(0, 'rgba(9,8,9,1)'); q.addColorStop(0.65, 'rgba(9,8,9,.85)'); q.addColorStop(1, 'rgba(9,8,9,0)'); g.fillStyle = q; g.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
     function callPuppet(c) {
       const p = puppets[c.who] ||= (() => {
-        const q = KT.buildPuppet(THREE, lights, c.who, { freq: 21 / Math.max(0.8, c.size * 0.78) });
+        const q = KT.buildPuppet(THREE, lights, c.who.split('#')[0], { freq: 21 / Math.max(0.8, c.size * 0.78) });
         q.shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.7), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })); q.shadow.rotation.x = -Math.PI / 2; scene.add(q.group, q.shadow); return q;
       })();
+      p.used = ++calls;
       return p;
     }
     function poseAt(play, time) {
@@ -158,12 +194,14 @@
     function act(time, t) {
       const drop = setIn < 1 || lower < 1 ? 1 - settle(lower) : 0;
       actors.forEach((a, i) => {
-        const [p, q, k] = poseAt(a.cue.play, time), hang = Math.min(1, drop * 1.6), idle = still ? 0 : 1;
+        const c = a.cue, lp = c.loop && !still && state.run > c.loop[1] ? c.loop[0] + (state.run - c.loop[0]) % (c.loop[1] - c.loop[0]) : time, [p, q, k] = poseAt(c.play, lp), hang = Math.min(1, drop * 1.6), idle = still ? 0 : 1;
         a.puppet.mix(p, q, k);
         if (hang > 0.001) { const n = a.puppet.now, m = {}; for (const j in LIMP) m[j] = lerp(n[j], LIMP[j] + Math.sin(t * 6 + i) * 8, hang); a.puppet.pose(m); }
-        else if (idle) a.puppet.pose({ lean: Math.sin(t * 1.1 + i * 2) * 0.35, head: a.puppet.now.head + Math.sin(t * 0.8 + i * 1.7) * 0.9 });
-        const c = a.cue, g = a.puppet.group, s = c.size;
-        g.position.set(c.x, (c.y || 0) + drop * 10.5, c.z); g.scale.set(s * (c.face || 1), s, s);
+        else if (idle) a.puppet.pose({ lean: a.puppet.now.lean + Math.sin(t * 1.1 + i * 2) * 0.35 * (c.still ? 0 : 1), head: a.puppet.now.head + Math.sin(t * 0.8 + i * 1.7) * 0.9 });
+        const g = a.puppet.group, s = c.size;
+        const bob = c.jog && !still ? Math.abs(Math.sin(t * c.jog.rate + (c.jog.phase || 0))) * c.jog.up : 0;
+        if (c.when) for (const part in c.when) { const n = a.puppet.nodes[part], [on, off] = c.when[part]; if (n) n.visible = time >= on && time < off; }
+        g.position.set(c.x, (c.y || 0) + bob + drop * 10.5, c.z); g.scale.set(s * (c.face || 1), s, s);
         g.visible = a.puppet.shadow.visible = lower > 0.001;
         const flatOut = Math.min(1, Math.max(0, -a.puppet.now.y / 160));
         a.puppet.shadow.position.set(c.x + a.puppet.now.x / 100 * s * (c.face || 1), (c.y || 0) + 0.035, c.z + 0.1); a.puppet.shadow.scale.set(s * (1 + flatOut * 1.1), s, 1);
@@ -183,30 +221,32 @@
     }
 
     /* ---------- running order ---------- */
-    const state = { id: null, time: 0, playing: false };
+    const state = { id: null, time: 0, run: 0, playing: false };
     let cur = null, old = null, setIn = 0, setOut = 1, lower = 0, clock = 0;
     function cast(cue) {
       for (const p of Object.values(puppets)) p.group.visible = p.shadow.visible = false;
       actors.length = 0;
-      for (const c of cue.cast) { const p = callPuppet(c); actors.push({ id: p.def.id, cue: c, puppet: p, on: true }); }
+      for (const c of cue.cast) { const p = callPuppet(c); for (const n in p.nodes) p.nodes[n].visible = true; actors.push({ id: p.def.id, cue: c, puppet: p, on: true }); }
+      const idle = Object.entries(puppets).filter(([, p]) => !actors.some(a => a.puppet === p)).sort((a, b) => a[1].used - b[1].used);
+      for (const [k, p] of idle.slice(0, Math.max(0, idle.length - 14))) { scene.remove(p.group, p.shadow); p.shadow.geometry.dispose(); p.shadow.material.dispose(); p.dispose(); delete puppets[k]; }
     }
     function show(id, { instant = still, at } = {}) {
       const cue = KT.CUES[id]; if (!cue) return;
-      const s = buildSet(cue.set);
+      const s = buildSet(cue);
       if (cur && cur !== s) { if (old) placeSet(old, 0, true); old = cur; setOut = 1; } else if (cur === s) old = null;
-      cur = s; state.id = id; state.time = 0; state.playing = true; setIn = lower = 0;
+      cur = s; state.id = id; state.time = state.run = 0; state.playing = true; setIn = lower = 0;
       cast(cue);
-      if (instant) { if (old) { placeSet(old, 0, true); old = null; } setIn = lower = 1; state.time = at ?? cue.length; STR.forEach(q => { q.amt = actors.some(a => a.id === q.id) ? 1 : 0; }); }
+      if (instant) { if (old) { placeSet(old, 0, true); old = null; } setIn = lower = 1; state.time = state.run = at ?? cue.length; STR.forEach(q => { q.amt = actors.some(a => a.id === q.id) ? 1 : 0; }); }
       placeSet(s, setIn);
     }
-    function replay() { state.time = 0; }
+    function replay() { state.time = state.run = 0; }
 
     /* ---------- camera ---------- */
     const look = { yaw: 0, pitch: 0, tx: 0, ty: 0, hx: 0, hy: 0, zoom: 1, tz: 1 };
     function frameCamera(cue, time) {
       const c = cue.cam, k = still ? 1 : ease((time - c.over[0]) / (c.over[1] - c.over[0]));
       const z = lerp(c.from[2], c.to[2], k) * look.zoom, d = view.h / 2 / Math.tan(Math.PI / 12) / z;
-      const cx = view.phone ? cue.phoneX : lerp(c.from[0], c.to[0], k), base = view.h > 9.8 ? -1.0 + view.h / 2 : lerp(c.from[1], c.to[1], k);
+      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), still ? 1e9 : time).x : cue.phoneX || 0) : lerp(c.from[0], c.to[0], k), base = view.h > 9.8 ? -1.0 + view.h / 2 : lerp(c.from[1], c.to[1], k);
       look.yaw += (look.tx + look.hx - look.yaw) * 0.08; look.pitch += (look.ty + look.hy - look.pitch) * 0.08; look.zoom += (look.tz - look.zoom) * 0.1;
       const T = [cx, base, -3.2], r = d + 3.2;
       camera.position.set(T[0] + Math.sin(look.yaw) * r, T[1] + Math.sin(look.pitch) * r, T[2] + Math.cos(look.yaw) * Math.cos(look.pitch) * r);
@@ -249,9 +289,9 @@
         if (old) { setOut = Math.max(0, setOut - dt / 0.95); placeSet(old, setOut, true); if (!setOut) old = null; }
         if (setIn < 1 && (!old || setOut < 0.45)) { setIn = Math.min(1, setIn + dt / 1.5); placeSet(cur, setIn); }
         if (setIn > 0.72 && lower < 1) lower = Math.min(1, lower + dt / 1.05);
-        if (lower >= 1 && state.time < cue.length) state.time += dt;
+        if (lower >= 1) { state.run += dt; if (state.time < cue.length) state.time += dt; }
         const up = 0.12 + 0.88 * ease(setIn * 1.5 - 0.5);
-        frameCamera(cue, state.time); act(state.time, clock); light(cue, state.time, clock, up);
+        frameCamera(cue, state.time); act(state.time, clock); light(cue, state.time, clock, up); moveFlats(cue, state.time, clock); stepSnow(cue, dt, clock);
         scene.updateMatrixWorld(); stepStrings(clock); stepThreads(cue, state.time, clock);
       }
       if (draw) { renderer.render(scene, camera); frames++; }
@@ -268,7 +308,7 @@
       if (slow > 0.7 && quality > 0.62) { quality *= 0.8; slow = 0; resize(); }
       tick(now);
     }
-    const stage = { show, replay, state, look, view, tick, lights, get busy() { return !!old || setIn < 1 || lower < 1; }, get frames() { return frames; }, warm: id => { const c = KT.CUES[id]; buildSet(c.set); c.cast.forEach(q => { const p = callPuppet(q); p.group.visible = p.shadow.visible = actors.some(a => a.puppet === p); }); } };
+    const stage = { show, replay, state, look, view, tick, lights, get busy() { return !!old || setIn < 1 || lower < 1; }, get frames() { return frames; }, get memory() { return { ...renderer.info.memory, sets: built.size, puppets: Object.keys(puppets).length }; }, warm: id => { const c = KT.CUES[id]; if (!c) return; buildSet(c); c.cast.forEach(q => { const p = callPuppet(q); p.group.visible = p.shadow.visible = actors.some(a => a.puppet === p); }); } };
     requestAnimationFrame(loop);
     onReady && onReady(stage);
     return stage;

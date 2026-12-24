@@ -258,7 +258,7 @@
     zosima: () => robeRig('zo', '#c98500', 'zosima', { stoop: 14, tone: 0.42, leg: 0.8, neckX: 8, wide: 9, w: 1 }),
   };
 
-  const REST = { x: 0, y: 0, lean: 0, torso: 0, head: 0, armF: 6, foreF: 12, armB: -4, foreB: 14, thF: 4, shF: -4, thB: -6, shB: 0, skU: 0, skL: 0 };
+  const REST = { x: 0, y: 0, lean: 0, torso: 0, head: 0, armF: 6, foreF: 12, armB: -4, foreB: 14, thF: 4, shF: -4, thB: -6, shB: 0, skU: 0, skL: 0, tails: 0, handF: 0, handB: 0 };
   const JOINT = { torso: 'torso', head: 'head', armF: 'armF', foreF: 'foreF', armB: 'armB', foreB: 'foreB', thF: 'thF', shF: 'shF', thB: 'thB', shB: 'shB', skU: 'skU', skL: 'skL', tails: 'tails', handF: 'handF', handB: 'handB' };
 
   const plateCache = new Map();
@@ -280,7 +280,7 @@
       m.position.z = d.z * 0.012; m.renderOrder = d.z;
       mats.push(mat);
       nodes[k].add(m); nodes[k].userData.mesh = m;
-      nodes[k].rotation.z = (d.rot || 0) * Math.PI / 180;
+      nodes[k].rotation.z = (d.rot || 0) * Math.PI / 180; if (d.scale) nodes[k].scale.setScalar(d.scale);
       const s = /^(th|sh|sk)/.test(k) ? def.leg : 1, a = d.at;
       nodes[k].position.set(a[0] / 100, a[1] / 100 * (d.on !== 'root' && /^(th|sh|sk)/.test(k) ? def.leg : 1), 0);
       if (s !== 1) m.scale.y = s;
@@ -296,10 +296,10 @@
         for (const j in JOINT) if (nodes[j] && now[j] !== undefined) nodes[j].rotation.z = now[j] * Math.PI / 180;
         return api;
       },
-      mix(a, b, t) { const o = {}; for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) { const u = a[k] ?? REST[k] ?? 0, v = b[k] ?? REST[k] ?? 0; o[k] = u + (v - u) * t; } return api.pose(o); },
+      mix(a, b, t) { const o = {}; for (const k in REST) { const u = a[k] ?? REST[k], v = b[k] ?? REST[k]; o[k] = u + (v - u) * t; } return api.pose(o); }, // every joint, every frame: nothing may carry over
       dispose() { mats.forEach(m => { m.uniforms.map.value.dispose(); m.dispose(); }); group.traverse(o => o.geometry && o.geometry.dispose()); },
     };
     return api.pose({});
   }
-  Object.assign(KT, { CAST, REST, buildPuppet: build });
+  Object.assign(KT, { CAST, REST, buildPuppet: build, RIG: { eye, HEADS, armPart, forePart, handPart, coatRig, robeRig, coatTorso, robeTorso, tails, robe } });
 })();
