@@ -59,20 +59,22 @@
     none: () => {},
   };
 
+  /* a child in profile: round forehead, button nose in front of everything, small chin set back */
+  const KIDFACE = (n, fat) => [[-14, -38], [-17, 0], [-32, 28], [-34, 58], [-20, 83], [8, 91], [30, 84], [40, 69], [41, 57], [37, 47], [40, 41], [42 + n, 37], [42 + n, 32], [39, 29.5], [41, 26], [38, 21.5, 1], [40, 17.5], [36, 13.5], [37, 7], [32, 0], [22 + fat * 0.3, -3 - fat * 0.3], [12, -10], [11, -38]];
   /* ---------- a face from numbers ---------- */
   function face(p, o = {}) {
-    const f = o.female, n = 41 + (o.nose ?? (f ? 8 : 12)), ny = o.ny ?? 33, hk = o.hook ?? 0, ch = 42 + (o.chin ?? (f ? -2 : 0)), fat = o.fat ?? 0, lip = o.lip ?? 0;
+    const kid = o.kid, f = o.female || kid, n = 41 + (o.nose ?? (f ? 8 : 12)), ny = o.ny ?? 33, hk = o.hook ?? 0, ch = 42 + (o.chin ?? (f ? -2 : 0)), fat = o.fat ?? 0, lip = o.lip ?? 0;
     const throat = fat ? [[36, -10 - fat * 0.3], [32 + fat * 0.2, -20 - fat * 0.5], [14, -26 - fat * 0.4], [11, -38]] : f ? [[20, -4], [11, -12], [12, -38]] : [[24, -7], [14, -12], [13, -38]];
-    p.piece(blob([[(f ? -15 : -20) - fat * 0.3, -38], [(f ? -18 : -22) - fat * 0.3, 0], [-33, 30], [-34, 58], [-20, 82], [6, 90], [28, 82], [38, 67], [40 + (o.brow ?? 0), 57, f ? 0 : 1], [37, 50],
+    p.piece(blob(kid ? KIDFACE(o.nose ?? 5, fat) : [[(f ? -15 : -20) - fat * 0.3, -38], [(f ? -18 : -22) - fat * 0.3, 0], [-33, 30], [-34, 58], [-20, 82], [6, 90], [28, 82], [38, 67], [40 + (o.brow ?? 0), 57, f ? 0 : 1], [37, 50],
       [(37 + n) / 2 + hk * 7, (50 + ny) / 2 + 1 + hk * 6], [n, ny - hk * 5, 1], [43, ny - 5 - hk * 2], [46 + (f ? 1 : 0), 23], [42, 18.5, 1], [46 + lip, 13], [41, 8], [ch, 0], [ch - 7, -8], ...throat]),
       { tone: o.tone ?? 0.95, dir: 22, puff: 19, edge: 2, folds: g => { g.fillStyle = K; if (o.gaunt) g.fill(oval(20, 22, 9, 14)); g.fill(oval(29, 51, 8, 4)); g.fillStyle = W; g.fill(oval(23, 34, 11, 9 + fat * 0.3)); if (fat) g.fill(oval(24, -12, 12, 9)); } });
     eye(p, 29, 51, o.eye ?? (f ? 1.2 : 1), o.lid ?? 0);
-    if (f) for (const [a, b] of [[37, 57], [34, 58.5], [30, 59]]) p.line(open([[a - 1, 54], [a + 1.5, b]]), 1.1);
+    if (f && !kid) for (const [a, b] of [[37, 57], [34, 58.5], [30, 59]]) p.line(open([[a - 1, 54], [a + 1.5, b]]), 1.1);
     const by = o.browY ?? 62, bt = o.browTone ?? 0.08, bw = o.browW ?? (f ? 2.6 : 4);
     p.line(open([[17, by - 4 + (o.frown ? 4 : 0)], [28, by], [40, by - 4 - (o.frown ? 5 : 0)]]), bw, bt, 10);
-    p.cut(oval(n - 5, ny - 1.5, 2.2, 1.4), { tone: 0 });
-    const sm = o.smile ?? 0; p.line(open([[43, 18], [36, 17.5 + sm * 1.5], [31, 18 + sm * 4]]), f ? 1.7 : 2);
-    if (f) { p.cut(blob([[47, 22], [42, 23], [37, 19], [42, 18.5]]), { tone: 0.25 }); p.cut(blob([[47 + lip, 13], [42, 10.5], [37, 17], [42, 17.5]]), { tone: 0.25 }); }
+    if (kid) p.cut(oval(42 + (o.nose ?? 5) * 0.4, 32.5, 1.8, 1.2), { tone: 0 }); else p.cut(oval(n - 5, ny - 1.5, 2.2, 1.4), { tone: 0 });
+    const sm = o.smile ?? 0, my = kid ? 21 : 18, mx = kid ? -2 : 0; p.line(open([[43 + mx, my], [36 + mx, my - 0.5 - sm * 0.5], [31 + mx, my + sm * 4]]), f ? 1.7 : 2);
+    if (f && !kid) { p.cut(blob([[47, 22], [42, 23], [37, 19], [42, 18.5]]), { tone: 0.25 }); p.cut(blob([[47 + lip, 13], [42, 10.5], [37, 17], [42, 17.5]]), { tone: 0.25 }); }
     if (o.old) { for (const k of [0, 5, 10]) p.line(open([[13, 68 + k * 0.7], [24, 71 + k * 0.6], [35, 66 + k * 0.6]]), 1.1); p.line(open([[37, 32], [29, 22], [27, 12]]), 1.5); for (const y of [54, 50, 46]) p.line(open([[18, y], [9, y + (y - 50) * 0.7]]), 1); p.line(open([[21, 45], [29, 42], [37, 45]]), 1.3); }
     if (o.scar) p.line(open([[8, 40], [22, 30]]), 1.4);
     (HAIR[o.hair || 'short'])(p, o.hairTone);
@@ -237,5 +239,5 @@
     p.cut(oval(34, 68, 7.5), { tone: 1 }); p.cut(oval(35.5, 68, 4.4), { tone: 0.01 }); p.cut(oval(37, 70, 1.5), { tone: 1 });
     p.line(open([[80, 26], [62, 14], [44, 14]]), 3); for (const x of [56, 63, 70]) p.cut(poly([[x, 16], [x + 5, 17], [x + 2.5, 9]]), { tone: 1 });
   }
-  Object.assign(KT, { makeHead: head, womanRig, peasant, gentleman, monkRig: monk, held, heldB });
+  Object.assign(KT, { makeHead: head, womanRig, peasant, gentleman, monkRig: monk, held, heldB, BIGHEAD });
 })();

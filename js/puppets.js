@@ -232,7 +232,7 @@
       torso: { ...robeTorso(o), on: 'root', at: [0, 0], z: 1, spot: o.torsoSpot },
       armF: { ...armPart({ tone: o.tone ?? 0.5, w: 17 }), on: 'torso', at: [-8, 98], z: 3 },
       foreF: { ...forePart({ tone: o.tone ?? 0.5, wide: o.wide ?? 6, cuff: false }), on: 'armF', at: [0, -74], z: 3.4 },
-      handF: { ...handPart(), on: 'foreF', at: [0, -64], z: 3.2 },
+      handF: { ...handPart(), on: 'foreF', at: [0, -64], z: 3.2 }, ...(o.props || {}),
     },
   });
   /* "his new striped-silk dressing-gown ... and a silk cord with tassels round the waist" */

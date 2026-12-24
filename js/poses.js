@@ -32,7 +32,7 @@
     walkA: { thF: 24, shF: -8, thB: -20, shB: -22, skU: 9, skL: -10, armF: -18, foreF: 16, armB: 22, foreB: 22, torso: -4 },
     walkB: { thF: -18, shF: -24, thB: 24, shB: -8, skU: -4, skL: -4, armF: 22, foreF: 20, armB: -18, foreB: 14, torso: -4 },
     stride: { thF: 34, shF: -10, thB: -28, shB: -20, skU: 12, skL: -14, torso: -8, armF: 26, foreF: 40, armB: -22, foreB: 26 },
-    sit: { y: -96, thF: 86, shF: -86, thB: 80, shB: -80, tails: 40, skU: 82, skL: -84, torso: 3, armF: 26, foreF: 50, armB: 20, foreB: 48 },
+    sit: { y: -96, thF: 86, shF: -86, thB: 80, shB: -80, tails: 66, skU: 82, skL: -84, torso: 3, armF: 26, foreF: 50, armB: 20, foreB: 48 },
     kneel: { y: -98, thF: 8, shF: -98, thB: 2, shB: -92, skU: 8, skL: -98, tails: 4 },
     kneelLow: { y: -92, torso: -101, head: -6, skU: 40, skL: -128, thF: 40, shF: -130, thB: 36, shB: -126, tails: 30, armF: 78, foreF: 96, armB: 70, foreB: 100 },
     astride: { thF: 30, shF: -30, thB: 40, shB: -70, tails: 22 },
