@@ -246,7 +246,7 @@
     function frameCamera(cue, time) {
       const c = cue.cam, k = still ? 1 : ease((time - c.over[0]) / (c.over[1] - c.over[0]));
       const z = lerp(c.from[2], c.to[2], k) * look.zoom, d = view.h / 2 / Math.tan(Math.PI / 12) / z;
-      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), still ? 1e9 : time).x : cue.phoneX || 0) : lerp(c.from[0], c.to[0], k), base = view.h > 9.8 ? -1.0 + view.h / 2 : lerp(c.from[1], c.to[1], k);
+      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), still ? 1e9 : time).x : cue.phoneX || 0) : lerp(c.from[0], c.to[0], k), base = view.h > 9.8 ? -1.0 + view.h / 2 / z : lerp(c.from[1], c.to[1], k);
       look.yaw += (look.tx + look.hx - look.yaw) * 0.08; look.pitch += (look.ty + look.hy - look.pitch) * 0.08; look.zoom += (look.tz - look.zoom) * 0.1;
       const T = [cx, base, -3.2], r = d + 3.2;
       camera.position.set(T[0] + Math.sin(look.yaw) * r, T[1] + Math.sin(look.pitch) * r, T[2] + Math.cos(look.yaw) * Math.cos(look.pitch) * r);

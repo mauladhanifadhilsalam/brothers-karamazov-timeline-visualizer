@@ -141,10 +141,10 @@
   }
   /* Katerina's drawing-room: "vases and lamps on the tables, masses of flowers, and even an aquarium in the window",
      a silk mantle on the sofa, "two unfinished cups of chocolate" (III.10) */
-  function katroom() {
+  function katroom({ night = true, candle = true, drawn = false } = {}) {
     const f = [];
-    f.push(put(-6.9, FULL, p => { paper(p, -13, 0, 26, 12.4, { tone: 0.5, motif: 'flower', dado: 1.3, step: 1.0 }); window_(p, 4.0, 2.6, 3.7, 5.4, { night: true, panes: [3, 3], drapes: 0.9 }); picture(p, -7.4, 4.8, 2.4, 1.8, 0); picture(p, -4.3, 5.2, 1.3, 1.6, 1); p.piece(rect(-2.3, 0, 3.4, 7.0), { tone: 0.06, edge: 0.06 }); }));
-    f.push(put(-6.5, [-3.6, 0, 6.2, 8.6], p => { p.piece(rect(-3.1, 7.3, 5.0, 0.22), { tone: 1, dir: 0, puff: 0.08, edge: 0.05 }); folds(p, -2.9, -1.3, 0.05, 7.3, 5, { tone: 0.62, sway: -0.5 }); folds(p, 0.1, 1.7, 0.05, 7.3, 5, { tone: 0.62, sway: 0.5, r: seeded(12) }); }));
+    f.push(put(-6.9, FULL, p => { paper(p, -13, 0, 26, 12.4, { tone: 0.5, motif: 'flower', dado: 1.3, step: 1.0 }); window_(p, 4.0, 2.6, 3.7, 5.4, { night, panes: [3, 3], drapes: 0.9 }); picture(p, -7.4, 4.8, 2.4, 1.8, 0); picture(p, -4.3, 5.2, 1.3, 1.6, 1); p.piece(rect(-2.3, 0, 3.4, 7.0), { tone: 0.06, edge: 0.06 }); }));
+    f.push(put(-6.5, [-3.6, 0, 6.2, 8.6], p => { p.piece(rect(-3.1, 7.3, 5.0, 0.22), { tone: 1, dir: 0, puff: 0.08, edge: 0.05 }); folds(p, -2.9, drawn ? -2.1 : -1.3, 0.05, 7.3, drawn ? 3 : 5, { tone: 0.62, sway: drawn ? -0.2 : -0.5 }); folds(p, drawn ? 1.2 : 0.1, drawn ? 1.9 : 1.7, 0.05, 7.3, drawn ? 3 : 5, { tone: 0.62, sway: drawn ? 0.2 : 0.5, r: seeded(12) }); }));
     f.push(put(-6.0, [3.7, 0, 4.4, 5.2], p => { p.piece(rect(4.1, 0, 3.5, 2.3), { tone: 0.55, dir: 90, puff: 0.1, edge: 0.05 }); p.piece(rect(3.95, 2.25, 3.8, 0.2), { tone: 1, dir: 0, edge: 0.05 }); }));
     f.push(put(-5.95, [3.9, 2.3, 4, 2.6], p => { // the aquarium
       p.piece(rect(4.2, 2.45, 3.3, 2.1), { tone: 0.62, dir: 0, edge: 0.07 }); p.line(open([[4.25, 4.25], [5.3, 4.32], [6.4, 4.22], [7.45, 4.3]]), 0.06, 1, 0);
@@ -152,7 +152,7 @@
       const r = seeded(6); for (const x of [4.5, 4.75, 7.0, 7.2]) p.line(open([[x, 2.5], [x + 0.1, 2.9], [x - 0.08, 3.3], [x + 0.05, 3.6 + r() * 0.3]]), 0.07, 0.95, 90);
     }, { self: 0.5, spot: '#a9d8d0', spotK: 0.5 }));
     f.push(put(-4.8, [-9.2, 0, 7.4, 3.6], p => { sofa(p, -8.4, 0, 5.2, { tone: 0.66 }); p.piece(blob([[-5.6, 1.2], [-5.9, 2.4], [-5.2, 3.0], [-4.2, 2.8], [-3.5, 1.9], [-3.3, 0.6], [-4.0, 0.2, 1], [-4.6, 0.9]]), { tone: 0.24, dir: 70, puff: 0.3, edge: 0.06 }); }, { from: 'left' }));
-    f.push(put(-2.6, [-7.9, 0, 4.4, 4.4], p => { table(p, -5.7, 0, 2.8, 1.7, { tone: 0.9 }); cup(p, -6.5, 1.78, 1.1); cup(p, -5.0, 1.78, 1.1); p.piece(blob([[-6.1, 1.78, 1], [-6.0, 2.08], [-5.75, 2.2], [-5.5, 2.08], [-5.42, 1.78, 1]]), { tone: 1, dir: 0, puff: 0.12, edge: 0.04 }); candlestick(p, -5.75, 2.2, 1.0); }, { from: 'left' }), flames([[-5.75, 3.22, 1.1]], -2.55));
+    f.push(put(-2.6, [-7.9, 0, 4.4, 4.4], p => { table(p, -5.7, 0, 2.8, 1.7, { tone: 0.9 }); cup(p, -6.5, 1.78, 1.1); cup(p, -5.0, 1.78, 1.1); p.piece(blob([[-6.1, 1.78, 1], [-6.0, 2.08], [-5.75, 2.2], [-5.5, 2.08], [-5.42, 1.78, 1]]), { tone: 1, dir: 0, puff: 0.12, edge: 0.04 }); if (candle) candlestick(p, -5.75, 2.2, 1.0); }, { from: 'left' }), ...(candle ? [flames([[-5.75, 3.22, 1.1]], -2.55)] : []));
     f.push(put(-3.6, [5.2, 0, 4.4, 6.2], p => { p.piece(blob([[6.7, 0, 1], [6.55, 0.3], [6.95, 0.6], [6.95, 1.9], [6.6, 2.1], [7.7, 2.1], [7.35, 1.9], [7.35, 0.6], [7.75, 0.3], [7.6, 0, 1]]), { tone: 0.9, dir: 0, puff: 0.15, edge: 0.05 }); p.piece(blob([[6.85, 2.1, 1], [6.6, 2.7], [6.85, 3.2], [7.45, 3.2], [7.7, 2.7], [7.45, 2.1, 1]]), { tone: 0.8, dir: 0, puff: 0.25, edge: 0.05 }); const r = seeded(15); bushAt(p, 7.15, 3.1, r); }, { from: 'right' }));
     f.push(beamTop(9.0, 0.6));
     return { flats: f, floor: FL.wood(51, 0.7) };

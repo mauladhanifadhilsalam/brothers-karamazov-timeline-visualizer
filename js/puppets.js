@@ -258,7 +258,7 @@
     zosima: () => robeRig('zo', '#c98500', 'zosima', { stoop: 14, tone: 0.42, leg: 0.8, neckX: 8, wide: 9, w: 1 }),
   };
 
-  const REST = { x: 0, y: 0, lean: 0, torso: 0, head: 0, armF: 6, foreF: 12, armB: -4, foreB: 14, thF: 4, shF: -4, thB: -6, shB: 0, skU: 0, skL: 0, tails: 0, handF: 0, handB: 0 };
+  const REST = { x: 0, y: 0, lean: 0, torso: 0, head: 0, armF: 6, foreF: 12, armB: -4, foreB: 14, thF: 4, shF: -4, thB: -6, shB: 0, skU: 0, skL: 0, tails: 0, handF: 0, handB: 0, turn: 1 }; // turn: 1 as drawn, -1 facing the other way; between them the card swivels edge-on
   const JOINT = { torso: 'torso', head: 'head', armF: 'armF', foreF: 'foreF', armB: 'armB', foreB: 'foreB', thF: 'thF', shF: 'shF', thB: 'thB', shB: 'shB', skU: 'skU', skL: 'skL', tails: 'tails', handF: 'handF', handB: 'handB' };
 
   const plateCache = new Map();
@@ -292,7 +292,7 @@
       pose(p) {
         Object.assign(now, p);
         nodes.root.position.set(now.x / 100, legs / 100 + 0.16 + now.y / 100, 0);
-        nodes.root.rotation.z = now.lean * Math.PI / 180;
+        nodes.root.rotation.z = now.lean * now.turn * Math.PI / 180; nodes.root.scale.x = Math.abs(now.turn) < 0.05 ? 0.05 : now.turn;
         for (const j in JOINT) if (nodes[j] && now[j] !== undefined) nodes[j].rotation.z = now[j] * Math.PI / 180;
         return api;
       },
