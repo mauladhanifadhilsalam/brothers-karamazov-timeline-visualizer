@@ -171,8 +171,8 @@
     smerdyakovBed: () => { const r = coatRig('sm', GREEN, head({ hair: 'long', hairTone: 0.4, old: 1, gaunt: 1, nose: 9, chin: -4, eye: 0.8, lid: 1.2, browW: 2 }), { tone: 0.9, armW: 15, torso: { lapel: false } }); r.parts.head.box = BIGHEAD; return r; },
     grigory: () => peasant(head({ old: 1, beard: 'whiskers', beardTone: 0.95, hair: 'fringe', hairTone: 0.95, nose: 14, frown: 1, browTone: 0.9, browW: 5 }), { tone: 0.6 }),
     marfa: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hair: 'none', nose: 10 }), { tone: 0.45, apron: 1, w: 0.9, buttons: false, flounce: false, props: heldB('lantern', { spot: '#ffc766' }) }),
-    /* Rakitin the seminarist: robe, thin and quick */
-    rakitin: () => monk(head({ hair: 'long', hairTone: 0.45, nose: 16, hook: 0.3, gaunt: 1, smile: 1, chin: 3, eye: 0.85, browW: 3 }), { tone: 0.46 }),
+    /* Rakitin, the divinity student: tall, "a broad, fresh face, and clever, observant, narrow brown eyes, and was wearing ordinary dress" (II.2) */
+    rakitin: () => gentleman(head({ hair: 'long', hairTone: 0.45, nose: 11, fat: 6, smile: 1, chin: 2, eye: 0.8, lid: 1.4, browW: 3 }), { tone: 0.42, leg: 1.08 }),
     fenya: () => womanRig(null, null, head({ female: 1, hair: 'bun', nose: 7 }), { tone: 0.6, apron: 1, w: 0.86, flounce: false }),
     khokhlakova: () => womanRig(null, null, head({ female: 1, hair: 'ringlets', nose: 9, eye: 1.45, browY: 65, smile: 0.6 }), { tone: 0.72, w: 1.18, wide: 9 }),
     perkhotin: () => gentleman(head({ hair: 'parted', hairTone: 0.42, beard: 'whiskers', beardTone: 0.42, nose: 11, eye: 1.2, browY: 65 }), { tone: 0.5 }),
