@@ -73,16 +73,16 @@ const PEOPLE = {
 
 /* Which puppet is whom. A name or a role in the second and third place replaces the usual one. Puppets not listed are part of the crowd. */
 const PUPPETS = {
-  adelaida: 'adelaida', sofia: 'sofia', sofiaLoose: 'sofia', lizaveta: 'lizaveta', generalWidow: 'widow', seminarist: 'student', nurse: 'nurse',
+  adelaida: 'adelaida', sofia: 'sofia', sofiaLoose: 'sofia', lizaveta: 'lizaveta', generalWidow: 'widow', generalWidowRug: 'widow', grigoryRug: 'grigory', seminarist: 'student', nurse: 'nurse',
   fyodor: 'fy', fyodorYoung: 'fy', fyodorGlass: 'fy', fyodorGown: 'fy', fyodorBandage: 'fy',
   dmitri: 'dm', dmitriTot: ['dm', 'Dmitri, three'], dmitriBanknote: 'dm', dmitriNotes: 'dm', dmitriHat: 'dm', dmitriGlass: 'dm', dmitriBare: 'dm', dmitriNight: 'dm', dmitriFence: 'dm', dmitriBlood: 'dm', dmitriQuilt: 'dm', dmitriRag: 'dm', dmitriCourt: 'dm', dmitriWard: 'dm', boyMitya: ['dm', 'Dmitri as a child', ''],
   babyIv: ['iv', 'Ivan, a baby'], ivanBoy: ['iv', 'Ivan, about six'], ivan: 'iv', ivanBag: 'iv', ivanTicket: 'iv', ivanLetter: 'iv', ivanTowel: 'iv', ivanNotes: 'iv', ivanSick: 'iv',
-  babyAl: ['al', 'Alyosha, three'], alyoshaBoy: ['al', 'Alyosha, three'], alyoshaSchool: 'al', alyosha: 'al', alyoshaOut: 'al', alyoshaCoat: 'al',
+  babyAl: ['al', 'Alyosha, a baby'], alyoshaTot: ['al', 'Alyosha, three'], alyoshaBoy: ['al', 'Alyosha, three'], alyoshaSchool: 'al', alyosha: 'al', alyoshaOut: 'al', alyoshaCoat: 'al',
   babySm: ['sm', 'The baby', 'later called Smerdyakov'], smerdyakov: 'sm', smerdyakovNapkin: 'sm', smerdyakovGuitar: 'sm', smerdyakovBed: 'sm', smerdyakovHanky: 'sm', smerdyakovNotes: 'sm',
   grushenkaGirl: ['gr', 'Grushenka, seventeen', ''], grushenkaPaper: 'gr', grushenka: 'gr', grushenkaLace: 'gr', grushenkaBlack: 'gr',
   katerinaShawl: ['ka', '', 'the colonel’s daughter'], katerina: 'ka', katerinaLetter: 'ka', katerinaBlack: 'ka', katerinaBlackLetter: 'ka',
   grigory: 'grigory', marfa: 'marfa', samsonov: 'samsonov', fenyaBread: 'fenya', rakitin: 'rakitin', marya: 'marya',
-  zosima: 'zo', zosimaStole: 'zo', zosimaBoy: ['zo', 'Zosima, nine', ''], zosimaOfficer: ['zo', '', 'then a young officer'], zosimaCivil: ['zo', '', 'about to become a monk'],
+  zosima: 'zo', zosimaStole: 'zo', zosimaCassock: 'zo', zosimaBoy: ['zo', 'Zosima, nine', ''], zosimaOfficer: ['zo', '', 'then a young officer'], zosimaCivil: ['zo', '', 'about to become a monk'],
   paissy: 'paissy', ferapont: 'ferapont', superior: 'superior', obdorsk: 'obdorsk', miusov: 'miusov', kalganov: 'kalganov', maximov: 'maximov', maximovCap: 'maximov',
   khokhlakova: 'kh', khokhlakovaIkon: 'kh', lise: 'li', perkhotin: 'perkhotin', crazed: 'sick', mother: 'mother',
   snegiryov: 'sn', snegiryovBare: 'sn', ilyusha: 'il', ilyushaBed: 'il', kolya: 'ko', boySmurov: 'smurov', perezvon: 'dog', herzenstube: 'herzenstube', doctorMoscow: 'moscow',

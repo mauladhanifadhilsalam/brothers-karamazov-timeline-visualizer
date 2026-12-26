@@ -60,7 +60,7 @@
     const size = o.size ?? 1.2, play = []; let t = 0, x = 0, turn = 1, dz = 0;
     const put = (T, X, p, flow) => { play.push([T, { ...p, x: X / size * 100, turn, z: dz }, flow]); t = T; x = X; };
     for (const k of keys) {
-      if (typeof k[0] === 'number') { const p = P(...k.slice(2)); turn = p.turn ?? turn; dz = p.z ?? dz; put(k[0], k[1], p); continue; }
+      if (typeof k[0] === 'number') { const p = P(...k.slice(2)); if (play.length && (p.turn ?? turn) !== turn && k[0] - t > 0.45) put(k[0] - 0.3, k[1], p); turn = p.turn ?? turn; dz = p.z ?? dz; put(k[0], k[1], p); continue; } // he turns quickly, at the end
       const [how, T, X, ...ps] = k, p = P(...ps), [beat, a, b] = STEPS[how.replace('+', '')], n = Math.max(2, Math.round((T - t) / beat)), t0 = t, x0 = x, z0 = dz, z1 = p.z ?? dz, keep = how.endsWith('+') ? Object.fromEntries(ARMS.filter(j => j in p).map(j => [j, p[j]])) : {};
       turn = p.turn ?? (X < x0 ? -1 : X > x0 ? 1 : turn);
       for (let i = 1; i <= n; i++) { dz = z0 + (z1 - z0) * i / n; put(t0 + (T - t0) * i / n, x0 + (X - x0) * i / n, i < n ? P(i % 2 ? a : b, keep, { y: i % 2 ? 4 : 0 }) : p, 1); }

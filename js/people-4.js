@@ -61,6 +61,10 @@
   } };
   /* "she wrapped them just as they were in a rug" (I.3) */
   const rug = q => { q.piece(blob([[-34, 112, 1], [0, 122], [32, 108, 1], [44, 40], [40, -20, 1], [-40, -20, 1], [-46, 40]]), { tone: 1, dir: 4, puff: 12, edge: 2.4 }); for (const y of [84, 62, 40, 18, -4]) q.line(open([[-43, y], [0, y - 5], [42, y]]), y % 4 ? 6 : 3.4, 0.05); };
+  const rugPart = { rug: { box: [-60, -40, 120, 176], draw: rug, on: 'torso', at: [2, 0], z: 5, scale: 1.12 } };
+  Object.assign(PROPS, { rug: prop([-34, -84, 72, 100], p => { p.piece(blob([[-24, 8, 1], [22, 10, 1], [30, -30], [26, -76, 1], [-2, -68], [-28, -78, 1], [-28, -30]]), { tone: 1, dir: 4, puff: 9, edge: 2.4 }); for (const y of [-8, -24, -42, -60]) p.line(open([[-28, y], [0, y - 4], [27, y]]), y === -24 ? 7 : 4, 0.05); }) });
+  /* "unwashed and in dirty linen" (I.3) */
+  const dirty = q => { for (const [x, y, a, b] of [[-12, 84, 11, 8], [14, 58, 9, 12], [-6, 30, 13, 8], [18, 96, 6, 5], [4, 6, 12, 7]]) q.cut(oval(x, y, a, b), { tone: 0.35, dir: 60 + x }); for (const [x, y] of [[-20, 60], [10, 78]]) q.line(open([[x, y], [x + 9, y - 3], [x + 5, y - 12]]), 2); };
   const apron = q => { q.piece(blob([[-26, 96, 1], [24, 96, 1], [34, 20], [32, -14, 1], [-30, -14, 1], [-32, 20]]), { tone: 1, dir: 88, puff: 8, edge: 2.2 }); for (const [x, y] of [[-8, 50], [12, 30], [4, 72]]) q.cut(blob([[x - 7, y], [x, y + 6], [x + 8, y + 1], [x, y - 5]]), { tone: 0 }); };
   const highBrow = p => { p.line(open([[24, 76], [34, 74]]), 1.6); p.line(open([[22, 71], [35, 69]]), 1.4); };
 
@@ -70,6 +74,8 @@
     fyodorYoung: () => gentleman(head({ hair: 'pomade', hairTone: 0.12, nose: 15, hook: 0.9, fat: 5, smile: 1.4, chin: -1, lid: 1.2 }), { id: 'fy', spot: FY, leg: 0.84, belly: 6, armW: 14 }),
     /* "a hot-tempered, bold, dark-browed, impatient woman, possessed of remarkable physical strength" (I.1) */
     adelaida: () => womanRig(null, null, head({ female: 1, hair: 'abundant', hairTone: 0.1, nose: 10, browW: 5, browTone: 0, frown: 1, chin: 2, eye: 1.4 }), { tone: 0.9, leg: 1.08, w: 1.02, shawl: { tone: 0.3, pattern: false }, props: held('bag', { at: [2, -10], z: 4, scale: 0.9 }) }),
+    /* "in his fourth year" when she died (I.3), so old enough to remember */
+    alyoshaTot: () => child('al', '#199e70', kid({ hair: 'short', hairTone: 0.7, eye: 1.9, browY: 66, smile: -0.5 }), { tone: 1, leg: 0.42, len: 34, headScale: 1.4 }),
     dmitriTot: () => child('dm', DM, kid({ hair: 'short', hairTone: 0.12, eye: 1.8, browW: 4.4, smile: -0.6 }), { tone: 1, leg: 0.5, len: 26, headScale: 1.36 }),
     /* "barefooted, wearing nothing but a hempen smock. Her coarse, almost black hair curled like lamb's wool" (III.2) */
     lizaveta: () => womanRig(null, null, head({ female: 1, hair: 'none', fat: 9, nose: 5, eye: 1.6, browY: 66, after: wool }), { tone: 1, w: 0.72, leg: 0.72, headScale: 1.12, buttons: false, flounce: false, sash: 1 }),
@@ -79,8 +85,10 @@
     sofia: () => womanRig(null, null, head({ female: 1, hair: 'bun', hairTone: 0.65, nose: 6, eye: 1.8, browW: 2, browY: 65, smile: -0.4 }), { tone: 1, w: 0.8, leg: 0.88, buttons: false }),
     sofiaLoose: () => womanRig(null, null, head({ female: 1, hair: 'long', hairTone: 0.65, nose: 6, eye: 1.8, browW: 2, browY: 67, smile: -1 }), { tone: 0.95, w: 0.82, leg: 0.88, buttons: false, flounce: false }),
     generalWidow: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'bonnet', hair: 'none', nose: 16, hook: 0.9, chin: 6, frown: 1, fat: 4, browW: 4 }), { tone: 0.3, w: 1.12, leg: 1.02, shawl: { tone: 0.75 } }),
-    ivanBoy: () => child('iv', IV, kid({ hair: 'parted', hairTone: 0.35, frown: 1, smile: -0.6 }), { tone: 0.7, leg: 0.64, len: 44, extra: rug }),
-    alyoshaBoy: () => child('al', '#199e70', kid({ hair: 'short', hairTone: 0.75, eye: 1.8, smile: 0.4 }), { tone: 0.9, leg: 0.46, len: 30, headScale: 1.34, extra: rug }),
+    ivanBoy: () => child('iv', IV, kid({ hair: 'parted', hairTone: 0.35, frown: 1, smile: -0.6 }), { tone: 0.85, leg: 0.64, len: 44, extra: dirty, props: rugPart }),
+    alyoshaBoy: () => child('al', '#199e70', kid({ hair: 'short', hairTone: 0.75, eye: 1.8, smile: 0.4 }), { tone: 1, leg: 0.46, len: 30, headScale: 1.34, extra: dirty, props: rugPart }),
+    grigoryRug: () => { const r = CAST.grigory(); Object.assign(r.parts, held('rug', { on: 'foreF', at: [2, -40], z: 4.2 })); return r; },
+    generalWidowRug: () => { const r = CAST.generalWidow(); Object.assign(r.parts, held('rug', { at: [6, -10], z: 4.2, scale: 1.25 })); return r; },
     dmitriOfficer: () => uniform('dm', DM, 'dmitri', { leg: 1.02 }),
     dmitriBanknote: () => { const r = CAST.dmitriOfficer(); Object.assign(r.parts, held('envelope', { at: [6, -30], z: 5, rot: 90, scale: 1.1, spot: '#f2c8d4' })); return r; },
     katerinaShawl: () => womanRig('ka', KA, head({ female: 1, hair: 'bun', hairTone: 0.3, nose: 10, chin: 3, eye: 1.6, browW: 3.8, browTone: 0.02, browY: 63 }), { tone: 0.6, dressSpot: 1, leg: 1.08, w: 1.02, shawl: { tone: 0.35, pattern: false } }),

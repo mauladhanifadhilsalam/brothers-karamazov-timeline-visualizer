@@ -223,7 +223,7 @@
         else if (idle) a.puppet.pose({ lean: a.puppet.now.lean + Math.sin(t * 1.1 + i * 2) * 0.35 * (c.still ? 0 : 1), head: a.puppet.now.head + Math.sin(t * 0.8 + i * 1.7) * 0.9 });
         const g = a.puppet.group, s = c.size;
         const bob = c.jog && !still ? Math.abs(Math.sin(t * c.jog.rate + (c.jog.phase || 0))) * c.jog.up : 0;
-        if (c.when) for (const part in c.when) { const n = a.puppet.nodes[part], [on, off] = c.when[part]; if (n) n.visible = time >= on && time < off; }
+        if (c.when) for (const part in c.when) { const n = a.puppet.nodes[part], w = c.when[part]; let v = false; for (let j = 0; j < w.length; j += 2) v ||= time >= w[j] && time < (w[j + 1] ?? 1e9); if (n) n.visible = v; } // [from, to, from, to ...]
         const z = c.z + a.puppet.now.z; // a pose may step into the depth of the stage: through a doorway, into a coach
         const [rx, ry] = rideOn(c.ride);
         g.position.set(c.x + rx, (c.y || 0) + ry + bob + drop * 10.5, z); g.scale.set(s * (c.face || 1), s, s);
