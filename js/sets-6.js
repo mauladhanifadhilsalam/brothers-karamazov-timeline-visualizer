@@ -250,7 +250,122 @@
   FRONT.shop = ['pshop', 'pshopin'];
   FRONT.perkhotin = ['wstand', 'wtable', 'wcandle', 'wflame', 'wcase'];
 
+  /* The Plastunovs' inn, "at the entrance to the village. The six windows, looking on the street, were all brightly lighted up", and "the high flight of steps" (VIII.6). People on the steps stand at height 1.6, at z -5 */
+  function innFront({ lit = true, ids = '' } = {}) {
+    const f = [], r = seeded(19), wins = [-2.2, 0, 2.2, 4.4, 6.6, 8.8], at = n => 'inn' + n + ids;
+    f.push(put(-6.0, FULL, p => {
+      p.piece(poly([[-10.6, 7.3], [13, 7.3], [13, 10.9], [-8.0, 10.9]]), { tone: 0.26, dir: 82, puff: 0.2, edge: 0.07 }); for (let i = 0; i < 26; i++) { const x = -10 + i * 0.9; p.line(open([[x, 7.4], [x + 0.8, 10.8]]), 0.04, 0.1, 80); }
+      p.piece(rect(-9.8, 0, 22.8, 1.2), { tone: 0.24, dir: 0, edge: 0.06 }); logs(p, -9.8, 1.2, 22.8, 6.1, { size: 0.61, tone: 0.4, r, ends: -9.8 });
+      p.piece(rect(-10.8, 7.15, 23.8, 0.34), { tone: 0.8, dir: 0, puff: 0.1, edge: 0.05 }); for (let i = 0; i < 40; i++) p.piece(poly([[-10.6 + i * 0.6, 7.2], [-10.05 + i * 0.6, 7.2], [-10.33 + i * 0.6, 6.85]]), { tone: 0.75, dir: 90, edge: 0.03 });
+      for (const x of wins) { p.piece(rect(x - 0.26, 2.95, 1.92, 3.0), { tone: 0.82, dir: 90, puff: 0.07, edge: 0.05 }); p.piece(poly([[x - 0.42, 5.9], [x + 0.7, 6.55], [x + 1.82, 5.9]]), { tone: 0.9, dir: 0, edge: 0.05 }); p.piece(rect(x - 0.36, 2.78, 2.12, 0.24), { tone: 0.95, dir: 0, edge: 0.04 }); p.hole(rect(x, 3.2, 1.4, 2.5)); }
+      p.piece(rect(-7.9, 1.6, 2.7, 4.9), { tone: 0.85, dir: 90, puff: 0.12, edge: 0.06 }); p.hole(rect(-7.6, 1.6, 2.1, 4.6));
+    }, { id: at('wall') }));
+    f.push(put(-6.5, [-2.8, 2.8, 13.4, 3.4], p => { for (const x of wins) { p.piece(rect(x - 0.1, 3.0, 1.6, 2.8), { tone: lit ? 0.95 : 0.06, dir: 90 }); if (lit) for (const m of [1, -1]) p.piece(blob([[x + 0.7 - m * 0.75, 5.8, 1], [x + 0.7 - m * 0.2, 5.8, 1], [x + 0.7 - m * 0.42, 4.7], [x + 0.7 - m * 0.75, 4.0, 1]]), { tone: 0.6, dir: 80, puff: 0.1, edge: 0.03 }); p.piece(rect(x + 0.66, 3.0, 0.09, 2.8), { tone: 0.05 }); p.piece(rect(x - 0.1, 4.7, 1.6, 0.09), { tone: 0.05 }); } }, { id: at('light'), ...(lit ? { self: 0.9, spot: '#ffc45a', spotK: 0.8 } : {}) }));
+    f.push(put(-6.7, [-8.4, 1.2, 3.6, 5.6], p => { p.piece(rect(-8.4, 1.2, 3.6, 5.6), { tone: lit ? 0.12 : 0.05, dir: 90 }); if (lit) p.piece(rect(-6.3, 1.2, 0.1, 5.6), { tone: 0.4, dir: 90 }); }, { id: at('hall'), ...(lit ? { self: 0.06, spot: '#ffc45a', spotK: 0.3 } : {}) }));
+    f.push(put(-4.7, [-9.8, 0, 6.8, 9.2], p => { // the porch
+      for (const x of [-9.0, -4.85]) p.piece(rect(x, 1.5, 0.3, 5.3), { tone: 0.7, dir: 90, puff: 0.12, edge: 0.05 });
+      p.piece(poly([[-9.7, 6.7], [-6.8, 8.7], [-3.9, 6.7]]), { tone: 0.5, dir: 60, puff: 0.1, edge: 0.07 }); p.piece(poly([[-9.0, 6.85], [-6.8, 8.35], [-4.6, 6.85]]), { tone: 0.75, dir: 90, edge: 0.05 });
+      p.piece(rect(-9.1, 0, 4.6, 1.4), { tone: 0.34, dir: 90, edge: 0.06 }); for (let i = 0; i < 9; i++) p.line(open([[-9.1 + i * 0.52, 0], [-9.1 + i * 0.52, 1.4]]), 0.04);
+      p.piece(rect(-9.3, 1.38, 4.9, 0.24), { tone: 0.95, dir: 0, puff: 0.07, edge: 0.05 });
+      for (const [x, y] of [[-4.5, 1.0], [-3.95, 0.62], [-3.4, 0.24]]) { p.piece(rect(x, 0, 0.6, y + 0.02), { tone: 0.32, dir: 90, edge: 0.05 }); p.piece(rect(x - 0.02, y, 0.68, 0.22), { tone: 0.95, dir: 0, puff: 0.06, edge: 0.05 }); }
+    }, { id: at('steps') }));
+    return f;
+  }
+  FRONT.inn = ['innwall', 'innlight', 'innhall', 'innsteps'];
+
+  /* The ride (VIII.6): birches, then the open plain, "a solid black mass of buildings, flung down, as it were, in the vast plain", a black barn that sweeps past, and behind it the horses stand before the inn */
+  function troika() {
+    const f = [skyFlat('night', { seed: 27, stars: 130 })];
+    f.push(put(-10.6, [-18, 0, 56, 4.6], p => { const r = seeded(6); for (const o of [0, 20, 40]) { p.piece(blob([[-18 + o - 0.5, 0, 1], [-18 + o - 0.5, 1.6, 1], [-14 + o, 2.3], [-9 + o, 1.5], [-3 + o, 2.2], [2.3 + o, 1.6, 1], [2.3 + o, 0, 1]]), { tone: 0.45, dir: 4, puff: 0.5, edge: 0.05 }); const q = seeded(12); for (let i = 0; i < 26; i++) { const x = -17.6 + o + i * 0.76, h = 1.6 + q() * 1.6; p.piece(poly([[x - 0.42, 1.3], [x, 1.5 + h], [x + 0.42, 1.3]]), { tone: 0.24, dir: 80, edge: 0.04 }); } } }, { id: 'farwood', self: 0.3, drift: { v: -1.5, every: 20 }, from: 'left', ppu: 36 }));
+    const lights = [], sky = seeded(31);
+    f.push(put(-10.0, [-9, 0, 34, 9], p => {
+      p.piece(blob([[-9, 0, 1], [-9, 3.6, 1], [-4, 4.1], [6, 4.2], [16, 4.0], [25, 4.1, 1], [25, 0, 1]]), { tone: 0.16, dir: 2, puff: 0.3, edge: 0.05 });
+      for (let i = 0; i < 17; i++) { const x = 3.4 + i * 1.18, y = 4.05 + (i % 3) * 0.16, w = 1.3 + sky() * 0.5, h = 0.6 + sky() * 0.4; p.piece(rect(x, y, w, h), { tone: 0.12, dir: 0, edge: 0.05 }); p.piece(poly([[x - 0.18, y + h], [x + w / 2, y + h + 0.7 + sky() * 0.3], [x + w + 0.18, y + h]]), { tone: 0.2, dir: 70, edge: 0.05 }); if (i === 4 || i === 9 || i === 13) lights.push([x + 0.45, y + 0.2, 0.26, 0.3]); }
+      KT.KIT.dome(p, 12.2, 4.7, 1.5, 1.9, 0.24);
+      p.piece(rect(-4.9, 4.1, 6.4, 1.3), { tone: 0.2, dir: 0, edge: 0.05 }); p.piece(poly([[-5.3, 5.35], [-4.4, 6.5], [1.0, 6.5], [1.9, 5.35]]), { tone: 0.14, dir: 80, edge: 0.05 });
+    }, { id: 'mokroe', from: 'right', ppu: 36 }));
+    f.push({ ...glowFlat([...[0, 1, 2, 3, 4, 5].map(i => [-4.45 + i * 0.98, 4.5, 0.46, 0.6]), ...lights], -9.94)[0], id: 'mokroelit' });
+    f.push(put(-6.4, [-16, 0, 48, 9.6], p => { for (const o of [0, 16, 32]) { const r = seeded(23); for (const [x, h, l] of [[-14.6, 8.6, 0.3], [-9.8, 7.4, -0.3], [-6.2, 9.0, 0.4], [-2.6, 7.8, 0.2]]) tree(p, x + o, h, { lean: l, birch: true, tone: 0.5, r }); } }, { id: 'birches', self: 0.12, drift: { v: -7, every: 16 }, from: 'left', ppu: 42 }));
+    const ride = threeHorses({ gallop: true }), stand = threeHorses(), nag = { nagA: 'runA', nagB: 'runB', nagC: 'runC' };
+    f.push(...ride.map(q => (nag[q.id] ? { ...q, id: nag[q.id] } : q)), ...stand.filter(q => nag[q.id]));
+    f.push(put(-0.6, [-20, -0.8, 60, 2.6], p => { for (const o of [0, 20, 40]) { const r = seeded(51); for (let i = 0; i < 130; i++) { const x = -20 + o + r() * 20; leaf(p, x, -0.75 + r() * 0.35, 0.7 + r() * 1.0, 1.75 + r() * 0.8, { tone: 0.25 + r() * 0.4 }); } } }, { id: 'verge', drift: { v: -16, every: 20 }, from: 'down', ppu: 34 }));
+    f.push(put(-0.3, [-15, -0.8, 30, 12], p => { // the first barns of the village, black
+      p.piece(poly([[-12.4, -0.8], [-12.4, 7.2], [-10.6, 10.6], [10.6, 10.9], [12.4, 7.4], [12.4, -0.8]]), { tone: 0.06, dir: 0, edge: 0.08 }); logs(p, -12.2, -0.8, 24.4, 7.8, { size: 0.72, tone: 0.09, r: seeded(8) }); p.piece(poly([[-13.2, 6.9], [-11.0, 11.0], [11.0, 11.0], [13.2, 6.9]]), { tone: 0.12, dir: 84, puff: 0.2, edge: 0.08 });
+      for (const x of [-14.4, -13.4, 12.8, 13.8]) p.piece(rect(x, -0.8, 0.3, 4.4), { tone: 0.1, dir: 90, edge: 0.05 }); for (const y of [1.0, 2.6]) { p.piece(rect(-15, y, 2.8, 0.22), { tone: 0.1, dir: 0, edge: 0.04 }); p.piece(rect(12.2, y, 2.8, 0.22), { tone: 0.1, dir: 0, edge: 0.04 }); }
+    }, { id: 'barn', from: 'right', ppu: 36, self: 0.02 }));
+    f.push(...innFront());
+    return { flats: f, floor: FL.road(17) };
+  }
+  /* The blue room at the inn (VIII.6-8, IX.1-9): at the left the way in from the large room, then the window, the sofa and the table; "divided in two by cotton curtains, behind which was a huge bed with a puffy feather mattress and a pyramid of cotton pillows"; at the right the folding doors of the bedroom.
+     Everything stands behind z -3.6, so that another room can be let down in front */
+  function blueRoom({ dawn = false, law = false, day = false, revel = false, arrest = false } = {}) {
+    const f = [], night = !(dawn || day);
+    if (!night) f.push(skyFlat(day ? 'grey' : 'dawn', { seed: 12 }));
+    f.push(put(-7.0, FULL, p => {
+      paper(p, -13, 0, 26, 12.4, { tone: 0.44, motif: 'flower', dado: 1.3, step: 1.3, r: seeded(3) });
+      window_(p, -5.9, 3.7, 1.9, 3.1, { night, panes: [2, 3], drapes: 0.72 });
+      picture(p, -2.7, 5.5, 1.2, 1.5, 1); picture(p, -1.1, 6.3, 0.8, 1.0, 1); picture(p, -1.0, 5.0, 0.7, 0.9, 1); icon(p, 5.35, 6.6, 0.62, 0.9, { child: false });
+      p.piece(rect(-0.1, 8.0, 5.4, 0.22), { tone: 0.95, dir: 0, puff: 0.08, edge: 0.05 }); p.hole(rect(0.1, 0, 5.0, 8.0));
+      wayIn(p, -9.3, 2.2, 5.3); wayIn(p, 6.1, 2.6, 5.4);
+    }, { id: 'bwall' }));
+    f.push(dark('bdarkL', -10.6, 5.0, 6.4, -8.4), dark('bdarkR', 5.6, 4.2, 6.4, -8.4));
+    f.push(put(-6.96, [6.1, 0, 1.3, 5.4], p => door(p, 6.1, 0, 1.3, 5.4, { tone: 0.5 }), { id: 'bdoorL', hinge: 6.1 }), put(-6.96, [7.4, 0, 1.3, 5.4], p => door(p, 7.4, 0, 1.3, 5.4, { tone: 0.5 }), { id: 'bdoorR', hinge: 8.7 }));
+    f.push(put(-7.14, [-0.4, 0, 3.4, 8.2], p => curtain(p, 0.0, 2.7, 0.06, 7.8, { tone: 0.8, seed: 3, n: 7 }), { id: 'bcurL', from: 'up' }), put(-7.16, [2.2, 0, 3.4, 8.2], p => curtain(p, 2.5, 5.2, 0.06, 7.8, { tone: 0.76, seed: 9, n: 7 }), { id: 'bcurR', from: 'up' }));
+    f.push(put(-9.8, [-3, 0, 12, 9], p => { paper(p, -3, 0, 12, 9, { tone: 0.24, motif: 'flower', dado: 1.3, step: 1.3, r: seeded(4) }); icon(p, 3.9, 5.4, 0.9, 1.2); }, { id: 'bback' }));
+    f.push(put(-8.8, [0.2, 0, 7.4, 4.6], p => { bed(p, 0.7, 0, 5.6, { pillows: 6, tone: 0.95 }); p.piece(blob([[1.4, 1.0, 1], [1.7, 1.55], [3.6, 1.72], [5.6, 1.5], [6.1, 1.0, 1], [3.8, 0.86]]), { tone: 1, dir: 12, puff: 0.4, edge: 0.05 }); }, { id: 'bbed' }));
+    f.push(put(-8.1, [3.6, 0, 2.2, 1.4], p => { p.piece(blob([[3.9, 0, 1], [3.86, 0.72, 1], [4.0, 1.02], [5.3, 1.02], [5.46, 0.72, 1], [5.42, 0, 1]]), { tone: 0.55, dir: 0, puff: 0.12, edge: 0.05 }); for (const x of [4.2, 5.06]) p.piece(rect(x, 0, 0.14, 1.02), { tone: 0.9, dir: 90, edge: 0.03 }); }, { id: 'btrunk' }));
+    f.push(put(-5.9, [-5.6, 0, 6.2, 3.6], p => sofa(p, -5.1, 0, 5.1, { h: 1.66, tone: 0.4 }), { id: 'bsofa', from: 'left' }));
+    if (revel) f.push(put(-6.9, [-9.3, 0, 1.1, 5.3], p => door(p, -9.3, 0, 1.1, 5.3, { tone: 0.5 }), { id: 'bleafA', hinge: -9.3 }), put(-6.9, [-8.2, 0, 1.1, 5.3], p => door(p, -8.2, 0, 1.1, 5.3, { tone: 0.5 }), { id: 'bleafB', hinge: -7.1 }));
+    else f.push(put(-5.75, [-7.6, 0, 1.6, 2.8], p => chair(p, -6.8, 0, 1.1), { id: 'bchairV' }), put(-4.4, [-6.2, 0, 1.6, 2.6], p => chair(p, -5.4, 0, 1.02), { id: 'bchairM' }), put(-4.7, [0.1, 0, 1.7, 2.2], p => chair(p, 0.9, 0, 0.86), { id: 'blow' }), put(-4.0, [3.4, 0, 1.8, 2.7], p => chair(p, 4.3, 0, 1.05), { id: 'bchairD' }));
+    f.push(put(-4.74, [-5.0, 0, 4.7, 4.2], p => { table(p, -2.7, 0, law ? 4.0 : 3.5, 1.95, { tone: law ? 0.4 : 0.85 }); candlestick(p, -3.55, 2.0, 0.95); candlestick(p, -1.85, 2.0, 0.95); }, { id: 'btable', from: 'down' }), { ...flames([[-3.55, 2.98], [-1.85, 2.98]], -4.7), id: 'bflame' });
+    if (law || arrest) f.push(put(-4.65, [-5.0, 1.8, 4.7, 1.0], p => { for (const [x, a] of [[-4.1, 0.1], [-2.9, -0.12], [-1.2, 0.08]]) p.piece(poly([[x - 0.42, 2.02], [x + 0.42, 2.02], [x + 0.38 + a, 2.14], [x - 0.38 + a, 2.18]]), { tone: 1, dir: 0, edge: 0.04 }); p.piece(blob([[-2.45, 2.0, 1], [-2.5, 2.3], [-2.14, 2.3], [-2.1, 2.0, 1]]), { tone: 0.2, puff: 0.1, edge: 0.04 }); }, { id: 'bpapers' }));
+    if (!law) {
+      f.push(put(-4.66, [-4.6, 1.9, 4.0, 1.7], p => { for (const x of [-4.2, -3.15, -2.35, -1.3]) p.piece(poly([[x - 0.12, 2.02], [x + 0.12, 2.02], [x + 0.17, 2.5], [x - 0.17, 2.5]]), { tone: 1, dir: 90, edge: 0.04 }); bottle(p, -2.78, 2.02, 1.25, 0.5); }, { id: 'bwine' }));
+      if (!revel && !arrest) f.push(put(-4.64, [-4.6, 1.85, 4.0, 0.6], p => { for (let i = 0; i < 7; i++) p.piece(poly([[-3.4 + i * 0.27, 2.0], [-3.16 + i * 0.27, 2.0], [-3.12 + i * 0.27, 2.12], [-3.36 + i * 0.27, 2.12]]), { tone: 1, dir: 0, edge: 0.035 }); }, { id: 'bcards' }), put(-4.62, [-2.0, 1.85, 1.6, 0.7], p => { for (let i = 0; i < 4; i++) p.piece(poly([[-1.62 + i * 0.05, 2.0 + i * 0.07], [-0.96 + i * 0.05, 2.0 + i * 0.07], [-0.9 + i * 0.04, 2.1 + i * 0.07], [-1.56 + i * 0.04, 2.1 + i * 0.07]]), { tone: 0.85, dir: 20 * i, edge: 0.035 }); }, { id: 'bstake', spot: '#a9c08a', spotK: 0.5 }));
+    }
+    f.push(beamTop(9.0, 0.5));
+    return { flats: f, floor: FL.wood(18, 0.5) };
+  }
+
+  /* "the bedroom on the right, where the trunks and packages were kept, and there were two large beds, with pyramids of cotton pillows on each. There was a lighted candle on a small deal table in the corner" (VIII.7) */
+  function bedroomFront() {
+    const f = [], r = seeded(24);
+    f.push(put(-3.6, FULL, p => { logs(p, -13, 0, 26, 12.4, { size: 0.64, tone: 0.4, r }); icon(p, 1.9, 6.4, 1.0, 1.4); picture(p, -3.6, 5.6, 1.3, 1.0); wayIn(p, -9.3, 2.2, 5.2); p.piece(rect(-13, 8.7, 26, 0.5), { tone: 0.6, dir: 0, puff: 0.2, edge: 0.06 }); }, { id: 'zwall' }), dark('zdark', -10.4, 4.4));
+    f.push(put(-3.4, [-7.0, 0, 6.8, 4.4], p => bed(p, -6.5, 0, 5.2, { pillows: 6 }), { id: 'zbedA' }), put(-3.3, [5.0, 0, 6.6, 4.4], p => flip(p, 8.2, () => bed(p, 5.6, 0, 5.2, { pillows: 6 })), { id: 'zbedB' }));
+    f.push(put(-3.2, [-1.6, 0, 7.0, 4.2], p => { // trunks and packages
+      p.piece(rect(-1.1, 0, 2.2, 1.25), { tone: 0.45, dir: 0, puff: 0.1, edge: 0.06 }); p.piece(blob([[-1.15, 1.2, 1], [-1.05, 1.62], [1.05, 1.62], [1.15, 1.2, 1]]), { tone: 0.6, dir: 0, puff: 0.12, edge: 0.05 }); for (const x of [-0.6, 0.5]) p.piece(rect(x, 0, 0.16, 1.6), { tone: 0.95, dir: 90, edge: 0.03 });
+      p.piece(blob([[-0.8, 1.6, 1], [-0.95, 2.1], [-0.4, 2.55], [0.5, 2.5], [0.85, 2.05], [0.7, 1.6, 1]]), { tone: 0.8, dir: 30, puff: 0.3, edge: 0.05 }); p.line(open([[-0.9, 2.05], [0, 2.2], [0.8, 2.05]]), 0.05); p.line(open([[-0.1, 1.6], [0, 2.5]]), 0.05);
+      p.piece(rect(4.1, 0, 1.2, 1.9), { tone: 0.5, dir: 90, puff: 0.08, edge: 0.05 }); p.piece(blob([[4.0, 1.85, 1], [4.1, 2.4], [4.7, 2.62], [5.2, 2.36], [5.3, 1.85, 1]]), { tone: 0.8, dir: 10, puff: 0.2, edge: 0.05 });
+    }, { id: 'ztrunks' }));
+    f.push(put(-2.75, [-0.2, 0, 1.5, 2.6], p => chair(p, 0.55, 0, 1.0), { id: 'zchairA' }), put(-2.75, [3.0, 0, 1.6, 2.6], p => chair(p, 3.85, 0, 1.0), { id: 'zchairB' }), put(-2.5, [1.1, 0, 2.2, 3.4], p => { table(p, 2.2, 0, 1.7, 1.95, { cloth: false, tone: 0.7 }); candlestick(p, 2.2, 2.0, 0.9); }, { id: 'ztable' }), { ...flames([[2.2, 2.92]], -2.46), id: 'zflame' }, frontFloor('zfloor', 13, 0.46));
+    return f;
+  }
+  FRONT.twobeds = ['zwall', 'zdark', 'zbedA', 'zbedB', 'ztrunks', 'zchairA', 'zchairB', 'ztable', 'zflame'];
+  function blueAndBedroom(o = {}) { const s = blueRoom(o); s.flats.push(...bedroomFront()); return s; }
+  /* The large room beside the blue one (VIII.8): the band and the samovars, the easy chair "just at the door" */
+  function hallFront() {
+    const f = [];
+    f.push(put(-3.6, FULL, p => { logs(p, -13, 0, 26, 12.4, { size: 0.66, tone: 0.4, r: seeded(22) }); window_(p, -5.7, 3.9, 1.7, 2.4); window_(p, 2.5, 3.9, 1.7, 2.4); icon(p, 5.1, 6.3, 1.0, 1.35); wayIn(p, -9.2, 2.1, 5.0); wayIn(p, 6.25, 2.3, 5.4); }, { id: 'hwall' }), dark('hdarkL', -10, 3.4), put(-3.98, [5.6, 0, 3.8, 6.4], p => paper(p, 5.6, 0, 3.8, 6.4, { tone: 0.95, motif: 'flower', dado: 1.3, step: 1.3, r: seeded(3) }), { id: 'hpaper', self: 0.3 }));
+    f.push(put(-3.3, [-3.7, 0, 4.8, 4.8], p => { // "three samovars should be kept boiling all night"
+      table(p, -1.3, 0, 4.0, 2.0, { tone: 0.8 }); for (const x of [-2.6, -1.4, -0.2]) samovar(p, x, 2.02, 0.95); for (const [x, h] of [[-2.0, 1.1], [-0.8, 1.0], [0.42, 1.15]]) bottle(p, x, 2.02, h, 0.5); for (const x of [-3.05, -1.78, -0.58, 0.14]) p.piece(poly([[x - 0.09, 2.02], [x + 0.09, 2.02], [x + 0.13, 2.36], [x - 0.13, 2.36]]), { tone: 1, dir: 90, edge: 0.03 });
+    }, { id: 'htable' }));
+    f.push(put(-3.2, [-5.8, 0, 1.7, 1.3], p => { p.piece(rect(-5.5, 0.98, 1.2, 0.2), { tone: 0.8, dir: 0, edge: 0.05 }); for (const x of [-5.4, -4.55]) p.piece(rect(x, 0, 0.16, 1), { tone: 0.6, dir: 90, edge: 0.04 }); }, { id: 'hstool' }));
+    f.push(put(-1.95, [3.5, 0, 2.8, 3.4], p => armchair(p, 5.05, 0, 0.94, -1, 0.42), { id: 'hchair' }));
+    f.push(put(-2.9, [-3.8, 6.4, 5.2, 5.6], p => { // candles on a wheel
+      p.line(open([[-1.2, 8.2], [-1.2, 12]]), 0.07, 0.9, 90); p.piece(blob([[-3.0, 7.35], [-1.2, 6.98], [0.6, 7.35], [-1.2, 7.6]]), { tone: 0.9, dir: 0, puff: 0.1, edge: 0.05 }); for (const x of [-2.85, 0.45]) p.line(open([[x, 7.35], [-1.2, 8.6]]), 0.05, 0.9, 40); for (const x of [-2.8, -1.75, -0.65, 0.4]) p.piece(rect(x - 0.07, 7.35, 0.14, 0.4), { tone: 1, dir: 90, edge: 0.03 });
+    }, { id: 'hlamp' }), { ...flames([[-2.8, 7.76], [-1.75, 7.76], [-0.65, 7.76], [0.4, 7.76]], -2.85), id: 'hflame' }, frontFloor('hfloor', 25, 0.5));
+    return f;
+  }
+  /* "the wooden balcony which ran round the whole building on the inner side, overlooking the courtyard" (VIII.8); it comes down before everything else */
+  function balconyFront() {
+    const f = [];
+    f.push(put(-0.9, FULL, p => { logs(p, -13, 0, 26, 12.4, { size: 0.68, tone: 0.3, r: seeded(41) }); wayIn(p, -8.0, 2.0, 5.1, 0.7); for (const x of [-4.6, -1.5]) { p.piece(rect(x - 0.28, 2.9, 2.0, 2.8), { tone: 0.7, dir: 90, puff: 0.1, edge: 0.06 }); p.hole(rect(x, 3.2, 1.44, 2.2)); } }, { id: 'ywall' }), dark('ydark', -9, 3.6, 6.4, -1.04), { ...glowFlat([[-4.6, 3.2, 1.44, 2.2], [-1.5, 3.2, 1.44, 2.2]], -0.98)[0], id: 'yglow' });
+    f.push(put(-0.15, [-13.4, 0, 26.8, 11.8], p => { balusters(p, -13.3, 13.3, 0, 1.6, 0.62, 0.72); for (const x of [-5.6, 1.5, 7.5]) p.piece(rect(x, 0, 0.42, 9.0), { tone: 0.55, dir: 90, puff: 0.14, edge: 0.06 }); p.piece(rect(-13.3, 8.7, 26.6, 0.46), { tone: 0.6, dir: 0, puff: 0.12, edge: 0.06 }); for (let x = -13.1; x < 13; x += 0.74) p.piece(poly([[x, 8.72], [x + 0.66, 8.72], [x + 0.33, 8.2]]), { tone: 0.7, dir: 90, edge: 0.04 }); p.piece(rect(-13.3, 9.1, 26.6, 2.6), { tone: 0.12, dir: 84, edge: 0.05 }); }, { id: 'yrail' }));
+    return f;
+  }
+  FRONT.hall = ['hwall', 'hdarkL', 'hpaper', 'htable', 'hstool', 'hchair', 'hlamp', 'hflame']; FRONT.balcony = ['ywall', 'ydark', 'yglow', 'yrail'];
+  function revel() { const s = blueRoom({ revel: true }); s.flats.push(...hallFront(), ...balconyFront()); return s; }
   KT.CART = CART;
-  Object.assign(KT.SETS, { forester, street, garden, wall, armoury });
-  Object.assign(KT.KIT, { merchantFront, khokhFront, kitchenFront, threeHorses, roadFront, wayIn, dark });
+  Object.assign(KT.SETS, { forester, street, garden, wall, armoury, troika, blueRoom, blueAndBedroom, revel });
+  Object.assign(KT.KIT, { bedroomFront, innFront, merchantFront, khokhFront, kitchenFront, threeHorses, roadFront, wayIn, dark });
 })();

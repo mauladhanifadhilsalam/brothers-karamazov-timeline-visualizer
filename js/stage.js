@@ -62,14 +62,16 @@
       for (let i = 1; i < keys.length; i++) if (time < keys[i][0]) { const k = ease((time - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])), a = keys[i - 1][1], b = keys[i][1], o = {}; for (const n of ['x', 'y', 'r']) o[n] = lerp(a[n] || 0, b[n] || 0, k); o.w = lerp(a.w ?? 1, b.w ?? 1, k); return o; }
       return keys[keys.length - 1][1];
     };
+    const going = (cue, time) => (cue.stop ? 1 - Math.min(1, Math.max(0, (time - cue.stop[0]) / (cue.stop[1] - cue.stop[0]))) : 1); // stop: [from, to]: the horses are pulled up, nothing jogs any more
     function moveFlats(cue, time, t) {
+      const run = going(cue, time);
       for (const n of cur.nodes) {
         const u = n.userData; if (!u.mesh || !(u.drift || u.jog || u.near || (cue.moves && cue.moves[u.id]))) continue;
         const m = cue.moves && cue.moves[u.id] ? track(cue.moves[u.id], time) : {}, go = still ? 0 : t;
         let x = m.x || 0, y = m.y || 0, r = m.r || 0;
         if (u.near && view.phone) x -= Math.sign(u.home.x) * u.near; // closer to the middle on a narrow screen
         if (u.drift) x += ((go * u.drift.v) % u.drift.every + u.drift.every) % u.drift.every - u.drift.every;
-        if (u.jog) { const p = go * u.jog.rate + (u.jog.phase || 0); y += Math.abs(Math.sin(p)) * u.jog.up; r += Math.sin(p * 2) * (u.jog.tip || 0); }
+        if (u.jog) { const p = go * u.jog.rate + (u.jog.phase || 0); y += Math.abs(Math.sin(p)) * u.jog.up * run; r += Math.sin(p * 2) * (u.jog.tip || 0) * run; }
         const w = m.w ?? 1, hx = u.hinge ?? u.home.x;
         u.mesh.position.set(hx + (u.home.x - hx) * w + x, u.home.y + y, u.home.z); u.mesh.rotation.z = r; if (u.hinge !== undefined) u.mesh.scale.x = u.k * w;
       }
@@ -222,7 +224,7 @@
         if (hang > 0.001) { const n = a.puppet.now, m = {}; for (const j in LIMP) m[j] = lerp(n[j], LIMP[j] + Math.sin(t * 6 + i) * 8, hang); a.puppet.pose(m); }
         else if (idle) a.puppet.pose({ lean: a.puppet.now.lean + Math.sin(t * 1.1 + i * 2) * 0.35 * (c.still ? 0 : 1), head: a.puppet.now.head + Math.sin(t * 0.8 + i * 1.7) * 0.9 });
         const g = a.puppet.group, s = c.size;
-        const bob = c.jog && !still ? Math.abs(Math.sin(t * c.jog.rate + (c.jog.phase || 0))) * c.jog.up : 0;
+        const bob = c.jog && !still ? Math.abs(Math.sin(t * c.jog.rate + (c.jog.phase || 0))) * c.jog.up * going(KT.CUES[state.id], time) : 0;
         if (c.when) for (const part in c.when) { const n = a.puppet.nodes[part], w = c.when[part]; let v = false; for (let j = 0; j < w.length; j += 2) v ||= time >= w[j] && time < (w[j + 1] ?? 1e9); if (n) n.visible = v; } // [from, to, from, to ...]
         const z = c.z + a.puppet.now.z; // a pose may step into the depth of the stage: through a doorway, into a coach
         const [rx, ry] = rideOn(c.ride);
@@ -298,11 +300,12 @@
     new ResizeObserver(resize).observe(host); resize();
 
     /* Where everybody's head is in the picture, for the name labels: crown and middle of the face in pixels, r half the height of the head.
-       A cue says quiet: [from, to] for someone who is on stage but cannot be seen, behind a door or below the flames. */
+       A cue says quiet: [from, to, from, to, ...] for someone who is on stage but cannot be seen, behind a door or below the flames. */
+    const hushed = (q, t) => { for (let i = 0; q && i < q.length; i += 2) if (t >= q[i] && t < (q[i + 1] ?? 1e9)) return true; return false; };
     function heads() {
       const up = cur && lower >= 1 && veil.k < 0.02, e = view.h / 2 * view.aspect, edge = view.phone ? 1 : (Math.min(e, HOUSE) - view.drape + 0.3) / e, high = 1 - 1.9 / view.h, T = state.time;
       const at = (n, x, y) => { n.localToWorld(v.set(x, y, 0)).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, v.x, v.y]; };
-      return actors.map(a => { const n = a.puppet.nodes.head || a.puppet.nodes.torso, [x, y, k] = at(n, 0.02, 0.96), [cx, cy, , top] = at(n, 0.02, 0.48), q = a.cue.quiet; return { who: a.cue.who, x, y, cx, cy, r: Math.hypot(x - cx, y - cy), on: !!(up && a.on && Math.abs(k) < edge && top < high && !(q && T >= q[0] && T < q[1])) }; });
+      return actors.map(a => { const n = a.puppet.nodes.head || a.puppet.nodes.torso, [x, y, k] = at(n, 0.02, 0.96), [cx, cy, , top] = at(n, 0.02, 0.48), q = a.cue.quiet; return { who: a.cue.who, x, y, cx, cy, r: Math.hypot(x - cx, y - cy), on: !!(up && a.on && Math.abs(k) < edge && top < high && !hushed(q, T)) }; });
     }
 
     /* ---------- hands on ---------- */
@@ -347,7 +350,7 @@
       if (slow > 0.7 && quality > 0.62) { quality *= 0.8; slow = 0; resize(); }
       tick(now);
     }
-    const stage = { show, replay, heads, curtain: drawCurtain, get covered() { return veil.k > 0; }, get done() { return !!cur && !stage.busy && veil.k === 0 && state.time >= KT.CUES[state.id].length; }, state, look, view, tick, lights, get busy() { return !!old || setIn < 1 || lower < 1; }, get frames() { return frames; }, get memory() { return { ...renderer.info.memory, sets: built.size, puppets: Object.keys(puppets).length }; }, warm: id => { const c = KT.CUES[id]; if (!c) return; buildSet(c); c.cast.forEach(q => { const p = callPuppet(q); p.group.visible = p.shadow.visible = actors.some(a => a.puppet === p); }); } };
+    const stage = { show, replay, heads, get actors() { return actors; }, curtain: drawCurtain, get covered() { return veil.k > 0; }, get done() { return !!cur && !stage.busy && veil.k === 0 && state.time >= KT.CUES[state.id].length; }, state, look, view, tick, lights, get busy() { return !!old || setIn < 1 || lower < 1; }, get frames() { return frames; }, get memory() { return { ...renderer.info.memory, sets: built.size, puppets: Object.keys(puppets).length }; }, warm: id => { const c = KT.CUES[id]; if (!c) return; buildSet(c); c.cast.forEach(q => { const p = callPuppet(q); p.group.visible = p.shadow.visible = actors.some(a => a.puppet === p); }); } };
     requestAnimationFrame(loop);
     onReady && onReady(stage);
     return stage;

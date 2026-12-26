@@ -217,7 +217,6 @@
     dmitriQuilt: () => { const r = dm({ tone: 0.95, plain: true, torso: { lapel: false }, props: { quilt } }); for (const k of ['shF', 'shB']) r.parts[k] = { ...r.parts[k], box: [-22, -110, 62, 124], draw: bareLeg }; r.parts.quilt.spot = '#d95926'; return r; },
     dmitriRag: () => dm({ tone: 0.7, props: held('rag', { at: [2, -20], z: 4 }) }),
     driver: () => peasant(head({ hair: 'none', hat: 'cap', beard: 'full', beardTone: 0.45, nose: 13 }), { tone: 0.6, props: held('lantern', { spot: '#ffc766', z: 4 }) }),
-    andreyWhip: () => peasant(head({ hair: 'none', hat: 'cap', beard: 'full', beardTone: 0.7, nose: 15, gaunt: 1 }), { tone: 0.6, leg: 1.08, props: held('whip', { rot: 30, z: 4 }) }),
     trifonCards: () => peasant(head({ hair: 'parted', hairTone: 0.4, beard: 'full', beardTone: 0.4, fat: 8, nose: 12 }), { tone: 0.62, belly: 14, props: held('pack', { at: [2, -26], z: 4 }) }),
     khokhlakovaIkon: () => { const r = CAST.khokhlakova(); r.parts.held = { ...PROPS.neckIkon, on: 'handF', at: [2, -18], z: 4 }; return r; },
     peasantA: () => peasant(head({ hair: 'short', hairTone: 0.6, beard: 'full', beardTone: 0.65, nose: 13, brow: 1 }), { tone: 0.5 }),

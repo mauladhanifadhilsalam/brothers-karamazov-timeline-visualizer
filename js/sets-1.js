@@ -332,20 +332,6 @@
     f.push(beamTop(8.6, 0.5));
     return { flats: f, floor: FL.wood(12, 0.6) };
   }
-  /* The road to Mokroye: everything runs past except the troika. */
-  function troika({} = {}) {
-    const f = [skyFlat('night', { seed: 27, stars: 130 })];
-    f.push(put(-10.6, [-18, 0, 56, 4.6], p => { const r = seeded(6); for (const o of [0, 20, 40]) { p.piece(blob([[-18 + o - 0.5, 0, 1], [-18 + o - 0.5, 1.6, 1], [-14 + o, 2.3], [-9 + o, 1.5], [-3 + o, 2.2], [2.3 + o, 1.6, 1], [2.3 + o, 0, 1]]), { tone: 0.45, dir: 4, puff: 0.5, edge: 0.05 }); const q = seeded(12); for (let i = 0; i < 26; i++) { const x = -17.6 + o + i * 0.76, h = 1.6 + q() * 1.6; p.piece(poly([[x - 0.42, 1.3], [x, 1.5 + h], [x + 0.42, 1.3]]), { tone: 0.24, dir: 80, edge: 0.04 }); } } }, { self: 0.3, drift: { v: -1.5, every: 20 }, from: 'left', ppu: 36 }));
-    f.push(put(-6.4, [-16, 0, 48, 9.6], p => { for (const o of [0, 16, 32]) { const r = seeded(23); for (const [x, h, l] of [[-14.6, 8.6, 0.3], [-9.8, 7.4, -0.3], [-6.2, 9.0, 0.4], [-2.6, 7.8, 0.2]]) tree(p, x + o, h, { lean: l, birch: true, tone: 0.5, r }); } }, { self: 0.12, drift: { v: -7, every: 16 }, from: 'left', ppu: 42 }));
-    const jog = (rate, up, phase, tip) => ({ rate, up, phase, tip });
-    f.push(put(-4.0, [0.4, 0, 9.6, 6.6], p => horse(p, 5.55, 0.75, 1.36, { gallop: true, tone: 0.85, phase: 2 }), { jog: jog(7.2, 0.2, 1.2, 0.02), from: 'right' }));
-    f.push(put(-3.4, [0.0, 0, 9.4, 6.6], p => horse(p, 4.6, 0.3, 1.46, { gallop: true, tone: 0.5, phase: 0.6, bow: true }), { jog: jog(7.2, 0.16, 0, 0.015), from: 'right' }));
-    f.push(put(-2.9, [-0.4, 0, 9.4, 6.4], p => horse(p, 3.3, -0.05, 1.46, { gallop: true, tone: 0.9, phase: -0.8 }), { jog: jog(7.2, 0.2, 2.1, 0.02), from: 'right' }));
-    f.push(put(-3.7, [-8.6, 0.6, 7.4, 3.2], p => { p.piece(blob([[-8.2, 1.3, 1], [-8.45, 2.9, 1], [-2.0, 2.5, 1], [-1.5, 1.3, 1]]), { tone: 0.3, dir: 90, edge: 0.05 }); }, { jog: jog(9, 0.1, 0, 0.012), from: 'left' }));
-    f.push(put(-2.75, [-8.8, 0, 11.5, 3.6], p => { p.piece(blob([[-8.3, 1.05, 1], [-8.6, 2.5, 1], [-7.9, 2.35], [-5, 2.0], [-2.1, 2.1, 1], [-1.4, 1.1, 1], [-5, 0.95]]), { tone: 0.75, dir: 6, puff: 0.3, edge: 0.06 }); for (const x of [-7.4, -6.2, -5.0, -3.8, -2.7]) p.line(open([[x, 1.05], [x - 0.1, 2.15]]), 0.06); wheel(p, -6.9, 0.85, 0.85); wheel(p, -2.8, 0.85, 0.85); p.line(open([[-1.6, 1.35], [2.4, 1.9]]), 0.14, 0.9, 8); const r = seeded(2); for (let i = 0; i < 40; i++) leaf(p, -7.8 + r() * 4.8, 2.0 + r() * 0.35, 0.5 + r() * 0.5, r() * 3.1, { tone: 0.75 }); }, { jog: jog(9, 0.1, 0, 0.012), from: 'left' }));
-    f.push(put(-0.6, [-20, -0.8, 60, 2.6], p => { for (const o of [0, 20, 40]) { const r = seeded(51); for (let i = 0; i < 130; i++) { const x = -20 + o + r() * 20; leaf(p, x, -0.75 + r() * 0.35, 0.7 + r() * 1.0, 1.75 + r() * 0.8, { tone: 0.25 + r() * 0.4 }); } } }, { drift: { v: -16, every: 20 }, from: 'down', ppu: 34 }));
-    return { flats: f, floor: FL.road(17) };
-  }
 
   /* =====================================================================  Mokroye  ===================================================================== */
   /* The guests' room: sofa, round table, and "divided in two by cotton curtains, behind which was a huge bed" (VIII.7-8) */
@@ -442,6 +428,6 @@
     return { flats: f, floor: FL.wood(41, 0.3) };
   }
 
-  Object.assign(KT.SETS, { ring, yard, cellar, parlour, copse, lodgeYard, salon, bedroom, troika, inn, dance, lodge, train, steppe });
+  Object.assign(KT.SETS, { ring, yard, cellar, parlour, copse, lodgeYard, salon, bedroom, inn, dance, lodge, train, steppe });
   Object.assign(KT.KIT, { cellFront, parlourFront, frontFloor, paper, window_, door, table, candlestick, flames, sofa, stove, bed, mirror, picture, curtain, beamTop, skyFlat, tree, fence, house, glowFlat, wheel, horse, coach, carriage, wheelAt, flip, FL, put, FULL });
 })();

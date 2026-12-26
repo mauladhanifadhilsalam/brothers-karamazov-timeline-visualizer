@@ -35,17 +35,23 @@
     crickets: [5, 0.1, () => t => { const s = (x, f, rate, on) => { const n = (x * rate) % 1; return n < on ? Math.sin(TAU * f * x) * Math.pow(Math.sin(n / on * Math.PI), 2) * (0.6 + 0.4 * Math.sin(TAU * x * 31)) : 0; }; return s(t, 4150, 2.4, 0.5) * 0.5 + s(t + 0.17, 4480, 1.8, 0.45) * 0.35; }],
     drip: [7, 0.4, () => { const d = [[0.6, 0.9, 620], [2.9, 0.6, 780], [4.4, 1, 560], [6.1, 0.5, 830]]; return t => { let y = 0; for (const [a, v, f] of d) { const q = t - a; if (q > 0 && q < 0.4) y += Math.sin(TAU * (f * q + 900 * q * q)) * Math.exp(-q * 22) * v; } return y * 0.6; }; }],
     troika: [3.36, 0.4, () => { const J = [], H = []; for (let i = 0; i < 8; i++) { J.push([i * 0.42 + 0.01, 1]); if (i % 2 === 0) J.push([i * 0.42 + 0.18, 0.6]); H.push([i * 0.42, 0.9], [i * 0.42 + 0.13, 0.6], [i * 0.42 + 0.21, 0.75]); } const h = thump(150, 80, 30), hoof = chain(H, h); return t => { let y = 0; for (const [a, v] of J) if (t >= a && t < a + 0.3) y += chimes(t, a, [2350, 3120, 4080, 5300], 15) * v; return y * 0.42 + hoof(t) * 0.34; }; }],
+    band: [7.2, 0.3, () => { // "fiddles and zithers" (VIII.8): a little dance tune of our own
+      const B = 0.225, hz = n => 220 * Math.pow(2, n / 12), T = [12, 15, 19, 19, 17, 15, 14, 15, 17, 17, 20, 19, 17, 15, 14, null, 19, 19, 17, 15, 14, 15, 17, 14, 15, 12, 14, 11, 12, 12, 12, null], G = [0, -5, 0, -5, -7, 0, -5, -1, 0, -5, -1, -5, -7, -5, 0, 0];
+      const pluck = (q, f, d) => (Math.sin(TAU * f * q) + 0.5 * Math.sin(TAU * f * 2 * q) * Math.exp(-q * 5) + 0.3 * Math.sin(TAU * f * 3 * q) * Math.exp(-q * 9)) * Math.exp(-q * d) * Math.min(1, q * 700), bow = (q, f, len) => { let y = 0; for (let h = 1; h < 6; h++) y += Math.sin(TAU * f * h * q + 0.05 * h * Math.sin(TAU * 5.6 * q)) / h; return y * Math.min(1, q * 26) * Math.min(1, Math.max(0, (len - q) * 22)); };
+      return t => { const i = Math.floor(t / B) % 32, k = Math.floor(t / (2 * B)) % 16; let y = 0; for (const j of [i, i - 1]) if (j >= 0 && T[j] != null) y += pluck(t - Math.floor(t / B) * B + (i - j) * B, hz(T[j]), 7) * 0.5; if (T[i] != null) y += bow(t % B, hz(T[i]), B) * 0.2; y += pluck(t % (2 * B), hz(G[k] - 12), 5) * 0.55 + (Math.floor(t / B) % 2 ? pluck(t % B, hz(G[k]), 14) + pluck(t % B, hz(G[k] + 3), 14) : 0) * 0.2; return y * 0.5; };
+    }],
     train: [2.8, 0.55, () => { const l = low(170), c = chain([[0.1, 1], [0.26, 0.7], [1.5, 1], [1.66, 0.7]], thump(230, 110, 24)); return t => l(rnd()) * 1.1 + c(t) * 0.42; }],
     press: [1.4, 0.5, () => { const a = chain([[0.05, 1], [0.7, 0.55]], thump(190, 62, 11)), b = band(300, 1600); return t => a(t) * 0.7 + b(rnd()) * 0.14 * Math.max(0, Math.sin(TAU * t / 1.4 - 1)); }],
     room: [6, 0.2, () => { const c = [[0.02, 1], [1.02, 0.7], [2.02, 1], [3.02, 0.7], [4.02, 1], [5.02, 0.7]], b = band(1400, 4200); return t => { let k = 0; for (const [a, v] of c) k += hit(t, a, 130) * v; return b(rnd()) * k * 0.55; }; }], // a clock
   };
 
   /* What is heard, and when. Times are seconds into the scene and follow the acting in the cues. */
-  const AMB = { b1: 'crickets', b3: 'crickets', b10: 'rain', b12: 'fire', d1c: 'room', d1e: 'birds', d1j: 'crickets', d2a: 'birds', d2c: 'birds', d2f: 'room', d2h: 'birds', d2i: 'room', d2j: 'drip', d2k: 'crickets', d3a: 'birds', d3c: 'room', d3f: 'crickets', d3h: 'crickets', d3i: 'crickets', d3l: 'troika', d3m: 'crickets', m3: 'room', m5: 'train', m8: 'wind', g1: 'room', g5: 'room', n1: 'wind', n5: 'drip', n6: 'wind', n7: 'room', n8: 'wind', n9: 'room', n10: 'wind', e1: 'room', e4: 'wind', f1: 'room', f2: 'birds', f3: 'press', f5: 'wind', x1: 'birds', x4: 'fire', x5: 'fire', d2j: 'drip' };
+  const AMB = { b1: 'crickets', b3: 'crickets', b10: 'rain', b12: 'fire', d1c: 'room', d1e: 'birds', d1j: 'crickets', d2a: 'birds', d2c: 'birds', d2f: 'room', d2h: 'birds', d2i: 'room', d2j: 'drip', d2k: 'crickets', d3a: 'birds', d3c: 'room', d3f: 'crickets', d3h: 'crickets', d3i: 'crickets', d3l: [[0, 'troika'], [37.6, 'crickets']], d3m: 'crickets', m1: [[61.2, 'band']], m2: [[0, 'band'], [22.6, 'wind'], [38.4, 'band'], [70.6, null], [84.4, 'band']], m4: [[3, 'room']], m3: 'room', m5: 'train', m8: 'wind', g1: 'room', g5: 'room', n1: 'wind', n5: 'drip', n6: 'wind', n7: 'room', n8: 'wind', n9: 'room', n10: 'wind', e1: 'room', e4: 'wind', f1: 'room', f2: 'birds', f3: 'press', f5: 'wind', x1: 'birds', x4: 'fire', x5: 'fire' }; // or [[from second, name], ...]
+  const bedAt = (id, t) => { const a = AMB[id]; if (!Array.isArray(a)) return a || null; let b = null; for (const [at, name] of a) if (t >= at) b = name; return b; };
   const HIT = {
     b2: [[8.9, 'rustle', 0.5], [10.4, 'rustle', 0.7]], b4: [[4.7, 'bell', 0.6]], b6: [[1.95, 'slap'], [2.6, 'slap'], [6.6, 'slap', 0.8], [7.8, 'rustle', 0.6], [11.58, 'slam', 0.5]], b10: [[6.72, 'thunder']], d1a: [[0.2, 'bell', 0.6]], d1d: [[9.43, 'thud'], [9.93, 'thud'], [10.43, 'thud'], [16.85, 'thud', 0.7]], d1h: [[1.95, 'slam', 0.45], [4.28, 'slap'], [4.72, 'thud'], [5.28, 'slam'], [6.4, 'glass'], [10.7, 'thud'], [11.22, 'thud', 0.5], [11.72, 'thud', 0.5], [12.22, 'thud', 0.5]],
     d2c: [[3.45, 'knock', 0.5], [4.45, 'thud', 0.3], [5.35, 'thud', 0.5], [6.65, 'knock', 0.7], [6.75, 'thud', 0.4], [6.85, 'knock', 0.4], [8.45, 'thud', 0.5], [9.45, 'thud', 0.6], [9.55, 'knock', 0.4], [15.3, 'thud', 0.6], [16.25, 'knock', 0.6]], d2l: [[24.8, 'bell'], [28.6, 'bell', 0.7]], d3b: [[1.75, 'thud', 0.7], [2.1, 'thud', 0.8], [2.45, 'thud', 0.8], [2.85, 'thud']], d3c: [[0.3, 'bell', 0.6], [15.55, 'slam', 0.8], [34.4, 'thud', 0.7], [37.1, 'bell', 0.7]], d3h: [[0.45, 'slam', 0.6], [8.8, 'creak', 0.7], [9.55, 'rustle', 0.5], [39, 'knock', 0.8], [39.6, 'knock', 0.8], [40.05, 'knock', 0.8], [40.3, 'knock', 0.8], [40.55, 'knock', 0.8], [42.1, 'creak', 0.8]], d3i: [[0.65, 'creak', 0.8], [17.42, 'thud', 0.8], [17.95, 'thud'], [20.72, 'thud', 0.4]],
-    m1: [[3.4, 'rustle']], m2: [[0.5, 'knock', 0.6], [1, 'knock', 0.6], [1.5, 'knock', 0.6], [2, 'knock', 0.6], [2.5, 'knock', 0.6], [3, 'knock', 0.6]], m3: [[1.5, 'creak', 0.8], [2.3, 'thud', 0.25], [3, 'thud', 0.25], [3.8, 'thud', 0.25]],
+    m1: [[9.9, 'rustle', 0.5], [20.3, 'glass', 0.35], [22.3, 'glass', 0.4], [24.1, 'glass', 0.4], [28.2, 'thud', 0.6], [38.4, 'slap', 0.8], [40.5, 'creak', 0.7], [47, 'rustle', 0.4], [70.3, 'thud', 0.8], [75.35, 'slam'], [76, 'knock', 0.4]], m2: [[3.3, 'rustle', 0.4], [14.8, 'slap', 0.45], [15.22, 'slap', 0.45], [15.64, 'slap', 0.45], [16.06, 'slap', 0.45], [16.48, 'slap', 0.45], [16.9, 'slap', 0.45], [17.32, 'slap', 0.45], [17.74, 'slap', 0.45], [22.2, 'creak', 0.5], [59.3, 'glass', 0.4], [64.3, 'knock', 0.8], [64.7, 'knock', 0.8], [65.1, 'knock', 0.8], [70.6, 'thud', 0.4], [84, 'slam', 0.5]], m3: [[1.5, 'creak', 0.8], [2.3, 'thud', 0.25], [3, 'thud', 0.25], [3.8, 'thud', 0.25]],
     g2: [[0.4, 'bell'], [3.4, 'bell', 0.7]], g4: [[2.3, 'slap']], n4: [[3.33, 'slam']], n6: [[2.0, 'rustle'], [2.3, 'rustle']], n7: [[2.6, 'rustle']], n8: [[3.5, 'thud', 0.8]], n9: [[1.2, 'creak', 0.7], [4.4, 'bell', 0.8]], n10: [[3, 'glass'], [4.5, 'knock'], [4.86, 'knock'], [5.22, 'knock']],
     t1: [[0.3, 'knock'], [0.6, 'knock']], t3: [[2.4, 'rustle']], t4: [[1.2, 'rustle']], t6: [[0.4, 'bell', 0.7]], e1: [[0.5, 'bell', 0.7]], e4: [[0.6, 'bell', 0.5]], f1: [[2.2, 'bell', 0.6]], f5: [[0.8, 'bell', 0.7]], x2: [[1.3, 'slap'], [2.2, 'slap'], [7, 'creak', 0.6], [14.8, 'thud', 0.4], [21.2, 'shot'], [25.1, 'rustle', 0.6]], x5: [[4, 'rustle', 0.5], [9.1, 'thud', 0.6], [23.08, 'creak', 0.8]],
     d1c: [[0.6, 'thud', 0.4], [1.2, 'thud', 0.4]],
@@ -75,6 +81,8 @@
     d3d: [[1.2, 'creak', 0.6], [12.5, 'creak', 0.7], [18.3, 'creak', 0.6], [21.75, 'creak', 0.6]],
     d3g: [[13.6, 'creak', 0.5], [14.2, 'creak', 0.5], [14.8, 'creak', 0.5], [23, 'slam', 0.8], [31.8, 'creak', 0.6]],
     d3k: [[0.3, 'slam', 0.7], [17.6, 'creak', 0.6], [47.6, 'glass', 0.35], [52, 'thud', 0.4]],
+    d3l: [[1.65, 'slap', 0.6], [8.5, 'slap', 0.6], [23, 'slap', 0.6], [39.75, 'thud', 0.6], [47, 'rustle', 0.5]],
+    m4: [[0.6, 'bell', 0.25], [17.4, 'thud', 0.7], [26, 'rustle', 0.4], [32.7, 'thud', 0.5], [37.4, 'thud', 0.5], [57.6, 'thud', 0.4]],
   };
   for (const m of KT.MEET || []) HIT[m.id] = m.id === 'meet-now' ? [1.2, 2.3, 3.4, 4.5, 6.1, 7.4].map(t => [t, 'rustle', 0.7]) : [1.5, 2.9, 4.3].map(t => [t, 'thud', 0.35]); // ribbons drawn; things let down on their cords
 
@@ -105,14 +113,14 @@
 
   let ctx = null, d = null, on = false, now = { id: null, t: 0 };
   KT.Sound = {
-    AMB, HIT, desk, available: !!AC, get on() { return on; },
+    AMB, HIT, bedAt, desk, available: !!AC, get on() { return on; },
     toggle() {
       if (!AC) return false;
       if (!ctx) { ctx = new AC(); d = desk(ctx); d.master.gain.value = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend(); else if (on) ctx.resume(); }); }
-      on = !on; if (on) ctx.resume(); d.master.gain.setTargetAtTime(on ? 0.85 : 0, ctx.currentTime, 0.1); d.loop(on ? AMB[now.id] : null); return on;
+      on = !on; if (on) ctx.resume(); d.master.gain.setTargetAtTime(on ? 0.85 : 0, ctx.currentTime, 0.1); d.loop(on ? bedAt(now.id, now.t) : null); return on;
     },
-    scene(id, quiet) { const same = id === now.id; now = { id, t: 0 }; if (!on) return; if (id && !same && !quiet) d.hit('scenery', 0.5); d.loop(AMB[id] || null); },
+    scene(id, quiet) { const same = id === now.id; now = { id, t: 0 }; if (!on) return; if (id && !same && !quiet) d.hit('scenery', 0.5); d.loop(bedAt(id, 0)); },
     curtain() { if (on) d.hit('curtain', 0.7); },
-    tick(t) { if (t < now.t) now.t = 0; if (on && now.id) for (const [at, name, vel] of HIT[now.id] || []) if (at > now.t && at <= t) d.hit(name, vel); now.t = t; },
+    tick(t) { if (t < now.t) now.t = 0; if (on && now.id) { for (const [at, name, vel] of HIT[now.id] || []) if (at > now.t && at <= t) d.hit(name, vel); if (Array.isArray(AMB[now.id])) d.loop(bedAt(now.id, t)); } now.t = t; },
   };
 })();
