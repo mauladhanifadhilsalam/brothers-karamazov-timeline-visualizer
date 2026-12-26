@@ -285,19 +285,6 @@
     if (kites) f.push(note('n1', -0.9), note('n2', 0.35));
     return { flats: f, floor: snow ? FL.snow(8) : FL.road(48) };
   }
-  /* The forester's hut: samovar gone out, "an empty rum bottle", a candle, and "the room was full of charcoal fumes from the stove" (VIII.2) */
-  function forester() {
-    const f = [];
-    f.push(put(-6.4, FULL, p => { logs(p, -13, 0, 26, 12.4, { size: 0.66, tone: 0.36, r: seeded(52) }); window_(p, -2.1, 4.3, 1.6, 1.7, { panes: [2, 2] }); icon(p, 5.9, 6.0, 1.2, 1.6); p.piece(rect(2.0, 3.9, 4, 0.2), { tone: 0.8, dir: 0, edge: 0.05 }); for (const x of [2.5, 3.2, 4.1]) p.piece(blob([[x - 0.25, 4.1, 1], [x - 0.3, 4.6], [x + 0.3, 4.6], [x + 0.25, 4.1, 1]]), { tone: 0.6, dir: 0, puff: 0.15, edge: 0.05 }); p.line(open([[-0.2, 7.5], [-0.2, 5.4]]), 0.08, 0.9, 90); p.piece(blob([[-0.6, 5.5], [-0.5, 4.4, 1], [0.1, 4.4, 1], [0.2, 5.5]]), { tone: 0.4, dir: 90, edge: 0.05 }); }));
-    f.push(put(-5.6, [-8.4, 0, 4.6, 9.4], p => { stove(p, -7.8, 0, 3.4, 5.4); p.piece(rect(-6.8, 5.6, 1.2, 3.8), { tone: 0.8, dir: 0, puff: 0.2, edge: 0.05 }); }, { from: 'left' }));
-    f.push(put(-5.5, [-7.6, 0.2, 3, 1.6], p => { p.piece(blob([[-6.9, 0.4, 1], [-6.9, 0.95], [-6.1, 1.2], [-5.3, 0.95], [-5.3, 0.4, 1]]), { tone: 1, dir: 20 }); for (let i = 0; i < 9; i++) p.cut(oval(-6.7 + i * 0.16, 0.55 + (i % 3) * 0.13, 0.07), { tone: 0.1 }); }, { self: 0.8, spot: '#ff7a38', spotK: 1, from: 'left' }));
-    f.push(put(-4.9, [1.0, 0, 8, 2.2], p => { p.piece(rect(1.4, 1.05, 7.2, 0.3), { tone: 0.75, dir: 0, puff: 0.1, edge: 0.05 }); for (const x of [1.8, 5.0, 7.9]) p.piece(rect(x, 0, 0.26, 1.1), { tone: 0.6, dir: 90, edge: 0.05 }); p.piece(blob([[1.5, 1.35], [1.45, 1.8], [2.2, 2.1], [3.1, 1.95], [3.4, 1.35]]), { tone: 0.3, dir: 40, puff: 0.3, edge: 0.06 }); }, { from: 'right' }));
-    f.push(put(-3.0, [-2.9, 0, 4.8, 4.6], p => { table(p, -0.5, 0, 3.8, 1.9, { cloth: false, tone: 0.7 }); p.piece(rect(-2.4, 1.82, 3.8, 0.2), { tone: 0.8, dir: 0, edge: 0.05 }); samovar(p, -1.6, 2.02, 1.05); bottle(p, -0.55, 2.02, 1.25, 0.7); p.g.save(); p.g.translate(0.05, 2.2); p.g.rotate(-1.5); bottle(p, 0, 0, 1.1, 0.5); p.g.restore(); candlestick(p, 0.95, 2.02, 0.55); }, { from: 'down' }), flames([[0.95, 2.58, 0.9]], -2.95));
-    const smoke = (z, y, sd, v) => put(z, [-16, y, 44, 4.4], p => { for (const o of [0, 14, 28]) { const r = seeded(sd); for (let i = 0; i < 9; i++) { const x = -16 + o + r() * 12, h = y + 0.4 + r() * 3.4, w = 2 + r() * 2.6; p.line(open([[x - w * 0.5, h], [x - w * 0.2, h + 0.28], [x + w * 0.15, h - 0.14], [x + w * 0.42, h + 0.22], [x + w * 0.62, h + 0.08], [x + w * 0.56, h - 0.14], [x + w * 0.46, h - 0.02]]), 0.07 + r() * 0.05, 0.95, 0); } } }, { self: 0.35, drift: { v, every: 14 }, ppu: 44, from: 'left' });
-    f.push(smoke(-4.5, 3.3, 8, 0.55), smoke(-3.6, 4.9, 17, 0.8), smoke(-1.7, 6.0, 26, 1.1));
-    f.push(beamTop(8.4, 0.4));
-    return { flats: f, floor: FL.wood(55, 0.4) };
-  }
   /* Lise's room, cut away so you can see who is behind the door */
   function liseroom({ night = false } = {}) {
     const f = [];
@@ -406,6 +393,6 @@
     return { flats: f, floor: FL.road(67) };
   }
 
-  Object.assign(KT.SETS, { portico, ikonwall, refectory, summerhouse, dining, katroom, crossroads, hermits, ditch, stone, forester, liseroom, gardenseat, tavern, dungeon, gate });
+  Object.assign(KT.SETS, { portico, ikonwall, refectory, summerhouse, dining, katroom, crossroads, hermits, ditch, stone, liseroom, gardenseat, tavern, dungeon, gate });
   Object.assign(KT.KIT, { card, bush, bushAt, lattice, dome, armchair, armrest, invalid, samovar, bottle, cup, plate, imp, kite });
 })();

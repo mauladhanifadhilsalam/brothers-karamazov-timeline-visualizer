@@ -274,21 +274,6 @@
     f.push(put(-4.5, [-5.2, 0, 3.6, 13], p => { p.piece(blob([[-3.9, 0, 1], [-3.62, 1.2], [-3.55, 13, 1], [-2.75, 13, 1], [-2.7, 1.1], [-2.2, 0.1, 1], [-2.9, 0.25], [-3.3, 0.02, 1]]), { tone: 0.6, dir: 90, puff: 0.35, edge: 0.07 }); for (let i = 0; i < 26; i++) { const y = 0.5 + i * 0.48; p.line(open([[-3.5 + (i % 3) * 0.2, y], [-3.42 + (i % 3) * 0.2, y + 0.4]]), 0.07, 0.2, 90); } p.piece(blob([[-3.9, 0, 1], [-4.6, 0.12], [-5.1, 0.02, 1]]), { tone: 0.5, edge: 0.05 }); }, { from: 'up', id: 'trunk' })); // the tree he leans against
     return { flats: [...f, ...parlourFront()], floor: FL.grass(41) };
   }
-  /* The town by day or night: Samsonov's "very large and gloomy" house on the right. */
-  function street({ time = 'dusk', snow = false, lamp = true } = {}) {
-    const f = [skyFlat(time, { seed: 31, stars: time === 'night' ? 50 : 0 })], glow = [];
-    f.push(put(-9.6, [-14, 0, 28, 10.5], p => {
-      house(p, -13, 4.6, 3.4, { cols: 2, rows: 1, roof: 1.7, r: seeded(2) }); house(p, -7.6, 4.0, 4.2, { cols: 2, rows: 2, roof: 1.3, stone: true, r: seeded(3) });
-      p.piece(rect(-2.4, 0, 1.7, 6.4), { tone: 0.9, dir: 0, puff: 0.5, edge: 0.05 }); p.piece(blob([[-2.2, 6.4, 1], [-2.65, 7.1], [-2.4, 7.8], [-1.55, 9.0, 1], [-0.7, 7.8], [-0.45, 7.1], [-0.9, 6.4, 1]]), { tone: 0.8, dir: 90, puff: 0.6, edge: 0.05 }); p.line(open([[-1.55, 8.9], [-1.55, 9.9]]), 0.1, 1, 90); p.line(open([[-1.85, 9.5], [-1.25, 9.5]]), 0.09, 1, 0);
-      for (const y of [4.6]) p.piece(blob([[-1.8, y - 0.6, 1], [-1.8, y + 0.3], [-1.55, y + 0.6], [-1.3, y + 0.3], [-1.3, y - 0.6, 1]]), { tone: 0.05, edge: 0.04 });
-      house(p, 0.3, 4.4, 3.2, { cols: 2, rows: 1, roof: 1.5, r: seeded(6) });
-    }, { from: 'left', self: 0.12 }));
-    f.push(put(-5.6, [2.6, 0, 11, 11.6], p => { glow.push(...house(p, 3.4, 9.6, 8.6, { cols: 4, rows: 3, stone: true, tone: 0.5, roof: 2.2, lit: [5], r: seeded(12) })); door(p, 4.3, 0.2, 1.7, 3.1, { tone: 0.4 }); }, { from: 'right' }));
-    f.push(...glowFlat(glow, -5.55).map(q => ({ ...q, from: 'right' })));
-    if (lamp) { f.push(put(-3.8, [-6.6, 0, 2.2, 7.2], p => { p.piece(rect(-5.62, 0, 0.2, 5.4), { tone: 0.8, dir: 90, puff: 0.08, edge: 0.05 }); p.piece(poly([[-6.0, 5.4], [-5.05, 5.4], [-4.85, 6.5], [-6.2, 6.5]]), { tone: 0.5, dir: 90, edge: 0.05 }); p.piece(poly([[-6.35, 6.5], [-4.7, 6.5], [-5.52, 7.1]]), { tone: 0.8, dir: 0, edge: 0.05 }); }, { from: 'left' })); f.push(flames([[-5.52, 5.6, 1.8]], -3.75)); }
-    f.push(put(-1.2, [-13, 0, 26, 1.5], p => { for (let i = 0; i < 8; i++) { const x = i < 4 ? -12.4 + i * 1.3 : 6.8 + (i - 4) * 1.4; p.piece(blob([[x - 0.24, 0, 1], [x - 0.24, 0.9], [x, 1.15], [x + 0.24, 0.9], [x + 0.24, 0, 1]]), { tone: 0.6, dir: 0, puff: 0.2, edge: 0.05 }); } }, { from: 'down' }));
-    return { flats: f, floor: snow ? FL.snow(6) : FL.road(8) };
-  }
   /* Grushenka's drawing-room: the "big, hard, clumsy sofa, with a mahogany back" (VII.3) */
   const strandsOf = g => { g.lineWidth = 0.025; g.strokeStyle = '#000'; for (const a of [-0.12, 0, 0.12]) g.stroke(open([[5.12 + a * 0.6, 1.98], [5.12 + a * 1.2, 2.2], [5.12, 2.55]])); };
   function parlour({ sick = false, onion = true } = {}) {
@@ -334,15 +319,6 @@
     f.push(flames([[-1.35, 8.24], [-0.62, 8.04], [0.62, 8.04], [1.35, 8.24]], -1.55, 0.9));
     return { flats: f, floor: FL.wood(7, 0.75) };
   }
-  /* The high garden fence, from the garden side (VIII.4) */
-  function wall({} = {}) {
-    const f = [skyFlat('night', { seed: 19, stars: 60 })];
-    f.push(put(-8.6, [-14, 0, 28, 11], p => { const r = seeded(4); house(p, 3.4, 5.6, 4.6, { cols: 3, rows: 1, roof: 2.6, tone: 0.4, r }); tree(p, -9.5, 10.2, { lean: 0.5, r }); tree(p, 11.4, 9.6, { lean: -0.4, r }); }, { from: 'right', self: 0.2 }));
-    f.push(put(-4.1, [-13.4, 0, 26.8, 5.6], p => fence(p, -13.4, 13.4, 5.15, { tone: 0.55, w: 0.74, r: seeded(14) }), { from: 'down' }));
-    f.push(put(-3.7, [-13, 0, 7, 11], p => { const r = seeded(33); tree(p, -9.6, 10.6, { lean: 0.8, tone: 0.6, r, leaves: 2 }); }, { from: 'left' }));
-    f.push(put(-0.9, [-12.6, -0.6, 25, 3.2], p => { const r = seeded(63); for (let i = 0; i < 260; i++) { const x = -12.6 + r() * 25, e = Math.abs(x) / 12; leaf(p, x, -0.55 + r() * 0.3, 0.5 + r() * 0.5 + e * 1.1, 1.57 + (r() - 0.5) * 1.3, { tone: 0.2 + r() * 0.35 }); } }, { from: 'down' }));
-    return { flats: f, floor: FL.grass(15) };
-  }
   /* His room as Marfa saw it from the window: "a candle alight", the torn envelope, the "narrow pink ribbon" (VIII.8, IX.2) */
   function bedroom({} = {}) {
     const f = [skyFlat('night', { seed: 3, stars: 40 })];
@@ -355,25 +331,6 @@
     f.push(put(-1.4, [2.2, 0, 2.6, 0.9], p => { p.line(open([[2.4, 0.12], [2.75, 0.42], [3.0, 0.14], [3.35, 0.36], [3.6, 0.1], [3.95, 0.3], [4.3, 0.1]]), 0.11, 1, 20); }, { from: 'down', spot: '#ff8fa8', spotK: 1, self: 0.4, id: 'ribbon' }));
     f.push(beamTop(8.6, 0.5));
     return { flats: f, floor: FL.wood(12, 0.6) };
-  }
-  /* Perhotin "used to buy pistols, revolvers, daggers, hang them on his wall and show them to acquaintances" (VIII.3) */
-  function armoury({} = {}) {
-    const f = [];
-    f.push(put(-6.3, FULL, p => {
-      paper(p, -13, 0, 26, 12.4, { tone: 0.45, motif: 'stripe', dado: 1.6 });
-      p.piece(rect(-2.7, 3.5, 6.6, 4.5), { tone: 0.35, dir: 30, puff: 0.1, edge: 0.06 }); for (let i = 0; i < 9; i++) p.cut(blob([[-2.3 + i * 0.73, 3.8], [-2.0 + i * 0.73, 4.05], [-2.3 + i * 0.73, 4.3], [-2.6 + i * 0.73, 4.05]]), { tone: 0.8, dir: 45 });
-      const sabre = (x, y, a, L) => { const c = Math.cos(a), s = Math.sin(a), q = (u, v, k) => [x + u * c - v * s, y + u * s + v * c, k]; p.piece(blob([q(-L, -0.35, 1), q(-L * 0.4, 0.02), q(L * 0.6, 0.1), q(L * 0.6, -0.05), q(-L * 0.4, -0.12)]), { tone: 1, dir: a * 57, edge: 0.04 }); p.piece(blob([q(L * 0.58, 0.22), q(L * 0.7, 0.22), q(L * 0.72, -0.2), q(L * 0.58, -0.2)]), { tone: 1, dir: 0, edge: 0.04 }); p.piece(rect(...q(L * 0.7, -0.06).slice(0, 2), 0.01, 0.01), {}); p.piece(poly([q(L * 0.7, 0.08), q(L * 0.98, 0.04), q(L * 0.98, -0.12), q(L * 0.7, -0.06)]), { tone: 0.6, dir: 0, edge: 0.04 }); };
-      sabre(0.6, 6.5, 0.62, 1.9); sabre(0.6, 6.5, 2.52, 1.9);
-      const pistol = (x, y, m, k = 1) => { const q = (u, v, z) => [x + u * m * k, y + v * k, z]; p.piece(poly([q(-0.2, 0.1), q(1.35, 0.1), q(1.35, -0.08), q(-0.2, -0.12)]), { tone: 1, dir: 0, edge: 0.04 }); p.piece(blob([q(-0.15, 0.12, 1), q(-0.5, 0.02), q(-0.72, -0.55), q(-0.5, -0.6), q(-0.25, -0.18), q(0.15, -0.14, 1)]), { tone: 0.65, dir: 40, puff: 0.1, edge: 0.04 }); p.line(oval(...q(0.05, -0.24).slice(0, 2), 0.12 * k), 0.05, 1, 0); };
-      pistol(-1.3, 5.4, 1); pistol(2.6, 5.4, -1); pistol(-1.5, 7.3, 1, 0.8); pistol(2.8, 7.3, -1, 0.8);
-      for (const x of [-0.2, 0.6, 1.4]) { p.piece(poly([[x - 0.09, 4.95], [x + 0.09, 4.95], [x, 3.9]]), { tone: 1, dir: 90, edge: 0.03 }); p.piece(rect(x - 0.22, 4.92, 0.44, 0.1), { tone: 1, dir: 0, edge: 0.03 }); p.piece(rect(x - 0.05, 5.0, 0.1, 0.35), { tone: 0.7, dir: 90, edge: 0.03 }); }
-      window_(p, 6.2, 3.4, 2.3, 4.0, { drapes: 0.6 }); door(p, -8.8, 0, 2.1, 5.2, { ajar: true });
-    }));
-    f.push(put(-3.9, [-6.0, 0, 3.4, 5.6], p => { p.piece(rect(-5.5, 0, 2.3, 2.1), { tone: 0.6, dir: 90, puff: 0.12, edge: 0.05 }); p.piece(rect(-5.65, 2.05, 2.6, 0.18), { tone: 1, dir: 0, edge: 0.04 }); p.piece(blob([[-5.2, 2.75], [-4.35, 2.85], [-3.5, 2.75], [-3.85, 2.25], [-4.85, 2.25]]), { tone: 1, dir: 0, puff: 0.2, edge: 0.05 }); mirror(p, -5.0, 3.4, 1.3, 1.5); }, { from: 'left' }));
-    f.push(put(-3.0, [4.4, 0, 4.4, 4.8], p => { table(p, 6.4, 0, 3.0, 2.0, { tone: 0.7 }); p.piece(blob([[6.0, 2.05, 1], [5.9, 2.35], [6.18, 2.65], [6.1, 3.2], [6.7, 3.2], [6.62, 2.65], [6.9, 2.35], [6.8, 2.05, 1]]), { tone: 0.9, dir: 0, puff: 0.14, edge: 0.04 }); }, { from: 'right' }));
-    f.push(put(-2.95, [5.4, 3.1, 2.1, 1.5], p => { p.piece(poly([[5.7, 3.2], [7.1, 3.2], [6.8, 4.2], [6.0, 4.2]]), { tone: 1, dir: 90, edge: 0.04 }); }, { self: 0.95, spot: '#ffd070', spotK: 0.9, from: 'right' }));
-    f.push(beamTop(8.7, 0.5));
-    return { flats: f, floor: FL.wood(9, 0.6) };
   }
   /* The road to Mokroye: everything runs past except the troika. */
   function troika({} = {}) {
@@ -485,6 +442,6 @@
     return { flats: f, floor: FL.wood(41, 0.3) };
   }
 
-  Object.assign(KT.SETS, { ring, yard, cellar, street, parlour, copse, lodgeYard, salon, wall, bedroom, armoury, troika, inn, dance, lodge, train, steppe });
+  Object.assign(KT.SETS, { ring, yard, cellar, parlour, copse, lodgeYard, salon, bedroom, troika, inn, dance, lodge, train, steppe });
   Object.assign(KT.KIT, { cellFront, parlourFront, frontFloor, paper, window_, door, table, candlestick, flames, sofa, stove, bed, mirror, picture, curtain, beamTop, skyFlat, tree, fence, house, glowFlat, wheel, horse, coach, carriage, wheelAt, flip, FL, put, FULL });
 })();

@@ -132,97 +132,10 @@
     return { flats: f, floor: floorPlate(3, 0.62) };
   }
 
-  /* =====================================================================
-     2. The garden, eight in the evening. The lighted bedroom, the shutters, "several thick and high bushes
-        of elder and whitebeam growing under the window", the high fence, the bath-house (VIII.4)
-     ===================================================================== */
-  const WIN = { x: 1.35, y: 3.05, w: 3.9, h: 3.75 };
-  function garden() {
-    const f = [], r = seeded(17);
-    { // a windless dark sky over the back gardens
-      const p = new Plate(-16, -1, 32, 17, 60);
-      p.piece(rect(-16, -1, 32, 17), { tone: [0, 1, 0.46, 0, 5, 0.3, 0, 12, 0.13], dir: 0, high: [0, 0, 0.6, 0, 14, 0] });
-      for (let i = 0; i < 60; i++) { const x = -15 + r() * 30, y = 6 + r() * 9; p.cut(oval(x, y, 0.02 + r() * 0.035), { tone: 1 }); }
-      f.push({ p, z: -11, from: 'up', self: 0.34 });
-    }
-    { // bare lime trees, the bath-house, the high fence
-      const p = new Plate(-14, 0, 22, 11.5, 78), q = seeded(31);
-      for (const [x, h, l] of [[-11.6, 9.6, 0.4], [-8.4, 10.6, -0.3], [-3.4, 9.2, 0.35]]) {
-        branch(p, [[x, 0], [x + l * 0.4, h * 0.35], [x + l, h * 0.7], [x + l * 1.3, h]], 0.3, 0.05, { tone: 0.42 });
-        for (let i = 0; i < 13; i++) { const t = 0.35 + i * 0.05, y = h * t, s = i % 2 ? 1 : -1, L = (1.15 - t) * 4.2 * (0.7 + q() * 0.5), bx = x + l * t * 1.2; const e = [bx + s * L, y + L * (0.55 + q() * 0.4)]; branch(p, [[bx, y], [bx + s * L * 0.5, y + L * 0.22], e], 0.1 * (1.2 - t), 0.02, { tone: 0.4, dir: s > 0 ? 30 : 150 }); for (let k = 0; k < 4; k++) { const m = 0.4 + k * 0.17; branch(p, [[bx + s * L * m, y + L * m * 0.45], [bx + s * L * (m + 0.12) + (q() - 0.5) * 0.5, y + L * m * 0.45 + 0.35 + q() * 0.5]], 0.03, 0.01, { tone: 0.35 }); } }
-      }
-      logs(p, -8.9, 0, 3.5, 2.75, { size: 0.4, tone: 0.55, r: q });
-      p.piece(poly([[-9.6, 2.6], [-7.1, 4.55], [-4.7, 2.6]]), { tone: 0.5, dir: 38, puff: 0.2, edge: 0.06 });
-      p.piece(rect(-7.75, 0, 0.95, 1.9), { tone: 0.14, dir: 90, edge: 0.05 }); p.piece(rect(-8.55, 1.35, 0.45, 0.45), { tone: 0.1, dir: 0, edge: 0.05 });
-      for (let i = 0; i < 34; i++) { const x = -14 + i * 0.6; if (x > -9.3 && x < -4.9) continue; p.piece(poly([[x, 0], [x + 0.55, 0], [x + 0.55, 2.9 + q() * 0.16], [x + 0.28, 3.3 + q() * 0.12], [x, 2.9 + q() * 0.16]]), { tone: 0.34 + q() * 0.2, dir: 90, puff: 0.12, edge: 0.04 }); }
-      f.push({ p, z: -8.2, from: 'left', self: 0.42 });
-    }
-    { // the room: papered wall, red folding screen, looking-glass, the table with the brandy, the icons
-      const p = new Plate(-1.2, 1.4, 9, 7.6, 100), q = seeded(41);
-      p.piece(rect(-1.2, 1.4, 9, 7.6), { tone: 0.72, dir: 90 });
-      for (let i = 0; i < 9; i++) for (let j = 0; j < 8; j++) { const x = -0.9 + i * 1.0 + (j % 2) * 0.5, y = 1.8 + j * 0.92; p.cut(blob([[x, y + 0.17, 1], [x + 0.1, y], [x, y - 0.17, 1], [x - 0.1, y]]), { tone: 0.2, dir: 45 }); }
-      icon(p, 4.35, 5.5, 0.95, 1.25, { child: false });
-      p.piece(rect(0.2, 5.0, 1.1, 1.6), { tone: 1, dir: 45, puff: 0.1, edge: 0.05 }); p.piece(rect(0.34, 5.14, 0.82, 1.32), { tone: 0.5, dir: 60, edge: 0.03 });
-      f.push({ p, z: -6.6, from: 'up' });
-      const s = new Plate(3.2, 1.2, 4.6, 5.2, 100); // "Chinese" red screen
-      for (let i = 0; i < 4; i++) { const x = 3.35 + i * 1.05, o = i % 2 ? 0.18 : 0; s.piece(poly([[x, 1.2], [x + 1.03, 1.2], [x + 1.03, 5.5 + 0.18 - o], [x, 5.5 + o]]), { tone: i % 2 ? 0.55 : 0.9, dir: i % 2 ? 70 : 100, puff: 0.08, edge: 0.05 }); for (let k = 0; k < 4; k++) leaf(s, x + 0.3 + q() * 0.3, 2.2 + k * 0.8, 0.5, 0.6 + q() * 1.8, { tone: 0.15 }); }
-      f.push({ p: s, z: -6.1, from: 'up', spot: '#e0473c', spotK: 0.92 });
-      const t = new Plate(0.4, 1.6, 5.2, 3.9, 110); // table, lamp, decanter
-      t.piece(blob([[0.8, 1.6, 1], [0.75, 2.95], [5.1, 2.95], [5.05, 1.6, 1]]), { tone: 0.9, dir: 92, puff: 0.3, edge: 0.04 });
-      t.piece(rect(0.6, 2.9, 4.7, 0.16), { tone: 1, dir: 0, edge: 0.04 });
-      t.piece(blob([[4.45, 3.05, 1], [4.3, 3.25], [4.55, 3.45], [4.45, 3.95], [4.95, 3.95], [4.85, 3.45], [5.1, 3.25], [4.95, 3.05, 1]]), { tone: 0.9, dir: 0, puff: 0.12, edge: 0.03 });
-      t.piece(poly([[4.05, 4.05], [5.35, 4.05], [5.05, 4.85], [4.35, 4.85]]), { tone: 1, dir: 90, edge: 0.04 }); for (const x of [4.35, 4.7, 5.05]) t.line(open([[x, 4.05], [4.7 + (x - 4.7) * 0.62, 4.85]]), 0.035);
-      t.piece(rect(4.6, 4.83, 0.2, 0.42), { tone: 1, dir: 90, edge: 0.03 });
-      t.piece(blob([[1.15, 3.05, 1], [1.1, 3.4], [1.24, 3.62], [1.24, 3.95, 1], [1.4, 3.95, 1], [1.4, 3.62], [1.55, 3.4], [1.5, 3.05, 1]]), { tone: 0.55, dir: 90, puff: 0.12, edge: 0.03 }); t.piece(oval(1.32, 4.05, 0.1), { tone: 1, dir: 0, edge: 0.03 });
-      t.piece(poly([[1.85, 3.05], [2.05, 3.05], [2.12, 3.36], [1.78, 3.36]]), { tone: 0.95, dir: 90, edge: 0.03 });
-      f.push({ p: t, z: -5.6, from: 'up' });
-    }
-    { // the log wall with the window cut out of it
-      const p = new Plate(-1.1, 0, 14.5, 11.4, 84), q = seeded(8);
-      logs(p, -0.6, 0, 14, 9.0, { size: 0.56, tone: 0.72, r: q, ends: -0.62 });
-      p.piece(poly([[-1.1, 8.7], [13.4, 8.7], [13.4, 9.25], [-1.1, 9.25]]), { tone: 0.7, dir: 0, puff: 0.2, edge: 0.06 });
-      for (let i = 0; i < 24; i++) p.piece(poly([[-1.1 + i * 0.62, 9.2], [-0.53 + i * 0.62, 9.2], [-0.2 + i * 0.62, 11.4], [-0.77 + i * 0.62, 11.4]]), { tone: 0.42 + q() * 0.14, dir: 82, edge: 0.04, puff: 0.12 });
-      const { x, y, w, h } = WIN;
-      p.piece(rect(x - 0.42, y - 0.2, w + 0.84, h + 0.75), { tone: 0.95, dir: 90, puff: 0.12, edge: 0.06 });
-      p.piece(blob([[x - 0.62, y + h + 0.5, 1], [x + w * 0.2, y + h + 0.62], [x + w / 2, y + h + 1.15], [x + w * 0.8, y + h + 0.62], [x + w + 0.62, y + h + 0.5, 1], [x + w + 0.62, y + h + 0.28, 1], [x - 0.62, y + h + 0.28, 1]]), { tone: 0.95, dir: 0, puff: 0.14, edge: 0.06 });
-      for (const d of [-0.95, -0.45, 0.45, 0.95]) p.cut(oval(x + w / 2 + d * 1.1, y + h + 0.5, 0.09), { tone: 0 });
-      p.cut(blob([[x + w / 2 - 0.24, y + h + 0.72], [x + w / 2, y + h + 0.96], [x + w / 2 + 0.24, y + h + 0.72], [x + w / 2, y + h + 0.58]]), { tone: 0 });
-      p.hole(rect(x, y, w, h));
-      for (const s of [-1, 1]) { // open shutters
-        const a = s < 0 ? x - 0.42 : x + w + 0.42, b = a + s * 1.35;
-        p.piece(poly([[a, y - 0.1], [b, y - 0.35], [b, y + h + 0.3], [a, y + h + 0.05]]), { tone: 0.55, dir: 90, puff: 0.1, edge: 0.06 });
-        for (let k = 0; k < 9; k++) { const yy = y + 0.25 + k * 0.4; p.line(open([[a + s * 0.18, yy], [b - s * 0.16, yy + (yy - y - h / 2) * 0.05]]), 0.05); }
-      }
-      f.push({ p, z: -4.7, from: 'right' });
-      const s = new Plate(x - 0.6, 0, w + 1.2, y + 0.3, 100); // sill, and the logs below it (stands in front of him)
-      logs(s, x - 0.45, 0, w + 0.9, y - 0.25, { size: 0.56, tone: 0.72, r: seeded(80) });
-      s.piece(rect(x - 0.58, y - 0.28, w + 1.16, 0.34), { tone: 1, dir: 0, puff: 0.12, edge: 0.06 });
-      f.push({ p: s, z: -4.05, from: 'right' });
-    }
-    { // elder and whitebeam under the window, the front of the bush lit, the berries red
-      const p = new Plate(-3.2, 0, 8, 4.7, 105), q = seeded(77);
-      for (let i = 0; i < 24; i++) { const x = -1.4 + q() * 4.4, a = 0.9 + q() * 1.4, L = 1.2 + q() * 1.5; branch(p, [[x, 0], [x + Math.cos(a) * L * 0.4, L * 0.5], [x + Math.cos(a) * L, Math.sin(a) * L]], 0.04, 0.015, { tone: 0.5 }); }
-      for (let i = 0; i < 300; i++) { const t = q(), x = -1.9 + q() * 5.2, top = 2.55 - Math.pow((x - 0.6) / 2.9, 2) * 1.2 + (q() - 0.5) * 0.4; const y = Math.max(0.05, top * Math.sqrt(t)); leaf(p, x, y, 0.3 + q() * 0.22, q() * 6.28, { tone: 0.45 + q() * 0.5, cross: q() > 0.5 }); }
-      f.push({ p, z: -2.9, from: 'down' });
-      const b = new Plate(-3.2, 0, 8, 4.7, 105), q2 = seeded(91);
-      for (let k = 0; k < 13; k++) { const x = -1.3 + q2() * 4.2, y = 0.7 + q2() * 1.55 * (1 - Math.pow((x - 0.7) / 3.2, 2)); for (let i = 0; i < 11; i++) { const bx = x + (q2() - 0.5) * 0.42, by = y + (q2() - 0.5) * 0.36; b.piece(oval(bx, by, 0.068), { tone: 1, dir: q2() * 180, high: { r: [bx - 0.015, by + 0.02, 0, 0.9, 0.07, 0] }, edge: 0.02 }); } }
-      f.push({ p: b, z: -2.86, from: 'down', spot: '#ff3b2e', spotK: 1, self: 0.22 });
-    }
-    { // black leaves close to your eye
-      const p = new Plate(-12, -0.8, 24, 11.5, 78), q = seeded(63);
-      branch(p, [[-12, 9.6], [-8.6, 9.2], [-5.6, 9.45], [-2.6, 8.7]], 0.2, 0.03, { tone: 0.3, dir: 0 });
-      branch(p, [[-9.4, 9.3], [-8.0, 8.2], [-7.3, 6.8]], 0.09, 0.02, { tone: 0.3 });
-      for (let i = 0; i < 95; i++) { const t = q(), x = -12 + t * 9.6; leaf(p, x, 9.45 - t * 0.7 + (q() - 0.55) * 1.5, 0.42 + q() * 0.35, -0.6 - q() * 1.9, { tone: 0.28 + q() * 0.3, cross: q() > 0.6 }); }
-      for (let i = 0; i < 26; i++) leaf(p, -9.0 + q() * 2.0, 8.6 - q() * 2.4, 0.4 + q() * 0.3, -0.7 - q() * 1.8, { tone: 0.3 + q() * 0.25 });
-      for (let i = 0; i < 230; i++) { const x = -12 + q() * 24, s = 0.6 + q() * 0.75; if (x > -6.4 && x < 2 && q() > 0.35) continue; leaf(p, x, -0.7 + q() * 0.6, s, 1.57 + (q() - 0.5) * 1.5, { tone: 0.16 + q() * 0.26 }); }
-      f.push({ p, z: -0.35, from: 'left' });
-    }
-    return { flats: f, floor: floorGrass(5) };
-  }
   function floorGrass(seed) { const p = new Plate(-16, 0, 32, 12, 55), r = seeded(seed); p.piece(rect(-16, 0, 32, 12), { tone: 0.4, dir: 0 }); for (let i = 0; i < 900; i++) { const x = -16 + r() * 32, y = r() * 12; p.cut(poly([[x, y], [x + 0.05, y + 0.3 + r() * 0.3], [x + 0.12, y]]), { tone: r() * 0.9, dir: 90 }); } return p; }
 
   /* =====================================================================
-     3. The monastery garden, deep night. "The Milky Way ran in two pale streams from the zenith to the horizon ...
+     2. The monastery garden, deep night. "The Milky Way ran in two pale streams from the zenith to the horizon ...
         The white towers and golden domes of the cathedral gleamed out against the sapphire sky.
         The gorgeous autumn flowers, in the beds round the house, were slumbering till morning." (VII.4)
      ===================================================================== */
@@ -352,5 +265,5 @@
     for (let i = 0; i < 130; i++) p.piece(blob([[-13 + i * 0.2, -5.45, 1], [-12.84 + i * 0.2, -5.45, 1], [-12.82 + i * 0.2, -5.95], [-13.02 + i * 0.2, -5.95]]), { tone: 0.9, dir: 90, edge: 0.02, puff: 0.05 });
     return p;
   }
-  Object.assign(KT, { SETS: { cell, garden, cana }, THEATRE: { drape, valance, apron, curtain }, STARS, WIN, seeded, KIT: { open, boards, logs, leaf, branch, folds, icon, hangingLamp, chair, pot, floorPlate, floorGrass, flower } });
+  Object.assign(KT, { SETS: { cell, cana }, THEATRE: { drape, valance, apron, curtain }, STARS, seeded, KIT: { open, boards, logs, leaf, branch, folds, icon, hangingLamp, chair, pot, floorPlate, floorGrass, flower } });
 })();

@@ -211,7 +211,7 @@
   }, on: 'torso', at: [0, 0], z: 3.3 };
   Object.assign(CAST, {
     dmitriFence: () => { const r = dm({ grip: true, props: { pestle: { ...PROPS.pestle, on: 'handF', at: [2, -18], z: 3.1, rot: 78, spot: '#e2b04c' }, ...heldB('towel', { scale: 0.8 }) } }); return r; },
-    dmitriBlood: () => bloody(dm({ props: held('notes', { at: [4, -30], z: 4, rot: 90 }) })),
+    dmitriBlood: () => bloody(dm({ props: held('notes', { at: [4, -34], z: 4, rot: 90, scale: 1.3 }) })),
     dmitriNotes: () => dm({ props: held('notes', { at: [4, -30], z: 4, rot: 90 }) }),
     dmitriBare: () => dm({}),
     dmitriQuilt: () => { const r = dm({ tone: 0.95, plain: true, torso: { lapel: false }, props: { quilt } }); for (const k of ['shF', 'shB']) r.parts[k] = { ...r.parts[k], box: [-22, -110, 62, 124], draw: bareLeg }; r.parts.quilt.spot = '#d95926'; return r; },

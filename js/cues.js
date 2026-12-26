@@ -7,17 +7,6 @@
   const GOLD = [1, 0.72, 0.34], DAY = [1, 0.97, 0.9], STAR = [0.84, 0.91, 1];
 
   KT.CUES = {
-    d3h: {
-      set: 'garden', length: 6.8, cam: { from: [0.2, 4.2, 1], to: [0.5, 4.7, 1.24], over: [0.6, 5.2] }, phoneX: 0.35,
-      amb: [0.75, 0.82, 1, 0.085],
-      lights: [{ at: [4.7, 4.9, -5.0], reach: 3.6, k: 1.75, color: GOLD, flicker: 0.07 }, { at: [-0.1, 5.6, -2.3], reach: 3.3, k: 1.75, color: GOLD, flicker: 0.07, fade: [[4.7, 1], [6.2, 0.62]] }, { at: [-9, 10, 5], reach: 11, k: 0.34, color: [0.72, 0.82, 1] }],
-      book: ['“How red the whitebeam berries are!” (VIII.4)', 'Fyodor’s “pendent Adam’s apple, his hooked nose, his lips that smiled in greedy expectation, were all brightly lighted up by the slanting lamplight”. (VIII.4)', 'His striped silk dressing-gown with the cord round the waist, the red bandage and the red screen. (VIII.4)'],
-      ours: 'The pestle is drawn larger than its “six inches”, so you can see it. The shutters and the lamp’s shape are invented.',
-      cast: [
-        { who: 'fyodorGown', hand: 'handB', x: 3.35, y: 1.22, z: -4.35, size: 1.28, face: -1, play: [[0, { torso: 0, head: 4, armF: 20, foreF: 60, armB: 10, foreB: 40, x: -34 }], [0.5, { torso: 0, head: 4, armF: 20, foreF: 60, armB: 10, foreB: 40, x: -34 }], [1.8, { torso: -40, head: 34, armF: 52, foreF: 18, armB: 74, foreB: 26, x: 6 }], [2.5, { torso: -44, head: 48, armF: 50, foreF: 20, armB: 88, foreB: 62, handB: 30, x: 8 }], [3.1, { torso: -44, head: 34, armF: 50, foreF: 20, armB: 88, foreB: 22, handB: -10, x: 8 }], [3.8, { torso: -48, head: 50, armF: 54, foreF: 18, armB: 92, foreB: 60, handB: 30, x: 12 }], [4.6, { torso: -52, head: 52, armF: 54, foreF: 18, armB: 96, foreB: 34, x: 24 }]] },
-        { who: 'dmitriNight', x: -3.35, y: -1.7, z: -1.55, size: 1.8, play: [[0, { torso: -3, head: -3, armF: -16, foreF: 38, handF: 0, armB: 16, foreB: 40 }], [2.8, { torso: -5, head: -3, armF: -16, foreF: 38, armB: 16, foreB: 40 }], [3.5, { torso: -2, head: 0, armF: -34, foreF: 58, armB: 20, foreB: 52 }], [4.4, { torso: -9, head: 3, armF: 34, foreF: 104, handF: -14, armB: 26, foreB: 60 }]] },
-      ],
-    },
     d3m: {
       set: 'cana', length: 51.6, cam: { from: [-0.2, 4.4, 1], to: [0, 4.4, 0.97], over: [10.6, 13] }, phonePan: [[0, 5.2], [3.4, 4.6], [6.6, 3.2], [9.6, 3.4], [11.8, 0.6], [13.6, -0.6], [15.4, 1.0], [17.6, 3.6], [20.4, 3.4], [22.2, 0.6], [24.2, 1.2], [25.6, 3.4], [29.2, 3.2], [31.6, 1.4], [34.4, 1.2], [36.4, 4.6], [38.4, 5.0], [41, 1.6], [51.6, 1.4]],
       amb: [0.84, 0.91, 1, 0.15],
