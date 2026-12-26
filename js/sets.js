@@ -227,9 +227,13 @@
         The gorgeous autumn flowers, in the beds round the house, were slumbering till morning." (VII.4)
      ===================================================================== */
   const STARS = (() => { const r = seeded(1880), a = []; for (let i = 0; i < 190; i++) { const m = r(); a.push({ x: -19 + r() * 38, y: 5.2 + Math.pow(r(), 0.8) * 17, s: m > 0.93 ? 0.5 + r() * 0.35 : m > 0.7 ? 0.24 + r() * 0.12 : 0.1 + r() * 0.08, p: r() * 6.28 }); } return a; })();
-  function cana() {
-    const f = [], r = seeded(29);
-    { // the sky
+  function cana({ day = false } = {}) { // day: the afternoon before, with the setting sun; in both scenes the elder's cell hangs in front (VII.1, VII.4)
+    const f = [], r = seeded(29), K = KT.KIT;
+    if (day) {
+      f.push(K.skyFlat('dusk', { seed: 31 }));
+      const p = new Plate(-1.4, 0, 8, 7.2, 70); p.piece(oval(2.6, 3.1, 1.5), { tone: 1, dir: 0 }); for (let i = 0; i < 17; i++) { const a = i * 0.196; p.line(open([[2.6 + Math.cos(a) * 1.8, 3.1 + Math.sin(a) * 1.8], [2.6 + Math.cos(a) * (2.6 + (i % 2) * 0.6), 3.1 + Math.sin(a) * (2.6 + (i % 2) * 0.6)]]), 0.09, 1); }
+      f.push({ p, z: -11.5, id: 'sun', from: 'down', self: 0.95, spot: '#ff9d5c', spotK: 0.8 });
+    } else { // the sky
       const p = new Plate(-21, -1, 42, 25, 48), g = p.g;
       p.piece(rect(-21, -1, 42, 25), { tone: [0, 0, 0.5, 0, 4, 0.36, 0, 10, 0.25, 0, 24, 0.17], dir: 0 });
       const stream = (pts, w) => { for (let k = 0; k < 90; k++) { const t = r(), i = Math.min(pts.length - 2, Math.floor(t * (pts.length - 1))), u = t * (pts.length - 1) - i, x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u, y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u, s = w * (0.5 + r() * 0.9), ox = (r() - 0.5) * w * 1.2; g.globalCompositeOperation = 'lighter'; const gr = g.createRadialGradient(x + ox, y, 0, x + ox, y, s); gr.addColorStop(0, 'rgba(15,17,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,1)'); g.fillStyle = gr; g.fillRect(x + ox - s, y - s, 2 * s, 2 * s); } };
@@ -254,24 +258,29 @@
       for (let i = 0; i < 12; i++) p.piece(blob([[-12.1 + i * 1.12, 0.1, 1], [-12.1 + i * 1.12, 1.25], [-11.8 + i * 1.12, 1.65], [-11.5 + i * 1.12, 1.25], [-11.5 + i * 1.12, 0.1, 1]]), { tone: 0.16, dir: 90, edge: 0.05 });
       f.push({ p, z: -10, from: 'down', self: 0.34, scale: 0.8, shift: -1.1 }); f.push({ p: dome, z: -9.95, from: 'down', self: 0.34, spot: '#e8b64a', spotK: 0.95, scale: 0.8, shift: -1.1 });
     }
+    { // "the tombs, which were particularly numerous round the church" (VII.1)
+      const p = new Plate(-13, 0, 15, 3, 90), q = seeded(17);
+      for (let i = 0; i < 12; i++) { const x = -12 + i * 1.1 + q() * 0.5, h = 1.3 + q() * 0.9, w = 0.13; p.piece(blob([[x - 0.6, 0.9, 1], [x - 0.3, 1.16], [x + 0.3, 1.16], [x + 0.6, 0.9, 1]]), { tone: 0.5, dir: 0, puff: 0.1, edge: 0.05 }); for (const [u, v, l, t] of [[-w / 2, 0.9, w, h], [-0.32, 0.9 + h * 0.62, 0.64, w], [-0.17, 0.9 + h * 0.84, 0.34, w * 0.8]]) p.piece(rect(x + u, v, l, t), { tone: 0.7, dir: 90, edge: 0.04 }); }
+      f.push({ p, z: -8.4, from: 'down', shift: 0.6 });
+    }
     { // the elder's little house, its door left open behind him
-      const p = new Plate(4.7, 0, 9, 6.6, 92), q = seeded(12);
-      logs(p, 5.3, 0.4, 8.2, 3.5, { size: 0.42, tone: 0.6, r: q, ends: 5.28 });
-      p.piece(poly([[4.7, 3.75], [6.2, 5.9], [13.7, 5.9], [13.7, 3.75]]), { tone: 0.5, dir: 60, puff: 0.2, edge: 0.06 });
-      for (let i = 0; i < 9; i++) p.line(open([[4.9 + i * 1.0, 3.8], [6.35 + i * 1.0, 5.85]]), 0.05);
-      p.piece(rect(6.35, 0.4, 1.75, 2.95), { tone: 0.95, dir: 90, edge: 0.06 });
-      p.piece(rect(8.95, 1.6, 1.15, 1.25), { tone: 0.95, dir: 90, edge: 0.06 }); p.piece(rect(9.1, 1.75, 0.85, 0.95), { tone: 0.2, dir: 40, edge: 0.04 });
-      for (let i = 0; i < 3; i++) p.piece(rect(6.1 - i * 0.18, 0.3 - i * 0.15 + 0.0, 2.25 + i * 0.36, 0.15), { tone: 0.9, dir: 0, edge: 0.04 });
-      f.push({ p, z: -5.6, from: 'right' });
-      const d = new Plate(6.3, 0.3, 1.9, 3.1, 100); d.piece(rect(6.55, 0.42, 1.35, 2.72), { tone: [7.2, 0.4, 1, 7.2, 3.2, 0.6], dir: 90, edge: 0.04 });
-      d.piece(poly([[7.1, 0.42], [7.36, 0.42], [7.29, 1.95], [7.17, 1.95]]), { tone: 0.08, dir: 90, edge: 0.03 }); d.piece(poly([[6.85, 1.86], [7.6, 2.12], [7.56, 2.28], [6.8, 2.02]]), { tone: 0.08, dir: 20, edge: 0.04 }); d.piece(poly([[6.86, 0.42], [7.6, 0.42], [7.52, 0.58], [6.94, 0.58]]), { tone: 0.08, dir: 0, edge: 0.03 }); // the reading desk
-      f.push({ p: d, z: -5.55, from: 'right', self: 0.75, spot: '#ffc45a', spotK: 0.95 });
+      const p = new Plate(4.2, 0, 10, 9, 92), q = seeded(12), X = 6.2, W = 2.2, H = 5.0;
+      logs(p, 5.0, 0.4, 9.0, 5.7, { size: 0.46, tone: 0.6, r: q, ends: 4.98 });
+      p.piece(poly([[4.3, 6.0], [6.2, 8.7], [14.2, 8.7], [14.2, 6.0]]), { tone: 0.5, dir: 60, puff: 0.2, edge: 0.06 });
+      for (let i = 0; i < 10; i++) p.line(open([[4.5 + i * 1.0, 6.05], [6.35 + i * 1.0, 8.65]]), 0.05);
+      p.piece(rect(X - 0.3, 0.4, W + 0.6, H + 0.3), { tone: 0.95, dir: 90, edge: 0.06 });
+      p.piece(rect(9.7, 2.3, 1.7, 2.1), { tone: 0.95, dir: 90, edge: 0.06 }); p.piece(rect(9.88, 2.48, 1.34, 1.74), { tone: 0.2, dir: 40, edge: 0.04 });
+      for (let i = 0; i < 3; i++) p.piece(rect(X - 0.35 - i * 0.22, 0.28 - i * 0.14, W + 0.7 + i * 0.44, 0.15), { tone: 0.9, dir: 0, edge: 0.04 });
+      f.push({ p, z: -5.6, from: 'right', id: 'hut' });
+      const d = new Plate(X - 0.1, 0.3, W + 0.2, H + 0.3, 90); d.piece(rect(X, 0.42, W, H), { tone: [X, 0.4, 1, X, 5.4, 0.55], dir: 90, edge: 0.04 });
+      d.piece(poly([[6.75, 0.42], [7.1, 0.42], [7.0, 2.7], [6.85, 2.7]]), { tone: 0.08, dir: 90, edge: 0.03 }); d.piece(poly([[6.4, 2.95], [7.5, 2.5], [7.56, 2.72], [6.46, 3.2]]), { tone: 0.08, dir: 160, edge: 0.04 }); d.piece(poly([[6.5, 0.42], [7.4, 0.42], [7.3, 0.62], [6.6, 0.62]]), { tone: 0.08, dir: 0, edge: 0.03 }); // the reading desk
+      f.push({ p: d, z: -5.55, from: 'right', self: day ? 0.42 : 0.75, spot: '#ffc45a', spotK: day ? 0.6 : 0.95, id: 'hutdoor' });
     }
     { // earth, and a far bed of sleeping flowers
       const p = new Plate(-15, 0, 30, 2.6, 66), q = seeded(55);
-      p.piece(blob([[-15, 0, 1], [-15, 1.5, 1], [-9, 1.75], [-3, 1.3], [3, 1.15], [9, 1.4], [15, 1.2, 1], [15, 0, 1]]), { tone: 0.62, dir: 3, puff: 0.7, edge: 0.05 });
+      p.piece(blob([[-15, 0, 1], [-15, 1.5, 1], [-9, 1.75], [-3, 1.3], [1.6, 0.9], [3.6, 0.25], [4.6, 0, 1]]), { tone: 0.62, dir: 3, puff: 0.7, edge: 0.05 }); p.piece(blob([[9.0, 0, 1], [10, 0.7], [12, 1.0], [15, 1.1, 1], [15, 0, 1]]), { tone: 0.62, dir: 3, puff: 0.5, edge: 0.05 });
       for (let i = 0; i < 130; i++) flower(p, -14.5 + q() * 13, 0.8 + q() * 0.9, 0.13 + q() * 0.1, q, 0.35 + q() * 0.4);
-      f.push({ p, z: -5.0, from: 'down', self: 0.2 });
+      f.push({ p, z: -5.0, from: 'down', self: 0.2, id: 'bed' });
     }
     { // flowers at your feet
       const p = new Plate(-13, -1, 26, 5, 74), q = seeded(70);
@@ -281,10 +290,35 @@
         for (let k = 0; k < 3; k++) leaf(p, x, h * (0.15 + k * 0.25), 0.35 + q() * 0.4, q() > 0.5 ? 0.5 + q() * 0.5 : 2.2 + q() * 0.5, { tone: 0.35 });
         flower(p, x, h, 0.22 + q() * 0.28, q, 0.75 + q() * 0.25);
       }
-      f.push({ p, z: -0.8, from: 'down', self: 0.3 });
+      f.push({ p, z: -0.8, from: 'down', self: 0.3, id: 'fleurs' });
     }
-    return { flats: f, floor: floorGrass(12) };
+    if (day) { // "in the farthest corner of the hermitage garden": the tombstone of old Father Job (VII.1)
+      const p = new Plate(-9, 0, 6.4, 4.4, 100);
+      for (const [x, y, w, h] of [[-8.05, 0.6, 0.32, 3.5], [-8.6, 2.9, 1.42, 0.3], [-8.3, 3.5, 0.82, 0.24]]) p.piece(rect(x, y, w, h), { tone: 0.8, dir: 90, puff: 0.08, edge: 0.05 }); p.piece(poly([[-8.5, 1.7], [-7.3, 1.3], [-7.3, 1.55], [-8.5, 1.95]]), { tone: 0.8, dir: 160, edge: 0.05 });
+      p.piece(blob([[-8.7, 0, 1], [-8.6, 0.96], [-6, 1.04], [-3.3, 0.94], [-3.1, 0, 1]]), { tone: 0.75, dir: 0, puff: 0.2, edge: 0.06 }); p.line(open([[-8.3, 0.7], [-3.5, 0.68]]), 0.05); for (let i = 0; i < 16; i++) p.line(open([[-8.8 + i * 0.38, 0], [-8.9 + i * 0.39, 0.3 + (i % 3) * 0.14]]), 0.05, 0.8, 90);
+      f.push({ p, z: -4.4, from: 'left', id: 'grave' });
+    } else f.push(...feastFlats());
+    return { flats: [...f, ...K.cellFront({ night: !day })], floor: floorGrass(12) };
   }
+  /* Alyosha's dream: "Why is the room growing wider? ... It's the marriage, the wedding ... And who is getting up there from the great table?" (VII.4) */
+  function feastFlats() {
+    const { put, FULL } = KT.KIT, r = seeded(33), f = [];
+    f.push(put(-6.4, FULL, p => {
+      p.piece(rect(-13, 0, 26, 12.4), { tone: 0.86, dir: 0 }); for (let i = 0; i < 24; i++) for (let j = 0; j < 14; j++) if (r() > 0.55) p.line(open([[-13 + j * 1.9 + (i % 2) * 0.9, i * 0.52], [-12 + j * 1.9 + (i % 2) * 0.9, i * 0.52]]), 0.035);
+      for (const x of [-7.6, -2.6, 2.4, 7.4]) { p.piece(blob([[x - 1.9, 1.2, 1], [x - 1.9, 5.6], [x - 1.3, 7.2], [x, 7.9], [x + 1.3, 7.2], [x + 1.9, 5.6], [x + 1.9, 1.2, 1]]), { tone: 1, dir: 0, puff: 0.14, edge: 0.08 }); p.piece(blob([[x - 1.55, 1.2, 1], [x - 1.55, 5.5], [x - 1.05, 6.9], [x, 7.5], [x + 1.05, 6.9], [x + 1.55, 5.5], [x + 1.55, 1.2, 1]]), { tone: [x, 1, 0.75, x, 7.5, 0.2], dir: 0, edge: 0.05 }); for (const [a, b] of [[x - 0.8, 6.2], [x + 0.6, 6.6], [x + 0.9, 5.4]]) p.piece(blob([[a, b + 0.16, 1], [a + 0.05, b + 0.05], [a + 0.16, b, 1], [a + 0.05, b - 0.05], [a, b - 0.16, 1], [a - 0.05, b - 0.05], [a - 0.16, b, 1], [a - 0.05, b + 0.05]]), { tone: 1 }); }
+      for (let k = 0; k < 6; k++) { const a = -12.6 + k * 5; for (let i = 0; i < 17; i++) { const u = i / 16, x = a + u * 5, y = 9.6 - Math.sin(u * 3.14) * 1.2; leaf(p, x, y, 0.62, i * 1.7, { tone: 0.25 + (i % 3) * 0.25 }); if (i % 4 === 2) for (let g = 0; g < 7; g++) p.piece(oval(x + (g % 3 - 1) * 0.13, y - 0.3 - Math.floor(g / 3) * 0.2, 0.1), { tone: 0.5, puff: 0.05, edge: 0.03 }); } }
+    }, { id: 'feast', self: 0.16 }));
+    f.push(put(-5.9, [-13, 0, 26, 12], p => { const o = [-10.6, 5.2]; for (let i = 0; i < 13; i++) { const a = -0.36 + i * 0.13, l = 12 + (i % 3) * 5; p.piece(poly([[o[0], o[1]], [o[0] + Math.cos(a) * l - Math.sin(a) * 0.32, o[1] + Math.sin(a) * l + Math.cos(a) * 0.32], [o[0] + Math.cos(a) * l + Math.sin(a) * 0.32, o[1] + Math.sin(a) * l - Math.cos(a) * 0.32]]), { tone: 1, dir: a * 57 }); } p.piece(oval(o[0], o[1], 3.1), { tone: 1, dir: 0 }); }, { id: 'glory', self: 1.1, spot: '#ffe2a0', spotK: 0.5, from: 'left', ppu: 88 })); // "Do you see our Sun, do you see Him?"
+    f.push(put(-4.3, [-6.8, 0, 11.8, 4], p => {
+      p.piece(blob([[-6.4, 0, 1], [-6.3, 1.9, 1], [4.5, 1.9, 1], [4.6, 0, 1], [2, 0.08], [-1, 0.03], [-4, 0.1]]), { tone: 1, dir: 90, puff: 0.3, edge: 0.06 }); K_folds(p); p.piece(rect(-6.4, 1.8, 11, 0.16), { tone: 1, dir: 0, puff: 0.05, edge: 0.05 });
+      for (const x of [-5.6, -2.2, 1.6, 3.9]) { p.piece(blob([[x - 0.14, 1.95, 1], [x - 0.3, 2.3], [x - 0.12, 2.66], [x - 0.16, 2.86, 1], [x + 0.16, 2.86, 1], [x + 0.12, 2.66], [x + 0.3, 2.3], [x + 0.14, 1.95, 1]]), { tone: 0.55, dir: 0, puff: 0.12, edge: 0.05 }); p.line(open([[x + 0.13, 2.76], [x + 0.36, 2.6], [x + 0.24, 2.3]]), 0.06, 1); }
+      for (const x of [-4.4, 0.1, 2.8]) { p.piece(oval(x, 2.06, 0.46, 0.17), { tone: 0.8, dir: 20, puff: 0.12, edge: 0.05 }); for (const d of [-0.16, 0.06, 0.24]) p.line(open([[x + d, 2.16], [x + d + 0.07, 1.98]]), 0.03, 0.2); }
+      for (const x of [-3.4, -1.0]) { p.piece(blob([[x - 0.5, 2.24, 1], [x + 0.5, 2.24, 1], [x + 0.2, 1.96], [x - 0.2, 1.96]]), { tone: 0.9, dir: 0, edge: 0.05 }); for (let k = 0; k < 6; k++) p.piece(oval(x - 0.32 + k * 0.13, 2.34 + (k % 2) * 0.12, 0.12), { tone: 0.6, puff: 0.06, edge: 0.03 }); }
+    }, { id: 'ftable', self: 0.1 }));
+    f.push(put(-4.0, [4.9, 0, 4.8, 2.4], p => { for (const [x, s] of [[5.7, 1], [7.1, 1.12], [8.5, 1]]) { p.piece(blob([[x - 0.3 * s, 0, 1], [x - 0.62 * s, 0.7 * s], [x - 0.5 * s, 1.4 * s], [x - 0.3 * s, 1.6 * s], [x - 0.38 * s, 1.84 * s, 1], [x + 0.38 * s, 1.84 * s, 1], [x + 0.3 * s, 1.6 * s], [x + 0.5 * s, 1.4 * s], [x + 0.62 * s, 0.7 * s], [x + 0.3 * s, 0, 1]]), { tone: 0.7, dir: 0, puff: 0.35, edge: 0.06 }); for (const y of [1.1, 1.22]) p.line(open([[x - 0.56 * s, y * s], [x + 0.56 * s, y * s]]), 0.045); } }, { id: 'fjars' })); // "Fill the waterpots with water"
+    return f;
+  }
+  const K_folds = p => { for (let i = 0; i < 24; i++) { const x = -6.2 + i * 0.46; p.line(open([[x, 1.7], [x + 0.05, 0.8], [x - 0.04, 0.1]]), 0.05, 0.25, 90); } };
   function flower(p, x, y, s, r, tone) {
     const n = 9 + Math.floor(r() * 5), a0 = r() * 6;
     for (const [k, m] of [[1, tone], [0.62, tone * 1.15]]) for (let i = 0; i < n; i++) { const a = a0 + i / n * 6.283 + k, c = Math.cos(a) * s * k, d = Math.sin(a) * s * k * 0.75; p.piece(blob([[x, y], [x + c * 0.6 - d * 0.3, y + d * 0.6 + c * 0.22], [x + c * 1.05, y + d * 1.05], [x + c * 0.6 + d * 0.3, y + d * 0.6 - c * 0.22]]), { tone: Math.min(1, m), dir: a * 57.3, edge: 0.02 }); }
