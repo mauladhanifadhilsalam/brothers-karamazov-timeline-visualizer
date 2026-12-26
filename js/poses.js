@@ -54,19 +54,21 @@
   /* One actor directed by places on the stage (its own x). Keys, in order:
        [second, place, ...poses]                     there at that second
        ['walk' | 'run', second, place, ...poses]     steps from the last place, arriving then; 'walk+' and 'run+' keep the arms of the pose on the way
-     He turns the way he goes. `turn` (1 right, -1 left) and `z` (depth, added to the actor's own) hold until the next change. */
+     He turns the way he goes. `turn` (1 right, -1 left), `z` (depth, added to the actor's own) and `h` (the height of the ground: a step, a bridge, a slope) hold until the next change. */
   const STEPS = { walk: [0.42, 'walkA', 'walkB'], run: [0.22, 'stride', 'strideB'] }, ARMS = ['torso', 'head', 'armF', 'foreF', 'handF', 'armB', 'foreB', 'handB'];
   function M(who, z, o, ...keys) {
-    const size = o.size ?? 1.2, play = []; let t = 0, x = 0, turn = 1, dz = 0;
-    const put = (T, X, p, flow) => { play.push([T, { ...p, x: X / size * 100, turn, z: dz }, flow]); t = T; x = X; };
+    const size = o.size ?? 1.2, play = []; let t = 0, x = 0, turn = 1, dz = 0, dh = 0;
+    const put = (T, X, { h, ...p }, flow) => { play.push([T, { ...p, y: (p.y || 0) + dh / size * 100, x: X / size * 100, turn, z: dz }, flow]); t = T; x = X; };
     for (const k of keys) {
-      if (typeof k[0] === 'number') { const p = P(...k.slice(2)); if (play.length && (p.turn ?? turn) !== turn && k[0] - t > 0.45) put(k[0] - 0.3, k[1], p); turn = p.turn ?? turn; dz = p.z ?? dz; put(k[0], k[1], p); continue; } // he turns quickly, at the end
-      const [how, T, X, ...ps] = k, p = P(...ps), [beat, a, b] = STEPS[how.replace('+', '')], n = Math.max(2, Math.round((T - t) / beat)), t0 = t, x0 = x, z0 = dz, z1 = p.z ?? dz, keep = how.endsWith('+') ? Object.fromEntries(ARMS.filter(j => j in p).map(j => [j, p[j]])) : {};
+      if (typeof k[0] === 'number') { const p = P(...k.slice(2)); if (play.length && (p.turn ?? turn) !== turn && k[0] - t > 0.45) put(k[0] - 0.3, k[1], p); turn = p.turn ?? turn; dz = p.z ?? dz; dh = p.h ?? dh; put(k[0], k[1], p); continue; } // he turns quickly, at the end
+      const [how, T, X, ...ps] = k, p = P(...ps), [beat, a, b] = STEPS[how.replace('+', '')], n = Math.max(2, Math.round((T - t) / beat)), t0 = t, x0 = x, z0 = dz, z1 = p.z ?? dz, h0 = dh, h1 = p.h ?? dh, keep = how.endsWith('+') ? Object.fromEntries(ARMS.filter(j => j in p).map(j => [j, p[j]])) : {};
       turn = p.turn ?? (X < x0 ? -1 : X > x0 ? 1 : turn);
-      for (let i = 1; i <= n; i++) { dz = z0 + (z1 - z0) * i / n; put(t0 + (T - t0) * i / n, x0 + (X - x0) * i / n, i < n ? P(i % 2 ? a : b, keep, { y: i % 2 ? 4 : 0 }) : p, 1); }
+      for (let i = 1; i <= n; i++) { dz = z0 + (z1 - z0) * i / n; dh = h0 + (h1 - h0) * i / n; put(t0 + (T - t0) * i / n, x0 + (X - x0) * i / n, i < n ? P(i % 2 ? a : b, keep, { y: i % 2 ? 4 : 0 }) : p, 1); }
     }
     return { who, x: 0, z, ...o, size, play };
   }
+  /* for M: two poses in turn at one place, a step apart */
+  const beat = (t0, t1, step, X, a, b) => { const o = []; for (let t = t0, i = 0; t <= t1 + 0.001; t += step, i++) o.push([+t.toFixed(3), X, ...(i % 2 ? b : a)]); return o; };
   /* the same keys, moving evenly into the depth of the stage from z0 to z1 */
   const deep = (keys, z0, z1) => keys.map((k, i) => [...k, { z: z0 + (z1 - z0) * i / (keys.length - 1) }]);
   /* a carriage rolls along: keys are [second, distance], R the two wheels, ids whatever else goes with it */
@@ -78,5 +80,5 @@
     side: (k = 1.1, color = DAY, at = [-8, 7, 1], reach = 9, o = {}) => ({ at, k, reach, color, ...o }),
     night: [0.78, 0.85, 1, 0.09], dim: [1, 0.92, 0.82, 0.12], room: [1, 0.95, 0.88, 0.18], day: [1, 0.98, 0.94, 0.26], grey: [0.92, 0.95, 1, 0.26],
   };
-  Object.assign(KT, { POSE, P, A, M, walk, deep, drive, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } });
+  Object.assign(KT, { POSE, P, A, M, beat, walk, deep, drive, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } });
 })();

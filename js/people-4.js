@@ -21,6 +21,8 @@
     handF: { ...handPart(), on: 'torso', at: [4, 8], z: 2, scale: 0.6 },
   } });
 
+  const bound = { box: [-26, -46, 62, 52], draw: p => { p.piece(blob([[-9, -6], [10, -8], [11, -28], [3, -37], [-8, -32]]), { tone: 1, dir: 10, puff: 6, edge: 2.2 }); for (const y of [-14, -21, -28]) p.line(open([[-8, y], [2, y - 3], [10, y]]), 1.6); p.piece(blob([[8, -12], [26, -2, 1], [18, -13], [30, -20, 1], [9, -20]]), { tone: 1, dir: 60, puff: 2, edge: 2 }); } };
+
   Object.assign(PROPS, {
     /* "She once pulled up an onion in her garden ... and gave it to a beggar woman" (VII.3) */
     onion: prop([-26, -190, 52, 206], p => {
@@ -30,6 +32,9 @@
     /* an officer's sword out of its scabbard, and his cap (III.4) */
     blade: prop([-22, -196, 44, 220], p => { p.piece(blob([[-3.4, -16, 1], [3.4, -16, 1], [5, -90], [1.5, -190, 1], [-3, -90]]), { tone: 1, dir: 90, puff: 2, edge: 1.8 }); p.line(open([[0, -20], [1.5, -150]]), 1.4); p.piece(rect(-12, -17, 24, 6), { tone: 0.95, dir: 0, edge: 1.8 }); p.piece(rect(-3.4, -12, 6.8, 26), { tone: 0.6, dir: 0, edge: 1.6 }); p.line(open([[11, -13], [15, 0], [3, 13]]), 2.6, 1, 0); }),
     cap: prop([-34, -44, 68, 52], p => { p.piece(blob([[-26, -8, 1], [-28, -28], [0, -38], [28, -28], [24, -8, 1]]), { tone: 0.6, dir: 0, puff: 8, edge: 2.2 }); p.piece(rect(-26, -15, 50, 8), { tone: 1, dir: 0, edge: 1.8 }); p.piece(blob([[8, -8, 1], [32, -6], [36, 0], [22, 0], [6, -3, 1]]), { tone: 0.2, dir: 0, edge: 2 }); }),
+    /* a gentleman's hat, carried by the brim; a banknote crushed into a ball */
+    hat: prop([-46, -46, 92, 58], p => { p.piece(blob([[-25, -4, 1], [-28, -34], [-18, -42], [18, -42], [28, -34], [25, -4, 1]]), { tone: 0.35, dir: 90, puff: 10, edge: 2.4 }); p.piece(rect(-26, -13, 52, 7), { tone: 0.95, dir: 0, edge: 1.8 }); p.piece(blob([[-43, -3], [0, 5], [43, -3], [38, -9], [0, -5], [-38, -9]]), { tone: 0.6, dir: 0, puff: 3, edge: 2.2 }); }),
+    crumple: prop([-24, -44, 48, 48], p => { p.piece(blob([[-16, -10, 1], [-19, -26, 1], [-8, -30], [-4, -40, 1], [9, -34, 1], [18, -30], [16, -14, 1], [6, -6, 1], [-6, -8]]), { tone: 1, dir: 30, puff: 6, edge: 2.4 }); for (const l of [[[-10, -14], [-2, -24], [6, -30]], [[4, -12], [6, -22], [13, -24]], [[-14, -24], [-6, -20]]]) p.line(open(l), 1.8); }),
     stalk: prop([-20, -86, 40, 100], p => { for (const [x, k, l] of [[-9, 0.7, -58], [0, 1, -76], [8, 0.8, -50]]) p.piece(blob([[x - 4, 10, 1], [x + 4, 10, 1], [x * 0.6 + 3, l * 0.6], [x + 4, l, 1], [x - 1, l + 8, 1], [x - 5, l - 4, 1], [x * 0.6 - 4, l * 0.6]]), { tone: k, dir: 88, puff: 3, edge: 1.8 }); }),
     pistol: prop([-18, -76, 44, 92], p => { p.piece(poly([[-4, 8], [6, 8], [5, -66], [-3, -66]]), { tone: 0.9, dir: 90, puff: 4, edge: 2 }); p.piece(blob([[-5, 12, 1], [8, 10, 1], [22, -6], [18, -14], [6, -8]]), { tone: 0.5, dir: 40, puff: 4, edge: 2 }); p.line(oval(9, -14, 6), 2.2, 0.9); }),
     halberd: prop([-34, -170, 68, 380], p => { p.piece(rect(-3.4, -168, 7, 310), { tone: 0.75, dir: 90, puff: 3, edge: 2 }); p.piece(blob([[-3, 200, 1], [6, 160], [4, 138, 1], [-6, 138, 1], [-9, 160]]), { tone: 1, dir: 60, edge: 2.2 }); p.piece(blob([[4, 156, 1], [28, 172, 1], [31, 146], [26, 122, 1], [4, 136, 1]]), { tone: 1, dir: 30, puff: 4, edge: 2.2 }); p.piece(blob([[-4, 152, 1], [-28, 146, 1], [-4, 138, 1]]), { tone: 0.9, dir: 0, edge: 2 }); }),
@@ -104,6 +109,14 @@
     midwife: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'kerchief', hatTone: 0.85, hair: 'none', nose: 14, hook: 0.5, chin: 5 }), { tone: 0.62, w: 0.98, apron: 1, buttons: false, flounce: false }),
     /* "that captain, father's agent, had given Grushenka an I.O.U. of mine" (III.5) */
     captainPaper: () => { const r = CAST.snegiryovBare(); Object.assign(r.parts, held('paper', { at: [2, -24], z: 4, rot: 170 })); return r; },
+    /* from IV.3 on he has a bandaged finger: his handkerchief first, then what Lise puts on it (IV.4). wrapF or wrapB: the hand towards us, or the other */
+    alyoshaWrap: () => robeRig('al', '#199e70', 'alyosha', { torsoSpot: 0, w: 0.94, props: { wrapF: { ...bound, on: 'handF', at: [0, 0], z: 3.5 }, wrapB: { ...bound, on: 'handB', at: [0, 0], z: -3.7 }, ...held('notes', { at: [4, -28], z: 4, rot: 90, spot: '#f2c8d4' }) } }),
+    alyoshaRoll: () => robeRig('al', '#199e70', 'alyosha', { torsoSpot: 0, w: 0.94, props: held('bread', { at: [2, -20], z: 4, scale: 0.8 }) }),
+    /* "wearing slippers and a little old overcoat", "loose greasy overcoat made of yellow cotton material", and a red handkerchief round his forehead (IV.2) */
+    fyodorMorning: () => coatRig('fy', FY, 'fyodor', { belly: 24, armW: 19, headX: 10, leg: 0.88, tone: 0.9, head: { bandage: true }, torso: { lapel: false }, tails: { len: 104 }, props: { bandage: { ...CAST.fyodorGown().parts.bandage, spot: '#c23a3f' }, ...held('glass', { at: [6, -24], z: 4, scale: 1.3 }), accounts: heldB('paper', { at: [2, -26], z: -4.9, rot: 170 }).held } }),
+    ivanHat: () => { const r = coatRig('iv', IV, 'ivan', { armW: 16, low: 12, lowB: -4 }); Object.assign(r.parts, heldB('hat', { at: [2, -26], z: -4.9 })); return r; },
+    /* "wouldn’t you like me to show you a little trick I know?" (IV.7) */
+    snegiryovTrick: () => { const r = CAST.snegiryov(); r.parts.ball = held('crumple', { at: [3, -14], z: 4, scale: 1.1, spot: '#f2c8d4' }).held; r.parts.corner = held('notes', { at: [10, -44], z: 4, rot: 60, spot: '#f2c8d4' }).held; return r; },
     grushenkaPaper: () => { const r = CAST.grushenkaLace(); Object.assign(r.parts, held('paper', { at: [2, -24], z: 4, rot: 170 })); return r; },
     samsonov: () => peasant(head({ hair: 'fringe', hairTone: 0.9, beard: 'long', beardTone: 0.92, old: 1, fat: 12, nose: 14, lip: 6, frown: 1 }), { tone: 0.4, belly: 30, leg: 1.02, len: 132 }),
     /* our own: the books give these drivers no face */

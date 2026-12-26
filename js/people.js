@@ -13,6 +13,8 @@
     short: (p, t = 0.45) => p.piece(blob([[-37, 54], [-35, 28], [-26, 16], [-17, 28], [-13, 46], [-4, 48], [4, 40], [8, 52], [18, 64], [32, 72], [40, 74], [30, 90], [4, 99], [-22, 89]]), { tone: t, dir: 150, puff: 14, edge: 2, folds: strands([[W, [[-30, 40], [-14, 70], [18, 80]]], [K, [[-24, 40], [-6, 66], [24, 76]]], [W, [[-32, 58], [-14, 86], [14, 92]]]]) }),
     parted: (p, t = 0.5) => p.piece(blob([[-37, 58], [-38, 30], [-30, 12], [-20, 14], [-14, 34], [-6, 46], [0, 30], [6, 34], [8, 54], [20, 74], [36, 76], [28, 92], [2, 101], [-24, 90]]), { tone: t, dir: 110, puff: 14, edge: 2, folds: strands([[K, [[22, 88], [-8, 76], [-20, 44], [-24, 16]]], [W, [[14, 92], [-14, 80], [-28, 46]]]]) }),
     long: (p, t = 0.5) => p.piece(blob([[-34, 58], [-40, 26], [-38, -8], [-28, -24], [-14, -18], [-8, 6], [-4, 32], [4, 46], [14, 62], [34, 74], [26, 92], [2, 100], [-24, 88]]), { tone: t, dir: 98, puff: 13, edge: 2, folds: strands([[W, [[-2, 60], [-14, 30], [-16, -14]]], [K, [[-10, 66], [-22, 30], [-22, -16]]], [W, [[-18, 70], [-30, 30], [-30, -10]]]]) }),
+    /* "a fair, curly-headed, rosy boy" (IV.3) */
+    curls: (p, t = 0.95) => { HAIR.short(p, t); for (let i = 0; i < 15; i++) { const a = 0.35 + i * 0.235, x = 0 + Math.cos(a) * 36, y = 60 + Math.sin(a) * 36 - (i > 11 ? 4 : 0); p.piece(oval(x, y, 9.5, 9), { tone: t - (i % 2) * 0.12, dir: 30 + i * 20, puff: 6, edge: 1.8 }); p.line(oval(x, y, 4, 3.4), 1.4); } },
     fringe: (p, t = 0.75) => p.piece(blob([[-39, 52], [-38, 28], [-28, 20], [-16, 30], [-15, 50], [-9, 64], [-22, 74], [-35, 66]]), { tone: t, dir: 110, puff: 8, edge: 1.5, folds: strands([[K, [[-34, 62], [-32, 42], [-28, 26]]], [K, [[-24, 64], [-24, 44], [-22, 28]]]], 3) }),
     wild: (p, t = 0.6) => { for (let i = 0; i < 17; i++) { const a = 0.9 + i * 0.27, r = 34 + (i % 3) * 7, x = 0 + Math.cos(a) * 26, y = 52 + Math.sin(a) * 34; p.piece(blob([[x - 9, y - 6], [x + Math.cos(a) * r * 0.5, y + Math.sin(a) * r * 0.5, 1], [x + 9, y + 6], [x, y - 8]]), { tone: t, dir: a * 57, puff: 5, edge: 1.6 }); } HAIR.long(p, t); },
     /* "the little curls combed forward on his forehead" (V.6) */
@@ -31,7 +33,7 @@
     ringlets: (p, t = 0.6) => { HAIR.bun(p, t); for (const [x, y] of [[-4, 34], [-13, 30], [3, 38]]) for (let i = 0; i < 4; i++) p.piece(oval(x + (i % 2) * 2, y - i * 11, 6.5, 7), { tone: t + 0.15, dir: 30, puff: 5, edge: 1.6 }); },
     none: () => {},
   };
-  const COVER = { short: 1, fringe: 1, none: 1, wig: 0 };
+  const COVER = { short: 1, curls: 1, fringe: 1, none: 1, wig: 0 };
 
   /* ---------- beards ---------- */
   const BEARD = {
