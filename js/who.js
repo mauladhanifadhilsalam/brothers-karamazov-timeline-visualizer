@@ -82,13 +82,13 @@ const PUPPETS = {
   grushenkaGirl: ['gr', 'Grushenka, seventeen', ''], grushenkaPaper: 'gr', grushenka: 'gr', grushenkaMantle: 'gr', grushenkaLace: 'gr', grushenkaBlack: 'gr',
   katerinaShawl: ['ka', '', 'the colonel’s daughter'], katerinaVisit: ['ka', '', 'the colonel’s daughter'], katerinaNotes: 'ka', katerina: 'ka', katerinaLetter: 'ka', katerinaBlack: 'ka', katerinaBlackLetter: 'ka',
   grigory: 'grigory', grigoryLantern: 'grigory', marfa: 'marfa', marfaTowel: 'marfa', samsonov: 'samsonov', fenyaBread: 'fenya', rakitin: 'rakitin', marya: 'marya',
-  zosima: 'zo', zosimaStole: 'zo', zosimaCassock: 'zo', zosimaBoy: ['zo', 'Zosima, nine', ''], zosimaOfficer: ['zo', '', 'then a young officer'], zosimaCivil: ['zo', '', 'about to become a monk'],
+  zosima: 'zo', zosimaStole: 'zo', zosimaCassock: 'zo', zosimaBoy: ['zo', 'Zosima, nine', ''], zosimaOfficer: ['zo', '', 'then a young officer'], zosimaCivil: ['zo', '', 'about to become a monk'], zosimaReads: ['zo', '', 'about to become a monk'],
   paissy: 'paissy', ferapont: 'ferapont', superior: 'superior', obdorsk: 'obdorsk', miusov: 'miusov', kalganov: 'kalganov', maximov: 'maximov', maximovCap: 'maximov',
   khokhlakova: 'kh', khokhlakovaIkon: 'kh', lise: 'li', liseNote: 'li', perkhotin: 'perkhotin', crazed: 'sick', mother: 'mother', mourner: 'mother',
   snegiryov: 'sn', snegiryovBare: 'sn', snegiryovTrick: 'sn', captainPaper: ['sn', 'A captain', 'Fyodor’s agent'], ilyusha: 'il', ilyushaBed: 'il', kolya: 'ko', boySmurov: 'smurov', perezvon: 'dog', herzenstube: 'herzenstube', doctorMoscow: 'moscow',
   lyagavy: 'timber', pole: 'pole', vrublevsky: 'vrublevsky', trifonCards: 'trifon', andreyWhip: 'andrey',
   captain: 'captain', prosecutor: 'prosecutor', prosecutorCoat: 'prosecutor', nelyudov: 'nelyudov', fetyukovich: 'fetyukovich', president: 'president', foreman: 'foreman',
-  markel: 'markel', markelMother: 'markelMother', rival: 'rival', mikhail: 'mikhail', inquisitor: 'inquisitor', inquisitorDay: 'inquisitor', prisoner: 'christ', wicked: 'wicked', angel: 'angel', devil: 'devil',
+  markel: 'markel', markelMother: 'markelMother', rival: 'rival', mikhail: 'mikhail', mikhailBed: 'mikhail', paissyBook: 'paissy', inquisitor: 'inquisitor', inquisitorDay: 'inquisitor', prisoner: 'christ', wicked: 'wicked', angel: 'angel', devil: 'devil',
   dostoevsky: 'dostoevsky', dostoevskyHat: 'dostoevsky', solovyov: 'solovyov', narrator: 'narrator', officerPole: 'officer', second: 'second',
 };
 
@@ -102,9 +102,9 @@ const CHANGES = [
 
 /* The rest of the crowd, scene by scene. */
 const CROWD = {
-  b1: 'the coachman', b4: 'the priest', b3: 'an old midwife', b6: 'the coachman', b9: 'pilgrims', b12: 'gypsies and villagers', b13: 'schoolboys', d1a: 'peasant women', d1c: 'a monk, the librarian', d1d: 'the librarian, and the coachman', d1i: 'Katerina’s two aunts, and a maid', d2a: 'monks', d2c: 'schoolboys', x2: 'the other man’s second',
+  b1: 'the coachman', b4: 'the priest', b3: 'an old midwife', b6: 'the coachman', b9: 'pilgrims', b12: 'gypsies and villagers', b13: 'schoolboys', d1a: 'peasant women', d1c: 'a monk, the librarian', d1d: 'the librarian, and the coachman', d1i: 'Katerina’s two aunts, and a maid', d2a: 'monks', d2c: 'schoolboys', x1: 'the old nurse, and the doctor', x2: 'his servant, and the two men’s seconds',
   d2i: 'a waiter', d3b: 'two neighbours who help to carry him',
-  x3: 'his wife and his birthday guests', d2l: 'monks', d3a: 'the coachman', d3c: 'monks', d3f: 'the coachman', x4: 'the people of Seville, two guards, and the girl who is raised', x5: 'other sinners', m2: 'village girls, two of them dressed as bears, and a fiddler', m4: 'peasants', m6: 'peasants, brought in as witnesses',
+  x3: 'his wife, and his birthday guests', d2l: 'three more of his old friends, and the novice who looks after him', d3a: 'the coachman', d3c: 'monks', d3f: 'the coachman', x4: 'the people of Seville, two guards, and the girl who is raised', x5: 'other sinners', m2: 'village girls, two of them dressed as bears, and a fiddler', m4: 'peasants', m6: 'peasants, brought in as witnesses',
   g2: 'the priest and the bearers', n1: 'a peasant Kolya likes to tease', n5: 'convicts at work underground', n8: 'the drunken peasant, and a man with a lantern', t1: 'two more judges, and the public', t3: 'an usher and two policemen', t4: 'two more judges, and an usher', t6: 'the judges and the jury', e4: 'the other schoolboys', f3: 'printers, and a boy selling the magazine',
 };
 

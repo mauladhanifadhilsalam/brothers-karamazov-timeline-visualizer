@@ -1,7 +1,7 @@
 /* The people before the novel, the people of its inner stories, and the author, who has no strings. */
 (() => {
   const KT = (window.KT ||= {});
-  const { blob, poly, oval, rect, CAST, PROPS, makeHead: head, womanRig, peasant, gentleman, held, heldB, childRig: child, kidHead: kid, over } = KT;
+  const { blob, poly, oval, rect, CAST, PROPS, makeHead: head, womanRig, peasant, gentleman, held, heldB, childRig: child, kidHead: kid, over, monkRig: monk } = KT;
   const { coatRig, robeRig, handPart } = KT.RIG;
   const open = (pts, k) => blob(pts, true, k);
   const prop = (box, draw) => ({ box, draw });
@@ -150,15 +150,24 @@
 
     /* ---------- the stories inside the story ---------- */
     zosimaCivil: () => gentleman(head({ hair: 'parted', hairTone: 0.4, beard: 'droop', beardTone: 0.3, nose: 10, eye: 1.2 }), { id: 'zo', spot: ZO, leg: 1.02 }),
-    /* Markel, seventeen: "his face bright and joyous, in spite of his illness" (VI.2) */
-    markel: () => { const r = robeRig(null, '#fff', head({ hair: 'long', hairTone: 0.4, gaunt: 1, nose: 9, eye: 1.5, smile: 1.6, browY: 66 }), { tone: 1, leg: 0.96 }); r.parts.head.box = [-76, -96, 158, 244]; return r; },
+    /* Markel, seventeen, "tall but thin and delicate-looking": "in the morning he dressed and tried to sit up in an arm-chair" (VI.1) */
+    markel: () => gentleman(head({ hair: 'long', hairTone: 0.4, gaunt: 1, nose: 9, eye: 1.5, smile: 1.6, browY: 66 }), { tone: 0.85, leg: 1.04 }),
+    eisenschmidt: () => gentleman(head({ hair: 'fringe', hairTone: 1, beard: 'goatee', beardTone: 1, nose: 14, old: 1, gaunt: 1, after: p => { p.line(oval(31, 50, 9, 8), 2.4, 1, 0); p.line(open([[21, 51], [-6, 48]]), 2.2, 1, 0); } }), { tone: 0.2, leg: 0.98, props: heldB('bag', { z: -4.9 }) }),
+    nurseTaper: () => { const r = CAST.nurse(); Object.assign(r.parts, held('candle', { at: [2, -20], z: 4 })); return r; },
+    /* Zosima's friends: "a man not very old and far from being learned … of austere appearance"; "a very old and humble little monk", who "looked as though he had been frightened by something great and awful" (VI.1) */
+    warden: () => monk(head({ hair: 'none', hat: 'klobuk', beard: 'full', beardTone: 0.12, nose: 11, frown: 1, fat: 5, browTone: 0 }), { tone: 0.3, leg: 1.02 }),
+    anfim: () => monk(head({ hair: 'none', hat: 'klobuk', beard: 'wisp', beardTone: 1, nose: 8, eye: 1.8, browY: 69, old: 1, gaunt: 1 }), { tone: 0.6, leg: 0.8 }),
+    paissyBook: () => { const r = CAST.paissy(); Object.assign(r.parts, held('book', { at: [6, -22], z: 4, scale: 1.2 })); return r; },
+    mikhailBed: () => { const r = robeRig(null, '#fff', head({ hair: 'parted', hairTone: 0.8, beard: 'whiskers', beardTone: 0.85, nose: 12, gaunt: 1, old: 1, smile: 0.9 }), { tone: 1, leg: 1.0 }); r.parts.head.box = [-76, -96, 158, 244]; return r; },
+    zosimaReads: () => { const r = CAST.zosimaCivil(); Object.assign(r.parts, held('book', { at: [6, -22], z: 4 })); return r; },
+    secondCase: () => { const r = CAST.second(); r.parts.held = { box: [-48, -34, 96, 60], on: 'handF', at: [0, -12], z: 4, draw(p) { p.piece(rect(-40, -26, 80, 32), { tone: 0.5, dir: 0, puff: 4, edge: 2 }); p.line(open([[-40, -8], [40, -8]]), 2, 1, 0); p.piece(rect(-6, -13, 12, 10), { tone: 1, edge: 1.6 }); } }; return r; }, // the pistols in their case
     zosimaBoy: () => child('zo', ZO, kid({ hair: 'short', hairTone: 0.55, eye: 1.8 }), { tone: 0.8, leg: 0.58, len: 40, headScale: 1.28 }),
     markelMother: () => womanRig(null, null, head({ female: 1, hat: 'lace', hair: 'bun', hairTone: 0.4, nose: 9, gaunt: 1, smile: -0.8, lid: 1 }), { tone: 0.3, w: 0.92 }),
     zosimaOfficer: () => { const r = uniform('zo', ZO, head({ hair: 'parted', hairTone: 0.4, beard: 'droop', beardTone: 0.3, nose: 10, smile: 1.2, eye: 1.2 }), { leg: 1.02, tone: 0.8 }); Object.assign(r.parts, held('pistol', { at: [2, -18], z: 4 })); r.parts.head.box = [-76, -96, 158, 244]; return r; },
     rival: () => { const r = gentleman(head({ hair: 'short', hairTone: 0.15, beard: 'whiskers', beardTone: 0.15, nose: 13, frown: 1, hat: 'top' }), { tone: 0.35, leg: 1.04 }); Object.assign(r.parts, held('pistol', { at: [2, -18], z: 4 })); return r; },
     secondB: () => uniform(null, null, head({ hair: 'fringe', hairTone: 0.9, beard: 'whiskers', beardTone: 0.9, nose: 8, smile: 0.3 }), { tone: 0.3 }),
     second: () => uniform(null, null, head({ hair: 'short', hairTone: 0.5, hat: 'cap', beard: 'droop', nose: 12, fat: 6 }), { tone: 0.55 }),
-    afanasy: () => { const r = peasant(head({ hair: 'short', hairTone: 0.7, nose: 8, eye: 1.4, browY: 67, after: bruise }), { tone: 0.75, len: 70 }); Object.assign(r.parts, held('coat', { at: [4, -10], z: 4, scale: 0.9 })); return r; },
+    afanasy: () => { const r = peasant(head({ hair: 'short', hairTone: 0.7, nose: 8, eye: 1.4, browY: 67 }), { tone: 0.75, len: 70 }); Object.assign(r.parts, held('coat', { at: [4, -10], z: 4, scale: 0.9 })); r.parts.blood = { box: [-40, -30, 100, 100], on: 'head', at: [0, 0], z: 1.4, draw(p) { p.piece(blob([[14, 34], [24, 38], [31, 30], [24, 22], [15, 26]]), { tone: 0.12, dir: 60, edge: 0 }); p.line(open([[45, 27], [42, 14], [40, 2], [38, -12]]), 4); p.line(open([[47, 28], [47, 18]]), 3); } }; return r; },
     /* "a man of about fifty, almost stern in appearance" (VI.2) */
     mikhail: () => { const r = gentleman(head({ hair: 'parted', hairTone: 0.8, beard: 'whiskers', beardTone: 0.85, nose: 12, frown: 1, gaunt: 1, old: 1 }), { tone: 0.22, leg: 1.06 }); Object.assign(r.parts, held('sheet', { at: [4, -26], z: 4, rot: 180, scale: 1.15 })); return r; },
     guestLady: () => womanRig(null, null, head({ female: 1, hair: 'ringlets', hairTone: 0.5, nose: 8, eye: 1.7, browY: 68 }), { tone: 1, w: 1.16, sash: 0.2 }),

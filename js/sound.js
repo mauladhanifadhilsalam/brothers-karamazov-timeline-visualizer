@@ -44,10 +44,10 @@
   const AMB = { b1: 'crickets', b3: 'crickets', b10: 'rain', b12: 'fire', d1c: 'room', d1e: 'birds', d1j: 'crickets', d2a: 'birds', d2c: 'birds', d2f: 'room', d2h: 'birds', d2i: 'room', d2j: 'drip', d2k: 'crickets', d3a: 'birds', d3c: 'room', d3f: 'crickets', d3h: 'crickets', d3i: 'crickets', d3l: 'troika', d3m: 'crickets', m3: 'room', m5: 'train', m8: 'wind', g1: 'room', g5: 'room', n1: 'wind', n5: 'drip', n6: 'wind', n7: 'room', n8: 'wind', n9: 'room', n10: 'wind', e1: 'room', e4: 'wind', f1: 'room', f2: 'birds', f3: 'press', f5: 'wind', x1: 'birds', x4: 'fire', x5: 'fire', d2j: 'drip' };
   const HIT = {
     b2: [[8.9, 'rustle', 0.5], [10.4, 'rustle', 0.7]], b4: [[4.7, 'bell', 0.6]], b6: [[1.95, 'slap'], [2.6, 'slap'], [6.6, 'slap', 0.8], [7.8, 'rustle', 0.6], [11.58, 'slam', 0.5]], b10: [[6.72, 'thunder']], d1a: [[0.2, 'bell', 0.6]], d1d: [[9.43, 'thud'], [9.93, 'thud'], [10.43, 'thud'], [16.85, 'thud', 0.7]], d1h: [[1.95, 'slam', 0.45], [4.28, 'slap'], [4.72, 'thud'], [5.28, 'slam'], [6.4, 'glass'], [10.7, 'thud'], [11.22, 'thud', 0.5], [11.72, 'thud', 0.5], [12.22, 'thud', 0.5]],
-    d2c: [[3.45, 'knock', 0.5], [4.45, 'thud', 0.3], [5.35, 'thud', 0.5], [6.65, 'knock', 0.7], [6.75, 'thud', 0.4], [6.85, 'knock', 0.4], [8.45, 'thud', 0.5], [9.45, 'thud', 0.6], [9.55, 'knock', 0.4], [15.3, 'thud', 0.6], [16.25, 'knock', 0.6]], d2l: [[5.6, 'bell'], [9, 'bell', 0.7]], d3b: [[1.75, 'thud', 0.7], [2.1, 'thud', 0.8], [2.45, 'thud', 0.8], [2.85, 'thud']], d3c: [[0.3, 'bell', 0.6]], d3h: [[0.4, 'creak', 0.7]], d3i: [[2.2, 'thud']],
+    d2c: [[3.45, 'knock', 0.5], [4.45, 'thud', 0.3], [5.35, 'thud', 0.5], [6.65, 'knock', 0.7], [6.75, 'thud', 0.4], [6.85, 'knock', 0.4], [8.45, 'thud', 0.5], [9.45, 'thud', 0.6], [9.55, 'knock', 0.4], [15.3, 'thud', 0.6], [16.25, 'knock', 0.6]], d2l: [[24.8, 'bell'], [28.6, 'bell', 0.7]], d3b: [[1.75, 'thud', 0.7], [2.1, 'thud', 0.8], [2.45, 'thud', 0.8], [2.85, 'thud']], d3c: [[0.3, 'bell', 0.6]], d3h: [[0.4, 'creak', 0.7]], d3i: [[2.2, 'thud']],
     m1: [[3.4, 'rustle']], m2: [[0.5, 'knock', 0.6], [1, 'knock', 0.6], [1.5, 'knock', 0.6], [2, 'knock', 0.6], [2.5, 'knock', 0.6], [3, 'knock', 0.6]], m3: [[1.5, 'creak', 0.8], [2.3, 'thud', 0.25], [3, 'thud', 0.25], [3.8, 'thud', 0.25]],
     g2: [[0.4, 'bell'], [3.4, 'bell', 0.7]], g4: [[2.3, 'slap']], n4: [[3.33, 'slam']], n6: [[2.0, 'rustle'], [2.3, 'rustle']], n7: [[2.6, 'rustle']], n8: [[3.5, 'thud', 0.8]], n9: [[1.2, 'creak', 0.7], [4.4, 'bell', 0.8]], n10: [[3, 'glass'], [4.5, 'knock'], [4.86, 'knock'], [5.22, 'knock']],
-    t1: [[0.3, 'knock'], [0.6, 'knock']], t3: [[2.4, 'rustle']], t4: [[1.2, 'rustle']], t6: [[0.4, 'bell', 0.7]], e1: [[0.5, 'bell', 0.7]], e4: [[0.6, 'bell', 0.5]], f1: [[2.2, 'bell', 0.6]], f5: [[0.8, 'bell', 0.7]], x2: [[1.3, 'shot'], [4.4, 'rustle', 0.6]], x5: [[4.1, 'creak', 0.6]],
+    t1: [[0.3, 'knock'], [0.6, 'knock']], t3: [[2.4, 'rustle']], t4: [[1.2, 'rustle']], t6: [[0.4, 'bell', 0.7]], e1: [[0.5, 'bell', 0.7]], e4: [[0.6, 'bell', 0.5]], f1: [[2.2, 'bell', 0.6]], f5: [[0.8, 'bell', 0.7]], x2: [[1.3, 'slap'], [2.2, 'slap'], [7, 'creak', 0.6], [14.8, 'thud', 0.4], [21.2, 'shot'], [25.1, 'rustle', 0.6]], x5: [[4.1, 'creak', 0.6]],
     d1c: [[0.6, 'thud', 0.4], [1.2, 'thud', 0.4]],
     b3: [[1.65, 'thud', 0.4], [8.35, 'creak']],
     b7: [[1.02, 'creak'], [12.35, 'creak'], [17.2, 'rustle', 0.5]],
@@ -66,6 +66,8 @@
     d2k: [[12, 'knock', 0.6], [12.45, 'knock', 0.6], [12.9, 'knock', 0.7], [13.1, 'knock', 0.7], [13.3, 'knock', 0.7], [25.6, 'creak', 0.4]],
     d3a: [[13.7, 'creak', 0.5]],
     x4: [[5.4, 'bell', 0.5], [6.9, 'bell', 0.5], [8.4, 'bell', 0.5], [9.8, 'thud', 0.4]],
+    x1: [[10.4, 'bell', 0.45], [11.9, 'bell', 0.45], [27, 'thud', 0.2]],
+    x3: [[9.62, 'thud', 0.8], [9.76, 'glass', 0.5], [13.1, 'thud', 0.6], [14.2, 'creak', 0.5], [15.55, 'slam', 0.6], [18.3, 'creak', 0.7], [27.3, 'slam', 0.5], [29.8, 'rustle', 0.6], [31.7, 'glass', 0.4]],
   };
   for (const m of KT.MEET || []) HIT[m.id] = m.id === 'meet-now' ? [1.2, 2.3, 3.4, 4.5, 6.1, 7.4].map(t => [t, 'rustle', 0.7]) : [1.5, 2.9, 4.3].map(t => [t, 'thud', 0.35]); // ribbons drawn; things let down on their cords
 
