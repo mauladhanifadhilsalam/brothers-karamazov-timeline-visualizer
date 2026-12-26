@@ -202,7 +202,7 @@
     }
     function poseAt(play, time) {
       if (time <= play[0][0]) return [play[0][1], play[0][1], 0];
-      for (let i = 1; i < play.length; i++) if (time < play[i][0]) return [play[i - 1][1], play[i][1], ease((time - play[i - 1][0]) / (play[i][0] - play[i - 1][0]))];
+      for (let i = 1; i < play.length; i++) if (time < play[i][0]) { const k = (time - play[i - 1][0]) / (play[i][0] - play[i - 1][0]); return [play[i - 1][1], play[i][1], play[i][2] ? lerp(k, ease(k), 0.35) : ease(k)]; } // a walk flows on from step to step
       const l = play[play.length - 1][1]; return [l, l, 1];
     }
     const rideOn = id => { const n = id && cur.nodes.find(q => q.userData.id === id), u = n && n.userData; return u ? [u.mesh.position.x - u.home.x, u.mesh.position.y - u.home.y] : [0, 0]; };

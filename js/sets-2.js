@@ -107,7 +107,7 @@
   /* Fyodor's drawing-room: white furniture "upholstered in old, red, silky material", mirrors "in elaborate white and gilt frames",
      white paper "torn in many places", a prince, a bishop (III.6). `side` turns to the corner with the ikons and their lamp. */
   function dining({ state = 'dinner', night = true, side = false } = {}) {
-    const f = [], r = seeded(17), wreck = state === 'wreck';
+    const f = [], r = seeded(17), doors = state === 'doors';
     f.push(put(-6.8, FULL, p => {
       p.piece(rect(-13, 0, 26, 12.4), { tone: 0.92, dir: 90 }); for (let i = 0; i < 21; i++) p.line(open([[-13 + i * 1.3, 1.5], [-13 + i * 1.3, 12.4]]), 0.03);
       const tear = (x, y, s, m) => { // a corner of the paper has come away and folded over itself
@@ -117,15 +117,21 @@
         p.piece(poly([B, ...jag(D, C, 5), C]), { tone: 0.72, dir: 120, puff: 0.16, edge: 0.05 }); };
       p.piece(rect(-13, 0, 26, 1.4), { tone: 0.75, dir: 90, edge: 0.05 }); p.piece(rect(-13, 1.35, 26, 0.18), { tone: 1, dir: 0, edge: 0.05 });
       if (side) { icon(p, -0.2, 3.7, 3.2, 4.2); icon(p, 3.5, 5.0, 1.5, 2.0, { child: false }); icon(p, -2.0, 5.0, 1.5, 2.0, { child: false }); picture(p, -7.2, 4.0, 2.7, 3.5, 2); window_(p, 6.6, 3.2, 2.3, 4.4, { night, drapes: 0.5 }); tear(-3.9, 6.8, 0.9, 0.2); tear(5.6, 3.4, 0.7, -0.1); }
-      else { window_(p, -8.4, 3.0, 2.3, 4.4, { night, panes: [2, 3], drapes: 0.5 }); window_(p, 6.0, 3.0, 2.3, 4.4, { night, panes: [2, 3], drapes: 0.5 }); mirror(p, 3.2, 3.6, 1.7, 3.2); picture(p, -4.7, 4.0, 2.2, 3.0, 2); if (wreck) { door(p, -1.5, 0, 2.7, 6.0, { ajar: true }); } else picture(p, -0.5, 4.0, 2.2, 3.0, 3); tear(-2.1, 6.9, 0.8, 0.15); tear(5.1, 7.2, 0.7, -0.15); }
+      else { window_(p, -8.4, 3.0, 2.3, 4.4, { night, panes: [2, 3], drapes: 0.5 }); window_(p, 6.0, 3.0, 2.3, 4.4, { night, panes: [2, 3], drapes: 0.5 }); mirror(p, doors ? -2.0 : 3.2, 3.6, 1.7, 3.2); picture(p, -4.7, 4.0, 2.2, 3.0, 2); if (!doors) picture(p, -0.5, 4.0, 2.2, 3.0, 3); tear(-2.1, 6.9, 0.8, 0.15); tear(5.1, 7.2, 0.7, -0.15); }
+      if (doors) { p.piece(rect(0.62, 0, 3.96, 6.75), { tone: 1, dir: 90, puff: 0.12, edge: 0.07 }); p.piece(rect(0.4, 6.7, 4.4, 0.24), { tone: 1, dir: 0, puff: 0.1, edge: 0.06 }); p.hole(rect(0.92, 0, 3.36, 6.45)); }
     }));
     const redChair = (p, x, y, s, rot = 0) => { p.g.save(); p.g.translate(x, y); p.g.rotate(rot); chair(p, 0, 0, s); p.piece(blob([[-0.3 * s, 1.15 * s], [-0.29 * s, 2.0 * s], [0.29 * s, 2.0 * s], [0.3 * s, 1.15 * s]]), { tone: 1, dir: 20, puff: 0.12, edge: 0.04 }); p.g.restore(); };
     if (side) f.push(put(-6.2, [0.2, 3.0, 2.4, 7], p => hangingLamp(p, 1.35, 3.9, 9.8), { self: 0.7, spot: '#ffc766', spotK: 0.85 }));
-    if (wreck) {
-      f.push(put(-4.7, [-8, 0, 15.6, 3.8], p => { redChair(p, -6.3, 0.02, 1.2); redChair(p, 6.6, 0.02, 1.2); redChair(p, 3.2, 0.55, 1.15, 1.45); }, { from: 'down', spot: '#c23a3f', spotK: 0.55 }));
-      f.push(put(-4.4, [-6.8, 0, 6.2, 4.2], p => { p.g.save(); p.g.translate(-4.3, 1.5); p.g.rotate(-1.18); p.piece(rect(-1.7, 0, 3.4, 0.2), { tone: 1, dir: 0, edge: 0.05 }); for (const x of [-1.4, 1.2]) p.piece(rect(x, -1.7, 0.2, 1.75), { tone: 0.7, dir: 90, puff: 0.07, edge: 0.05 }); p.g.restore(); p.piece(blob([[-5.0, 0.1, 1], [-4.7, 0.9], [-3.9, 1.5], [-3.1, 0.8], [-2.2, 0.42], [-1.6, 0.1, 1]]), { tone: 1, dir: 70, puff: 0.3, edge: 0.05 }); }, { from: 'down' }));
-      // "a large glass vase—not an expensive one—on a marble pedestal which Dmitri had upset" (III.9)
-      f.push(put(-2.2, [3.4, 0, 4.4, 1.5], p => { p.piece(poly([[4.6, 0.05], [7.2, 0.16], [7.2, 0.62], [4.6, 0.56]]), { tone: 0.9, dir: 0, puff: 0.2, edge: 0.05 }); p.piece(rect(4.35, 0.02, 0.3, 0.78), { tone: 1, dir: 90, edge: 0.05 }); const q = seeded(9); for (let i = 0; i < 9; i++) { const x = 3.6 + q() * 1.2 + i * 0.02, y = 0.03 + q() * 0.1, s = 0.2 + q() * 0.3; p.piece(poly([[x, y], [x + s, y + 0.03], [x + s * (0.3 + q() * 0.5), y + s * 1.4]]), { tone: 1, dir: q() * 180, edge: 0.04 }); } }, { from: 'down' }));
+    if (doors) { // the double doors to the inner rooms, and what is behind them: "a large glass vase—not an expensive one—on a marble pedestal" (III.9)
+      f.push(put(-10.4, [-3.5, 0, 14, 9], p => { p.piece(rect(-3.5, 0, 14, 9), { tone: 0.3, dir: 90 }); for (let i = 0; i < 12; i++) p.line(open([[-3.4 + i * 1.2, 1.4], [-3.4 + i * 1.2, 9]]), 0.04); p.piece(rect(-3.5, 0, 14, 1.3), { tone: 0.22, dir: 90, edge: 0.05 }); p.piece(rect(-3.5, 1.3, 14, 0.16), { tone: 0.6, dir: 0, edge: 0.05 }); }));
+      f.push(put(-9.3, [3.1, 0, 1.8, 2.4], p => { p.piece(rect(3.5, 0.3, 1.0, 1.75), { tone: 0.85, dir: 90, puff: 0.3, edge: 0.05 }); for (const y of [0, 2.0]) p.piece(rect(3.3, y, 1.4, 0.32), { tone: 1, dir: 0, puff: 0.08, edge: 0.05 }); }, { from: 'down' }));
+      f.push(put(-9.25, [3.0, 2.2, 2.0, 2.6], p => { p.piece(blob([[3.72, 2.32, 1], [3.55, 2.7], [3.4, 3.3], [3.62, 3.85], [3.74, 4.2], [3.5, 4.6, 1], [4.5, 4.6, 1], [4.26, 4.2], [4.38, 3.85], [4.6, 3.3], [4.45, 2.7], [4.28, 2.32, 1]]), { tone: 1, dir: 14, puff: 0.35, edge: 0.06 }); p.line(open([[3.62, 3.0], [3.66, 3.5]]), 0.08); p.line(open([[4.32, 2.8], [4.38, 3.4]]), 0.05); }, { id: 'vase', self: 0.35 }));
+      f.push(put(-9.0, [1.0, 0, 3.4, 1.1], p => { const q = seeded(9); for (let i = 0; i < 10; i++) { const x = 1.2 + i * 0.28 + q() * 0.1, k = 0.24 + q() * 0.34; p.piece(poly([[x, 0.03], [x + k, 0.06], [x + k * (0.3 + q() * 0.5), 0.05 + k * 1.5]]), { tone: 1, dir: q() * 180, edge: 0.04 }); } }, { id: 'shards', self: 0.35 }));
+      for (const [id, x, m] of [['leafL', 0.92, 1], ['leafR', 4.28, -1]]) { const X = u => x + m * u, R = (u, y, w, h) => rect(Math.min(X(u), X(u + w)), y, w, h);
+        f.push(put(-6.6, [Math.min(x, X(1.68)) - 0.1, 0, 1.88, 6.6], p => { p.piece(R(0, 0, 1.68, 6.45), { tone: 0.5, dir: 90, puff: 0.08, edge: 0.07 }); for (const [y, h] of [[0.4, 1.7], [2.55, 3.4]]) { p.piece(R(0.26, y, 1.16, h), { tone: 0.85, dir: 0, puff: 0.07, edge: 0.06 }); p.piece(R(0.4, y + 0.14, 0.88, h - 0.28), { tone: 0.42, dir: 90, puff: 0.09, edge: 0.05 }); } p.piece(oval(X(1.54), 2.35, 0.1), { tone: 1, dir: 0, edge: 0.04 }); }, { id, hinge: x })); }
+      f.push(put(-5.6, [-8, 0, 15.6, 3.8], p => { redChair(p, -6.6, 0.02, 1.15); redChair(p, 6.7, 0.02, 1.2); }, { from: 'down', spot: '#c23a3f', spotK: 0.55 }));
+      f.push(put(-5.3, [-6.9, 0, 5.4, 4.6], p => { table(p, -4.2, 0, 4.6, 2.05, { tone: 1 }); const y = 2.12; bottle(p, -3.5, y, 1.5, 0.5); for (const x of [-4.4, -2.7]) cup(p, x, y); candlestick(p, -5.4, y, 1.15); }, { from: 'down' }));
+      f.push(flames([[-5.4, 3.29, 1.1]], -5.25));
     } else {
       const X = side ? -2.2 : 0.6, cw = side ? 4.4 : 6.2;
       f.push(put(-4.9, [-8.2, 0, 16, 3.8], p => { for (const x of side ? [-6.4, 1.65] : [-7.6, 4.7]) redChair(p, x, 0.02, 1.2); }, { from: 'down', spot: '#c23a3f', spotK: 0.55 }));

@@ -32,6 +32,8 @@
     walkA: { thF: 24, shF: -8, thB: -20, shB: -22, skU: 9, skL: -10, armF: -18, foreF: 16, armB: 22, foreB: 22, torso: -4 },
     walkB: { thF: -18, shF: -24, thB: 24, shB: -8, skU: -4, skL: -4, armF: 22, foreF: 20, armB: -18, foreB: 14, torso: -4 },
     stride: { thF: 34, shF: -10, thB: -28, shB: -20, skU: 12, skL: -14, torso: -8, armF: 26, foreF: 40, armB: -22, foreB: 26 },
+    strideB: { thF: -28, shF: -20, thB: 34, shB: -10, skU: -10, skL: -6, torso: -8, armF: -22, foreF: 30, armB: 26, foreB: 40 },
+    bar: { armF: 95, foreF: 3, armB: -92, foreB: -3, torso: 3, head: 5, thF: 15, thB: -15, skU: 3, skL: -3 }, // arms stretched wide
     sit: { y: -96, thF: 86, shF: -86, thB: 80, shB: -80, tails: 66, skU: 82, skL: -84, torso: 3, armF: 26, foreF: 50, armB: 20, foreB: 48 },
     kneel: { y: -98, thF: 8, shF: -98, thB: 2, shB: -92, skU: 8, skL: -98, tails: 4 },
     kneelLow: { y: -92, torso: -101, head: -6, skU: 40, skL: -128, thF: 40, shF: -130, thB: 36, shB: -126, tails: 30, armF: 78, foreF: 96, armB: 70, foreB: 100 },
@@ -49,6 +51,22 @@
     for (let i = 0; i <= n; i++) out.push([t0 + (t1 - t0) * i / n, i === 0 || i === n ? 'stand' : i % 2 ? 'walkA' : 'walkB', base, { x: d0 + (d1 - d0) * i / n, y: i % 2 ? 3 : 0 }]);
     return out;
   }
+  /* One actor directed by places on the stage (its own x). Keys, in order:
+       [second, place, ...poses]                     there at that second
+       ['walk' | 'run', second, place, ...poses]     steps from the last place, arriving then; 'walk+' and 'run+' keep the arms of the pose on the way
+     He turns the way he goes. `turn` (1 right, -1 left) and `z` (depth, added to the actor's own) hold until the next change. */
+  const STEPS = { walk: [0.42, 'walkA', 'walkB'], run: [0.22, 'stride', 'strideB'] }, ARMS = ['torso', 'head', 'armF', 'foreF', 'handF', 'armB', 'foreB', 'handB'];
+  function M(who, z, o, ...keys) {
+    const size = o.size ?? 1.2, play = []; let t = 0, x = 0, turn = 1, dz = 0;
+    const put = (T, X, p, flow) => { play.push([T, { ...p, x: X / size * 100, turn, z: dz }, flow]); t = T; x = X; };
+    for (const k of keys) {
+      if (typeof k[0] === 'number') { const p = P(...k.slice(2)); turn = p.turn ?? turn; dz = p.z ?? dz; put(k[0], k[1], p); continue; }
+      const [how, T, X, ...ps] = k, p = P(...ps), [beat, a, b] = STEPS[how.replace('+', '')], n = Math.max(2, Math.round((T - t) / beat)), t0 = t, x0 = x, z0 = dz, z1 = p.z ?? dz, keep = how.endsWith('+') ? Object.fromEntries(ARMS.filter(j => j in p).map(j => [j, p[j]])) : {};
+      turn = p.turn ?? (X < x0 ? -1 : X > x0 ? 1 : turn);
+      for (let i = 1; i <= n; i++) { dz = z0 + (z1 - z0) * i / n; put(t0 + (T - t0) * i / n, x0 + (X - x0) * i / n, i < n ? P(i % 2 ? a : b, keep, { y: i % 2 ? 4 : 0 }) : p, 1); }
+    }
+    return { who, x: 0, z, ...o, size, play };
+  }
   /* the same keys, moving evenly into the depth of the stage from z0 to z1 */
   const deep = (keys, z0, z1) => keys.map((k, i) => [...k, { z: z0 + (z1 - z0) * i / (keys.length - 1) }]);
   /* a carriage rolls along: keys are [second, distance], R the two wheels, ids whatever else goes with it */
@@ -60,5 +78,5 @@
     side: (k = 1.1, color = DAY, at = [-8, 7, 1], reach = 9) => ({ at, k, reach, color }),
     night: [0.78, 0.85, 1, 0.09], dim: [1, 0.92, 0.82, 0.12], room: [1, 0.95, 0.88, 0.18], day: [1, 0.98, 0.94, 0.26], grey: [0.92, 0.95, 1, 0.26],
   };
-  Object.assign(KT, { POSE, P, A, walk, deep, drive, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } });
+  Object.assign(KT, { POSE, P, A, M, walk, deep, drive, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } });
 })();
