@@ -26,7 +26,7 @@
       node.add(m);
       if (f.floor !== undefined) { m.rotation.x = -Math.PI / 2; m.position.set(p.x0 + p.w / 2, f.floor, z + p.h / 2); }
       else { const k = f.scale || 1; m.scale.setScalar(k); m.position.set((p.x0 + p.w / 2) * k + (f.shift || 0), (p.y0 + p.h / 2) * k, z); }
-      node.userData = { from: f.from, z, id: f.id, drift: f.drift, jog: f.jog, mesh: m, home: m.position.clone(), plate: p };
+      node.userData = { from: f.from, z, id: f.id, drift: f.drift, jog: f.jog, mesh: m, home: m.position.clone(), plate: p, k: f.scale || 1, hinge: f.hinge === undefined ? undefined : f.hinge * (f.scale || 1) + (f.shift || 0) };
       return node;
     }
     const built = new Map(); // most recently used last
@@ -57,9 +57,9 @@
       s.group.visible = t > 0.001;
     }
 
-    const track = (keys, time) => { // [[seconds, {x, y, r}], ...]
+    const track = (keys, time) => { // [[seconds, {x, y, r, w}], ...]; w: width of a door that turns on its hinge, 1 shut, 0 edge-on
       if (time <= keys[0][0]) return keys[0][1];
-      for (let i = 1; i < keys.length; i++) if (time < keys[i][0]) { const k = ease((time - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])), a = keys[i - 1][1], b = keys[i][1], o = {}; for (const n of ['x', 'y', 'r']) o[n] = lerp(a[n] || 0, b[n] || 0, k); return o; }
+      for (let i = 1; i < keys.length; i++) if (time < keys[i][0]) { const k = ease((time - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0])), a = keys[i - 1][1], b = keys[i][1], o = {}; for (const n of ['x', 'y', 'r']) o[n] = lerp(a[n] || 0, b[n] || 0, k); o.w = lerp(a.w ?? 1, b.w ?? 1, k); return o; }
       return keys[keys.length - 1][1];
     };
     function moveFlats(cue, time, t) {
@@ -69,7 +69,8 @@
         let x = m.x || 0, y = m.y || 0, r = m.r || 0;
         if (u.drift) x += ((go * u.drift.v) % u.drift.every + u.drift.every) % u.drift.every - u.drift.every;
         if (u.jog) { const p = go * u.jog.rate + (u.jog.phase || 0); y += Math.abs(Math.sin(p)) * u.jog.up; r += Math.sin(p * 2) * (u.jog.tip || 0); }
-        u.mesh.position.set(u.home.x + x, u.home.y + y, u.home.z); u.mesh.rotation.z = r;
+        const w = m.w ?? 1, hx = u.hinge ?? u.home.x;
+        u.mesh.position.set(hx + (u.home.x - hx) * w + x, u.home.y + y, u.home.z); u.mesh.rotation.z = r; if (u.hinge !== undefined) u.mesh.scale.x = u.k * w;
       }
     }
 
@@ -203,6 +204,14 @@
       for (let i = 1; i < play.length; i++) if (time < play[i][0]) return [play[i - 1][1], play[i][1], ease((time - play[i - 1][0]) / (play[i][0] - play[i - 1][0]))];
       const l = play[play.length - 1][1]; return [l, l, 1];
     }
+    const rideOn = id => { const n = id && cur.nodes.find(q => q.userData.id === id), u = n && n.userData; return u ? [u.mesh.position.x - u.home.x, u.mesh.position.y - u.home.y] : [0, 0]; };
+    /* carry: [[second, holder, part, right, up], ...]: whoever has the child that second has it in his hands */
+    function carried(a, time) {
+      const keys = a.cue.carry, at = k => { const h = actors.find(q => q.cue.who === k[1]); if (!h) return null; h.puppet.group.updateMatrixWorld(true); const p = anchor(h.puppet, k[2] || 'handF'); return [p[0] + (k[3] || 0), p[1] + (k[4] || 0), h.puppet.group.position.z + 0.03]; };
+      let i = 0; while (i < keys.length - 1 && time >= keys[i + 1][0]) i++;
+      const b = at(keys[i]), k = i ? ease((time - keys[i][0]) / 0.3) : 1, p = k < 1 ? at(keys[i - 1]) : b;
+      return b && p && b.map((q, n) => lerp(p[n], q, k));
+    }
     const LIMP = { torso: -5, head: -16, armF: 24, foreF: 6, armB: 20, foreB: 4, thF: 12, shF: -26, thB: 4, shB: -30 };
     function act(time, t) {
       const drop = setIn < 1 || lower < 1 ? 1 - settle(lower) : 0;
@@ -214,12 +223,15 @@
         const g = a.puppet.group, s = c.size;
         const bob = c.jog && !still ? Math.abs(Math.sin(t * c.jog.rate + (c.jog.phase || 0))) * c.jog.up : 0;
         if (c.when) for (const part in c.when) { const n = a.puppet.nodes[part], [on, off] = c.when[part]; if (n) n.visible = time >= on && time < off; }
-        g.position.set(c.x, (c.y || 0) + bob + drop * 10.5, c.z); g.scale.set(s * (c.face || 1), s, s);
-        g.visible = a.puppet.shadow.visible = lower > 0.001;
+        const z = c.z + a.puppet.now.z; // a pose may step into the depth of the stage: through a doorway, into a coach
+        const [rx, ry] = rideOn(c.ride);
+        g.position.set(c.x + rx, (c.y || 0) + ry + bob + drop * 10.5, z); g.scale.set(s * (c.face || 1), s, s);
+        a.on = !c.on || (time >= c.on[0] && time < c.on[1]); g.visible = a.puppet.shadow.visible = a.on && lower > 0.001;
         const flatOut = Math.min(1, Math.max(0, -a.puppet.now.y / 160));
-        a.puppet.shadow.position.set(c.x + a.puppet.now.x / 100 * s * (c.face || 1), (c.y || 0) + 0.035, c.z + 0.1); a.puppet.shadow.scale.set(s * (1 + flatOut * 1.1), s, 1);
-        a.puppet.shadow.visible &&= (c.y || 0) > -0.5 && (c.y || 0) < 0.8 && drop < 0.05;
+        a.puppet.shadow.position.set(c.x + rx + a.puppet.now.x / 100 * s * (c.face || 1), (c.y || 0) + 0.035, z + 0.1); a.puppet.shadow.scale.set(s * (1 + flatOut * 1.1), s, 1);
+        a.puppet.shadow.visible &&= (c.y || 0) > -0.5 && (c.y || 0) < 0.8 && drop < 0.05 && a.puppet.now.y < 60 && !c.carry;
       });
+      for (const a of actors) if (a.cue.carry) { const q = carried(a, time); if (q) a.puppet.group.position.set(...q); }
     }
     function light(cue, time, t, up) {
       lights.amb.value.set(cue.amb[0], cue.amb[1], cue.amb[2], cue.amb[3] * up);
@@ -307,7 +319,7 @@
         stepVeil(dt);
         if (lower >= 1 && veil.k < 0.6 && !veil.to) { state.run += dt; if (state.time < cue.length) state.time += dt; }
         const up = 0.12 + 0.88 * ease(setIn * 1.5 - 0.5);
-        frameCamera(cue, state.time); act(state.time, clock); light(cue, state.time, clock, up); moveFlats(cue, state.time, clock); stepSnow(cue, dt, clock);
+        frameCamera(cue, state.time); moveFlats(cue, state.time, clock); act(state.time, clock); light(cue, state.time, clock, up); stepSnow(cue, dt, clock);
         scene.updateMatrixWorld(); stepStrings(clock); stepThreads(cue, state.time, clock);
       }
       if (draw) { renderer.render(scene, camera); frames++; }

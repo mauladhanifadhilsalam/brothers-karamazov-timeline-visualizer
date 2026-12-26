@@ -1,21 +1,24 @@
 /* Day 3 and the night at Mokroye. See cues.js for what a cue holds, poses.js for the shorthand. */
 (() => {
   const KT = (window.KT ||= {});
-  const { P, A, walk, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } } = KT;
+  const { P, A, walk, deep, drive, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } } = KT;
   const cam = (x0, y0, z0, x1 = x0, y1 = y0, z1 = z0, a = 0.8, b = 5) => ({ from: [x0, y0, z0], to: [x1, y1, z1], over: [a, b] });
 
   Object.assign(KT.CUES, {
     d3a: {
-      set: 'yard', length: 6.8, cam: cam(0, 4.1, 1, 0.5, 3.7, 1.12, 1, 5), phonePan: [[0, -3.4], [1.6, -3.4], [3, 0.4]],
+      set: 'yard', length: 8.2, cam: cam(-0.4, 4.1, 1, 1.0, 3.7, 1.1, 1, 6), phonePan: [[0, -3.4], [1.4, -3.0], [2.4, 0.2], [6.2, 0.6], [8.2, 3.2]],
       amb: [...DAWN, 0.2], lights: [L.side(1.25, DAWN, [9, 8, 3], 13), L.fill(0.55, DAY, [-6, 7, 5], 11), L.lamp([-0.4, 4.2, -1.2], 0.7, 3.2, { color: DAY, flicker: 0 })],
       book: ['“The whole household came out to take leave”. (V.7)', '“When he had seated himself in the carriage, Smerdyakov jumped up to arrange the rug.” (V.7)', '“‘It’s always worth while speaking to a clever man,’” he answers, “looking significantly at Ivan”. (V.7)'],
-      ours: 'The porch, the gate and the shape of the carriage. Marfa and Grigory were there too.',
+      ours: 'The porch, the gate and the shape of the carriage.',
       line: 'Ivan lets slip that he is going to Chermashnya after all. The valet, tucking in the rug, says it is always worth while speaking to a clever man.',
-      moves: { coach: [[4.9, { x: 0 }], [6.7, { x: 1.5 }]], coachBack: [[4.9, { x: 0 }], [6.7, { x: 1.5 }]] },
+      moves: drive([[6.0, 0], [8.2, 2.9]], [0.71, 0.58]),
       cast: [
-        A('fyodor', -5.7, -4.3, { y: 0.98, size: 1.08 }, [0, 'stand'], [0.8, 'wave', { head: 6 }], [1.3, 'wave', { foreF: 20, head: 6 }], [1.8, 'wave', { foreF: 60, head: 8 }], [2.6, 'talk'], [4.6, 'stand'], [5.6, 'wave', { foreF: 24, head: 8 }], [6.2, 'wave', { foreF: 62 }], [6.8, 'wave', { foreF: 30, head: 8 }]),
-        A('ivan', 0.25, -3.4, { y: 0.62, size: 1.08 }, [0, 'sit', { head: -4 }], [2.2, 'sit', { head: -10 }], [3.0, 'sit', 'talk', { torso: -4, head: 4 }], [3.8, 'sit', { torso: 6, head: 16 }], [4.9, 'sit', { torso: 5, head: 2 }], [6.7, 'sit', { x: 139, torso: 8, head: -10 }]),
-        A('smerdyakov', -1.75, -2.45, { size: 1.16 }, [0, 'stand', { x: -40 }], [0.9, 'walkA', { x: 0 }], [1.6, 'bowed', { x: 34, armF: 78, foreF: 10, armB: 70, foreB: 14 }], [2.5, 'bowed', { x: 36, armF: 84, foreF: 2, armB: 66, foreB: 20 }], [3.5, 'behind', { x: 20, head: 2 }], [4.4, 'behind', { x: 20, torso: -9, head: 9 }], [6.8, 'behind', { x: 20, torso: -10, head: 5 }]),
+        A('fyodor', -5.9, -4.3, { y: 0.98, size: 1.08 }, [0, 'stand'], [0.8, 'wave', { head: 6 }], [1.3, 'wave', { foreF: 20, head: 6 }], [1.8, 'wave', { foreF: 60, head: 8 }], [2.6, 'talk'], [5.2, 'stand'], [6.4, 'wave', { foreF: 24, head: 8 }], [7.0, 'wave', { foreF: 62 }], [7.6, 'wave', { foreF: 24, head: 8 }], [8.2, 'wave', { foreF: 60, head: 8 }]),
+        A('grigory', -3.55, -5.2, { size: 1.06 }, [0, 'stand', { head: -6 }], [0.9, 'bowed', { torso: -40 }], [1.9, 'stand', { head: -6 }], [6.4, 'stand'], [7.2, 'bowed', { torso: -40 }], [8.2, 'bowed', { torso: -34 }]),
+        A('marfa', -2.35, -5.4, { size: 1.02, hand: 'handB' }, [0, 'folded'], [1.1, 'bowed'], [2.0, 'folded'], [6.4, 'folded'], [7.4, 'wave'], [8.2, 'wave', { foreF: 20 }]),
+        A('ivan', -1.15, -2.6, { size: 1.08, ride: 'coach' }, [0, 'stand', { turn: -1 }], [0.7, 'stand', { turn: -1, head: -8 }], [0.9, 'stand', { turn: 1 }], [1.3, 'stand', { x: 60, y: 30, thF: 70, shF: -66, torso: -8 }], [1.7, 'stand', { x: 118, y: 74, z: -0.8, torso: -10 }], [2.1, 'sit', { x: 130, y: -36, z: -0.8 }], [3.2, 'sit', { x: 130, y: -36, z: -0.8, head: -10 }], [4.0, 'sit', 'talk', { x: 130, y: -36, z: -0.8, torso: -4, head: 4 }], [4.9, 'sit', { x: 130, y: -36, z: -0.8, torso: 6, head: 16 }], [6.0, 'sit', { x: 130, y: -36, z: -0.8, torso: 5, head: 2 }], [8.2, 'sit', { x: 130, y: -36, z: -0.8, torso: 8, head: -10 }]),
+        A('smerdyakov', -1.75, -2.45, { size: 1.16 }, [0, 'stand', { x: -90 }], [2.2, 'stand', { x: -90 }], [2.6, 'walkA', { x: -20 }], [3.0, 'bowed', { x: 34, armF: 78, foreF: 10, armB: 70, foreB: 14 }], [3.8, 'bowed', { x: 36, armF: 84, foreF: 2, armB: 66, foreB: 20 }], [4.5, 'behind', { x: 20, head: 2 }], [5.3, 'behind', { x: 20, torso: -9, head: 9 }], [8.2, 'behind', { x: 20, torso: -10, head: 5 }]),
+        A('coachman', 2.72, -3.3, { size: 1.0, ride: 'coach' }, [0, 'sit', { y: -38, head: -12 }], [5.2, 'sit', { y: -38, head: 0 }], [5.6, 'sit', { y: -38, armF: 140, foreF: 40 }], [5.9, 'sit', { y: -38, armF: 74, foreF: 14, torso: -8 }], [8.2, 'sit', { y: -38, armF: 74, foreF: 26 }]),
       ],
     },
     d3b: {
@@ -67,16 +70,18 @@
       ],
     },
     d3f: {
-      set: 'lodgeYard', length: 6.0, cam: cam(-0.9, 4.4, 1, -1.5, 4.6, 1.16, 0.6, 4.4), phonePan: [[0, -4.2], [3.6, -4.2], [5.2, -2.2]],
-      amb: L.night, lights: [L.lamp([-5.6, 6.6, -4.4], 1.9, 3.6), L.lamp([3.0, 2.6, -1.8], 1.7, 4.4), L.fill(0.65, COLD, [-3, 10, 5], 12)],
-      book: ['“Grushenka’s bedroom window was suddenly opened and she called in a ringing voice after Alyosha”. (VII.3)', 'Fresh horses are being harnessed: “a carriage from Mokroe for you”. (VII.3)'],
-      ours: 'Her window is upstairs here, so that she can be seen.',
+      set: 'lodgeYard', length: 9.4, cam: cam(-1.1, 4.5, 1.02, 0.6, 4.3, 1.08, 3.6, 7.6), phonePan: [[0, -4.6], [3.2, -4.4], [4.8, -2.6], [6.6, 1.0], [9.4, 3.4]],
+      amb: L.night, lights: [L.lamp([-6.8, 6.6, -4.4], 1.9, 3.6, { fade: [[3.4, 1], [3.9, 0.25]] }), L.lamp([1.4, 3.6, -1.4], 1.8, 5.2), L.fill(0.65, COLD, [-3, 10, 5], 12)],
+      book: ['“Grushenka’s bedroom window was suddenly opened and she called in a ringing voice after Alyosha”. (VII.3)', '“A carriage from Mokroe for you, Timofey the driver, with three horses, they are just putting in fresh horses”. (VII.3)', '“The window was shut with a slam.” (VII.3)'],
+      ours: 'Her window is upstairs here, so that she can be seen. The book leaves her at the window; that she drove off with Timofey we hear from others.',
       line: 'Her officer has sent for her. Leaving, she calls from the window: let Mitya remember for ever that she loved him one hour.',
+      moves: { ...drive([[7.4, 0], [9.4, 3.0]], [0.71, 0.58]), horseB: [[7.4, {}], [9.4, { x: 3.0 }]], horseC: [[7.4, {}], [9.4, { x: 3.0 }]] },
       cast: [
-        A('grushenkaLace', -6.35, -5.55, { y: 2.55, size: 1.12, still: true }, [0, 'stand', { x: -40, head: -4 }], [0.8, 'talk', { x: 10, torso: -10 }], [1.6, 'wave', { x: 14, armF: 70, foreF: 96, torso: -14 }], [2.2, 'wave', { x: 14, armF: 70, foreF: 66, torso: -14 }], [2.8, 'wave', { x: 14, armF: 70, foreF: 100, torso: -14, head: 4 }], [4, 'heart', { x: 14, torso: -14, head: -4 }], [5.4, 'wave', { x: 14, armF: 70, foreF: 92, torso: -16, head: 0 }]),
-        A('alyosha', -2.0, -2.5, { size: 1.18, face: -1 }, [0, 'stand', { x: -60, head: -6 }], [1.4, 'stand', { x: -50, head: -6 }], [2.4, 'lookUp', { x: -10 }], [4.6, 'lookUp', { x: -10, armF: 40, foreF: 110 }], [5.8, 'stand', { x: -10, head: -12, armF: 34, foreF: 110 }]),
-        A('rakitin', -0.35, -2.2, { size: 1.2 }, [0, 'stand', { x: -30 }], [1.4, 'walkA', { x: 0 }], [2.4, 'folded', { x: 14, head: 8 }], [5.6, 'folded', { x: 16, torso: 6, head: 12 }]),
-        A('driver', 5.9, -2.3, { size: 1.18, face: -1 }, [0, 'offer', { armF: 60 }], [1.5, 'walkA', { x: 50, armF: 62, foreF: 20 }], [2.6, 'offer', { x: 90, armF: 78 }], [5, 'offer', { x: 90, armF: 70, head: 8 }]),
+        A('grushenkaLace', -7.55, -5.55, { y: 2.55, size: 1.12, still: true, on: [0, 3.95] }, [0, 'stand', { x: -40, head: -4 }], [0.7, 'talk', { x: 10, torso: -10 }], [1.3, 'wave', { x: 14, armF: 70, foreF: 96, torso: -14 }], [1.8, 'wave', { x: 14, armF: 70, foreF: 66, torso: -14 }], [2.3, 'wave', { x: 14, armF: 70, foreF: 100, torso: -14, head: 4 }], [3.0, 'heart', { x: 14, torso: -14, head: -4 }], [3.3, 'heart', { x: 0, torso: 4 }], [3.9, 'stand', { x: -170 }]),
+        A('alyosha', -2.0, -2.5, { size: 1.18, face: -1 }, [0, 'stand', { x: -60, head: -6 }], [1.0, 'stand', { x: -50, head: -6 }], [1.7, 'lookUp', { x: -10 }], [3.3, 'lookUp', { x: -10, armF: 40, foreF: 110 }], [3.6, 'stand', { x: -14, turn: -1, head: -12 }], ...walk(3.7, 6.2, -20, -980, { turn: -1, head: -14 }, 0.36)),
+        A('rakitin', -0.35, -2.2, { size: 1.2 }, [0, 'stand', { x: -30 }], [1.0, 'walkA', { x: 0 }], [1.7, 'folded', { x: 14, head: 8 }], [3.0, 'folded', { x: 16, torso: 6, head: 12 }], ...walk(3.4, 5.8, 16, 860, { head: -4 }, 0.36)),
+        A('grushenka', -4.55, -6.0, { size: 1.12, ride: 'coach', on: [3.95, 99] }, [0, 'stand', { y: 40 }], [4.3, 'stand', { y: 40 }], [4.8, 'walkA', { x: 10, y: 34, z: 1.6 }], [5.2, 'walkB', { x: 80, y: 0, z: 2.6 }], ...walk(5.3, 6.3, 100, 480, { z: 2.9, torso: -8, armF: 30, foreF: 70 }, 0.25), [6.55, 'stand', { x: 500, y: 34, z: 2.9, thF: 70, shF: -60, skU: 24, skL: -40, torso: -12 }], [6.9, 'stand', { x: 520, y: 84, z: 2.15 }], [7.3, 'sit', { x: 498, y: -62, z: 2.15, turn: 1 }], [7.9, 'sit', { x: 498, y: -62, z: 2.15, turn: 1, armF: 30, foreF: 118 }], [9.4, 'sit', { x: 498, y: -62, z: 2.15, turn: 1, armF: 30, foreF: 118, head: 14, torso: 4 }]),
+        A('coachman', 3.42, -3.85, { size: 1.0, ride: 'coach' }, [0, 'sit', { y: -40, head: -12 }], [6.6, 'sit', { y: -40, head: 0 }], [7.0, 'sit', { y: -40, armF: 140, foreF: 40 }], [7.3, 'sit', { y: -40, armF: 74, foreF: 14, torso: -8 }], [9.4, 'sit', { y: -40, armF: 74, foreF: 26 }]),
       ],
     },
     d3g: {

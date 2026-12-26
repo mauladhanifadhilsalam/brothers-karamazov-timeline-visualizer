@@ -97,7 +97,6 @@
       for (const x of [-5.45, -1.85, 1.6, 5.1]) p.piece(poly([[x, 0], [x + 0.34, 0], [x + 0.38, 6.1], [x + 0.04, 6.1]]), { tone: 0.6, dir: 90, puff: 0.12, edge: 0.05 });
       p.piece(poly([[-6.6, 5.75], [-4.4, 8.5], [0.2, 9.7], [4.3, 8.3], [6.5, 5.55], [6.4, 5.25], [-6.5, 5.45]]), { tone: 0.42, dir: 80, puff: 0.35, edge: 0.07 });
       const r = seeded(4); for (let j = 0; j < 4; j++) for (let i = 0; i < 17 - j * 3; i++) { const x = -6.0 + j * 1.05 + i * 0.72, y = 6.0 + j * 0.82; if (r() > 0.12) p.piece(rect(x, y, 0.68, 0.86), { tone: 0.28 + r() * 0.34, dir: 86 + r() * 8, edge: 0.05 }); else p.hole(rect(x + 0.1, y + 0.1, 0.42, 0.5)); }
-      p.piece(poly([[-2.4, 0.5], [-2.2, 0.5], [-0.9, 3.4], [-1.1, 3.5]]), { tone: 0.8, dir: 60, edge: 0.04 }); // a slat come loose
     }, { from: 'up' }));
     f.push(put(-4.4, [-4.8, 0, 9.6, 1.5], p => { for (const [a, b] of [[-4.4, 2.6], [1.9, 2.6]]) { p.piece(rect(a, 0.92, b, 0.24), { tone: 0.8, dir: 0, puff: 0.07, edge: 0.05 }); for (const x of [a + 0.25, a + b - 0.45]) p.piece(rect(x, 0, 0.2, 0.95), { tone: 0.6, dir: 90, edge: 0.04 }); } }, { from: 'down' }));
     f.push(put(-3.0, [-1.4, 0, 3.4, 4], p => { p.piece(rect(0.05, 0, 0.4, 1.9), { tone: 0.55, dir: 90, puff: 0.12, edge: 0.05 }); p.piece(rect(-1.0, 1.85, 2.5, 0.24), { tone: 0.85, dir: 0, puff: 0.07, edge: 0.05 }); bottle(p, 0.75, 2.1, 1.35, 0.55); p.cut(rect(0.55, 2.16, 0.4, 0.42), { tone: 0.12, dir: 0 }); }, { from: 'down' }));

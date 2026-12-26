@@ -49,6 +49,10 @@
     for (let i = 0; i <= n; i++) out.push([t0 + (t1 - t0) * i / n, i === 0 || i === n ? 'stand' : i % 2 ? 'walkA' : 'walkB', base, { x: d0 + (d1 - d0) * i / n, y: i % 2 ? 3 : 0 }]);
     return out;
   }
+  /* the same keys, moving evenly into the depth of the stage from z0 to z1 */
+  const deep = (keys, z0, z1) => keys.map((k, i) => [...k, { z: z0 + (z1 - z0) * i / (keys.length - 1) }]);
+  /* a carriage rolls along: keys are [second, distance], R the two wheels, ids whatever else goes with it */
+  const drive = (keys, R, ids = ['coachBack', 'coach', 'horse']) => Object.fromEntries([...ids.map(k => [k, keys.map(([t, x]) => [t, { x }])]), ...['wheelA', 'wheelB'].map((k, i) => [k, keys.map(([t, x]) => [t, { x, r: -x / R[i] }])])]);
   const GOLD = [1, 0.72, 0.34], DAY = [1, 0.97, 0.9], COLD = [0.74, 0.83, 1], DAWN = [1, 0.8, 0.74], DUSK = [1, 0.62, 0.36], SNOWY = [0.93, 0.96, 1];
   const L = {
     lamp: (at, k = 1.6, reach = 3.4, o = {}) => ({ at, k, reach, color: GOLD, flicker: 0.07, ...o }),
@@ -56,5 +60,5 @@
     side: (k = 1.1, color = DAY, at = [-8, 7, 1], reach = 9) => ({ at, k, reach, color }),
     night: [0.78, 0.85, 1, 0.09], dim: [1, 0.92, 0.82, 0.12], room: [1, 0.95, 0.88, 0.18], day: [1, 0.98, 0.94, 0.26], grey: [0.92, 0.95, 1, 0.26],
   };
-  Object.assign(KT, { POSE, P, A, walk, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } });
+  Object.assign(KT, { POSE, P, A, walk, deep, drive, L, HUES: { GOLD, DAY, COLD, DAWN, DUSK, SNOWY } });
 })();

@@ -69,7 +69,7 @@
     /* "such a worthless, puny weakling, as we all called him" (I.1) */
     fyodorYoung: () => gentleman(head({ hair: 'pomade', hairTone: 0.12, nose: 15, hook: 0.9, fat: 5, smile: 1.4, chin: -1, lid: 1.2 }), { id: 'fy', spot: FY, leg: 0.84, belly: 6, armW: 14 }),
     /* "a hot-tempered, bold, dark-browed, impatient woman, possessed of remarkable physical strength" (I.1) */
-    adelaida: () => womanRig(null, null, head({ female: 1, hair: 'abundant', hairTone: 0.1, nose: 10, browW: 5, browTone: 0, frown: 1, chin: 2, eye: 1.4 }), { tone: 0.9, leg: 1.08, w: 1.02, shawl: { tone: 0.3, pattern: false }, props: heldB('bag', { z: -3.4, scale: 0.9 }) }),
+    adelaida: () => womanRig(null, null, head({ female: 1, hair: 'abundant', hairTone: 0.1, nose: 10, browW: 5, browTone: 0, frown: 1, chin: 2, eye: 1.4 }), { tone: 0.9, leg: 1.08, w: 1.02, shawl: { tone: 0.3, pattern: false }, props: held('bag', { at: [2, -10], z: 4, scale: 0.9 }) }),
     dmitriTot: () => child('dm', DM, kid({ hair: 'short', hairTone: 0.12, eye: 1.8, browW: 4.4, smile: -0.6 }), { tone: 1, leg: 0.5, len: 26, headScale: 1.36 }),
     /* "barefooted, wearing nothing but a hempen smock. Her coarse, almost black hair curled like lamb's wool" (III.2) */
     lizaveta: () => womanRig(null, null, head({ female: 1, hair: 'none', fat: 9, nose: 5, eye: 1.6, browY: 66, after: wool }), { tone: 1, w: 0.72, leg: 0.72, headScale: 1.12, buttons: false, flounce: false, sash: 1 }),
@@ -86,7 +86,10 @@
     katerinaShawl: () => womanRig('ka', KA, head({ female: 1, hair: 'bun', hairTone: 0.3, nose: 10, chin: 3, eye: 1.6, browW: 3.8, browTone: 0.02, browY: 63 }), { tone: 0.6, dressSpot: 1, leg: 1.08, w: 1.02, shawl: { tone: 0.35, pattern: false } }),
     /* "the slim, delicate, shy, timid, dreamy, and sad girl of eighteen" (VII.3) */
     grushenkaGirl: () => womanRig('gr', GR, head({ female: 1, hair: 'bun', hairTone: 0.42, nose: 6, eye: 1.5, lid: 0.8, browW: 2.2, smile: -0.7, after: braid }), { tone: 0.8, w: 0.74, leg: 0.94, shawl: { tone: 0.9, pattern: false }, flounce: false, props: heldB('bundle', { z: -3.4 }) }),
+    grushenkaPaper: () => { const r = CAST.grushenkaLace(); Object.assign(r.parts, held('paper', { at: [2, -24], z: 4, rot: 170 })); return r; },
     samsonov: () => peasant(head({ hair: 'fringe', hairTone: 0.9, beard: 'long', beardTone: 0.92, old: 1, fat: 12, nose: 14, lip: 6, frown: 1 }), { tone: 0.4, belly: 30, leg: 1.02, len: 132 }),
+    /* our own: the books give these drivers no face */
+    coachman: () => peasant(head({ hair: 'none', hat: 'cap', hatTone: 0.4, beard: 'full', beardTone: 0.75, nose: 12, fat: 6 }), { tone: 0.42, belly: 18, len: 124, props: held('whip', { rot: 30, z: 4 }) }),
     officerPole: () => uniform(null, null, head({ hair: 'pomade', hairTone: 0.25, hat: 'cap', beard: 'points', nose: 9, smile: 0.8, lid: 1 }), { tone: 0.75, leg: 1.04 }),
     /* the schoolboy who stayed: a gymnasium coat, no cassock yet */
     alyoshaSchool: () => { const r = coatRig('al', '#fff', head({ hair: 'long', hairTone: 0.62, nose: 9, smile: 0.8, eye: 1.25, browW: 3 }), { plain: true, tone: 0.7, armW: 15, torso: { lapel: false, shirt: false, extra: frogs }, tails: { len: 70 } }); return r; },

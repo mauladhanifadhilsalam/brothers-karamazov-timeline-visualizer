@@ -75,6 +75,14 @@
     p.cut(blob([[x - 5 * s, y], [x, y + 2.4 * s - lid], [x + 5.5 * s, y + 0.6], [x + 1, y - 2.2 * s]]), { tone: 1 });
     p.cut(oval(x + 2.2 * s, y - 0.1, 1.7 * s), { tone: 0 });
   };
+  function alyoshaFace(p) {
+    p.piece(blob([[-17, -32], [-19, 0], [-30, 32], [-30, 60], [-16, 80], [8, 86], [28, 78], [36, 64], [38, 56, 1], [36, 51], [42, 41], [48, 34, 1], [41, 30], [44, 25], [40, 21, 1], [44, 17], [39, 11], [40, 2], [30, -5], [16, -2], [11, -10], [11, -32]]), { tone: 1, dir: 24, puff: 19, edge: 2,
+      folds: g => { g.fillStyle = '#fff'; g.fill(oval(21, 30, 11, 10)); g.fillStyle = '#000'; g.fill(oval(28, 51, 8, 3.5)); } });
+    eye(p, 28, 51, 1.15);
+    p.line(open([[17, 59], [28, 62], [38, 58]]), 2.8, 0.1, 10);
+    p.cut(oval(42, 32, 2, 1.3), { tone: 0 });
+    p.line(open([[41, 21], [34, 20.5]]), 1.9);
+  }
   const HEADS = {
     /* "a sharp chin ... the Adam's apple hung like a great, fleshy goiter ... a long rapacious mouth ... long fleshy bags" */
     fyodor(p, o = {}) {
@@ -118,16 +126,24 @@
     },
     /* "red-cheeked, clear-eyed ... hair of a dark brown, with a regular, rather long, oval-shaped face"; the novice's cap */
     alyosha(p) {
-      p.piece(blob([[-17, -32], [-19, 0], [-30, 32], [-30, 60], [-16, 80], [8, 86], [28, 78], [36, 64], [38, 56, 1], [36, 51], [42, 41], [48, 34, 1], [41, 30], [44, 25], [40, 21, 1], [44, 17], [39, 11], [40, 2], [30, -5], [16, -2], [11, -10], [11, -32]]), { tone: 1, dir: 24, puff: 19, edge: 2,
-        folds: g => { g.fillStyle = '#fff'; g.fill(oval(21, 30, 11, 10)); g.fillStyle = '#000'; g.fill(oval(28, 51, 8, 3.5)); } });
-      eye(p, 28, 51, 1.15);
-      p.line(open([[17, 59], [28, 62], [38, 58]]), 2.8, 0.1, 10);
-      p.cut(oval(42, 32, 2, 1.3), { tone: 0 });
-      p.line(open([[41, 21], [34, 20.5]]), 1.9);
+      alyoshaFace(p);
       p.piece(blob([[-33, 56], [-39, 26], [-36, -6], [-26, -20], [-12, -14], [-6, 4], [-4, 30], [2, 44], [10, 58], [4, 70], [-20, 72]]), { tone: 0.5, dir: 96, puff: 13, edge: 2,
         folds: g => { g.lineWidth = 4; for (const [c, k] of [['#fff', 0], ['#000', 7], ['#fff', 14], ['#000', 21]]) { g.strokeStyle = c; g.stroke(open([[-2 - k * 0.6, 62], [-10 - k, 34], [-10 - k, -12]])); } } });
       p.piece(blob([[-35, 60, 1], [-33, 84], [-16, 104], [4, 114], [22, 100], [33, 78], [36, 66, 1], [14, 72], [-12, 68]]), { tone: 0.36, dir: 84, puff: 14, edge: 2 }); // skufia
       p.line(open([[-34, 62], [-12, 70], [14, 74], [36, 68]]), 1.8, 0.9, 0);
+    },
+    /* from November: "he had abandoned his cassock and was wearing now a well-cut coat, a soft, round hat, and his hair had been cropped short" (X.4) */
+    alyoshaCrop(p) {
+      alyoshaFace(p);
+      p.piece(blob([[-34, 56], [-36, 34], [-28, 14], [-19, 20], [-14, 40], [-6, 46], [2, 40], [6, 50], [16, 64], [34, 72], [30, 84], [8, 92], [-18, 85]]), { tone: 0.5, dir: 150, puff: 13, edge: 2,
+        folds: g => { g.lineWidth = 3; for (const [c, k] of [['#fff', 0], ['#000', 8], ['#fff', 16]]) { g.strokeStyle = c; g.stroke(open([[-28 + k, 34 + k * 0.6], [-14 + k, 68], [14 + k * 0.6, 80]])); } } });
+      p.piece(blob([[-12, 52], [-4, 54], [-2, 44], [-6, 34], [-13, 34], [-16, 44]]), { tone: 0.95, dir: 100, puff: 5, edge: 2 }); p.line(open([[-10, 49], [-6, 45], [-9, 38]]), 1.6);
+    },
+    alyoshaHat(p) {
+      HEADS.alyoshaCrop(p);
+      p.piece(blob([[-34, 66, 1], [-33, 90], [-16, 106], [6, 109], [26, 100], [35, 84], [36, 68, 1], [0, 74]]), { tone: 0.42, dir: 12, puff: 15, edge: 2 });
+      p.piece(blob([[-52, 68], [-30, 76], [2, 79], [36, 74], [56, 63], [50, 58], [32, 65], [0, 69], [-30, 66], [-48, 60]]), { tone: 0.62, dir: 0, puff: 4, edge: 2 });
+      p.line(open([[-34, 74], [0, 82], [35, 76]]), 3.4, 0.95, 0);
     },
     /* "a short, bent, little man ... face very thin and covered with a network of fine wrinkles ... pointed beard small and scanty" */
     zosima(p) {
@@ -255,10 +271,12 @@
     dmitriHat: () => coatRig('dm', '#d95926', 'dmitri', { armW: 18, glove: true, props: { hat: { ...PROPS.hat, on: 'handB', at: [4, -36], z: -4.6, rot: 172 } } }),
     ivan: () => coatRig('iv', '#3987e5', 'ivan', { armW: 16, low: 12, lowB: -4 }), // "his right shoulder looked lower than his left"
     alyosha: () => robeRig('al', '#199e70', 'alyosha', { torsoSpot: 0, w: 0.94 }),
+    alyoshaCoat: () => coatRig('al', '#199e70', 'alyoshaCrop', { armW: 16, tone: 0.62, tails: { len: 78 } }),
+    alyoshaOut: () => coatRig('al', '#199e70', 'alyoshaHat', { armW: 16, tone: 0.62, tails: { len: 78 } }),
     zosima: () => robeRig('zo', '#c98500', 'zosima', { stoop: 14, tone: 0.42, leg: 0.8, neckX: 8, wide: 9, w: 1 }),
   };
 
-  const REST = { x: 0, y: 0, lean: 0, torso: 0, head: 0, armF: 6, foreF: 12, armB: -4, foreB: 14, thF: 4, shF: -4, thB: -6, shB: 0, skU: 0, skL: 0, tails: 0, handF: 0, handB: 0, turn: 1 }; // turn: 1 as drawn, -1 facing the other way; between them the card swivels edge-on
+  const REST = { x: 0, y: 0, z: 0, lean: 0, torso: 0, head: 0, armF: 6, foreF: 12, armB: -4, foreB: 14, thF: 4, shF: -4, thB: -6, shB: 0, skU: 0, skL: 0, tails: 0, handF: 0, handB: 0, turn: 1 }; // turn: 1 as drawn, -1 facing the other way; between them the card swivels edge-on
   const JOINT = { torso: 'torso', head: 'head', armF: 'armF', foreF: 'foreF', armB: 'armB', foreB: 'foreB', thF: 'thF', shF: 'shF', thB: 'thB', shB: 'shB', skU: 'skU', skL: 'skL', tails: 'tails', handF: 'handF', handB: 'handB' };
 
   const plateCache = new Map();

@@ -144,13 +144,25 @@
     if (part === 'back') { p.piece(B([[-1.75, 1.1, 1], [-1.9, 2.2], [-1.5, 3.1], [-0.6, 3.45], [0.15, 3.3, 1], [-0.1, 2.5], [-0.3, 1.1, 1]]), { tone: 0.35, dir: 60, puff: 0.35, edge: 0.06 }); for (const a of [-1.3, -0.8, -0.35]) p.line(open([q(a, 1.1), q(a - 0.15, 2.4), q(a * 0.3 - 0.1, 3.32)].map(z => z.slice(0, 2))), 0.05, 0.9, 80); return; }
     p.piece(B([[-1.85, 1.75, 1], [-1.8, 0.95], [-1.3, 0.72], [1.2, 0.72], [1.75, 1.1], [2.0, 1.85, 1], [1.62, 1.8], [1.3, 1.35], [0.4, 1.3], [-0.2, 1.85, 1]]), { tone: 0.72, dir: 8, puff: 0.3, edge: 0.06 });
     p.line(open([q(-1.7, 1.2), q(-1.2, 0.92), q(1.1, 0.92), q(1.7, 1.4)].map(z => z.slice(0, 2))), 0.05); p.line(open([q(1.2, 0.95), q(3.6, 1.35)].map(z => z.slice(0, 2))), 0.1, 0.9, 10);
-    wheel(p, ...q(-1.05, 0.62).slice(0, 2), 0.62 * s); wheel(p, ...q(1.1, 0.5).slice(0, 2), 0.5 * s);
+    if (part === 'front') { wheel(p, ...q(-1.05, 0.62).slice(0, 2), 0.62 * s); wheel(p, ...q(1.1, 0.5).slice(0, 2), 0.5 * s); }
   }
   const snowFloor = (seed = 3) => { const p = new Plate(-16, 0, 32, 12, 50), r = seeded(seed); p.piece(rect(-16, 0, 32, 12), { tone: 0.92, dir: 0 }); for (let i = 0; i < 90; i++) { const x = -16 + r() * 32, y = r() * 12, w = 0.6 + r() * 2.2; p.cut(blob([[x - w, y], [x, y + 0.16], [x + w, y], [x, y - 0.06]]), { tone: 0.35 + r() * 0.3, dir: 0 }); } return p; };
   const roadFloor = (seed = 6) => { const p = floorGrass(seed); p.cut(rect(-16, 5.2, 32, 3.4), { tone: 0.6, dir: 0 }); const r = seeded(seed); for (let i = 0; i < 46; i++) { const x = -16 + r() * 32, y = 5.4 + r() * 3; p.cut(blob([[x - 0.8, y], [x, y + 0.08], [x + 0.9, y], [x, y - 0.05]]), { tone: 0.15, dir: 0 }); } return p; };
   const FL = { wood: (s = 3, t = 0.55) => floorPlate(s, t), grass: s => floorGrass(s), snow: snowFloor, road: roadFloor };
   const put = (z, w, draw, o = {}) => { const p = new Plate(...w, o.ppu || Math.min(110, 2000 / Math.max(w[2], w[3]))); draw(p); const { ppu, ...rest } = o; return { p, z, from: 'up', ...rest }; };
   const FULL = [-13, 0, 26, 12.4];
+  const flip = (p, x, draw) => { p.g.save(); p.g.translate(2 * x, 0); p.g.scale(-1, 1); draw(); p.g.restore(); };
+  const wheelAt = (x, y, R, z, id, from) => put(z, [x - R - 0.2, y - R - 0.2, 2 * R + 0.4, 2 * R + 0.4], p => wheel(p, x, y, R), { from, id });
+  /* The same carriage in pieces, so that people can get in and be driven away. It leaves to the right (m = 1) or to the left (m = -1). */
+  function carriage(x, s, { m = 1, z = -3, tone = 0.6, from = m > 0 ? 'right' : 'left', y = 0, bow = true } = {}) {
+    const side = (p, draw) => m > 0 ? draw() : flip(p, x, draw), box = (a, b, lo, hi) => m > 0 ? [x + a * s, lo, (b - a) * s, hi] : [x - b * s, lo, (b - a) * s, hi];
+    return [
+      put(z - 0.75, box(-2.1, 0.4, y + 0.3, 3.6 * s), p => side(p, () => coach(p, x, y + 0.2, s, 'back')), { from, id: 'coachBack' }),
+      put(z - 0.2, box(1.7, 5.9, y, 4.0 * s), p => horse(p, x + m * 3.75 * s, y, s, { m, tone, bow }), { from, id: 'horse' }),
+      put(z, box(-2.1, 3.8, y, 2.4 * s), p => side(p, () => coach(p, x, y, s, 'body')), { from, id: 'coach' }),
+      wheelAt(x - m * 1.05 * s, y + 0.62 * s, 0.62 * s, z + 0.1, 'wheelA', from), wheelAt(x + m * 1.1 * s, y + 0.5 * s, 0.5 * s, z + 0.1, 'wheelB', from),
+    ];
+  }
 
   /* =====================================================================  Day 3  ===================================================================== */
   /* Fyodor's yard: the porch, the gate standing open, the carriage waiting. */
@@ -173,10 +185,7 @@
       for (let i = 0; i < 9; i++) p.piece(poly([[-8.8 + i * 0.49, 5.02], [-8.36 + i * 0.49, 5.02], [-8.58 + i * 0.49, 4.62]]), { tone: 0.95, dir: 90, edge: 0.03 });
     }, { from: 'left' }));
     f.push(put(-4.6, [-9.4, 0, 5.4, 1.2], p => { for (let i = 0; i < 4; i++) p.piece(rect(-9.2 - i * 0.02, 0.78 - i * 0.26, 4.4 + i * 0.32, 0.25), { tone: 0.85, dir: 0, puff: 0.06, edge: 0.04 }); }, { from: 'left' }));
-    if (coachIn) {
-      f.push(put(-3.75, [-1.0, 0.3, 4.4, 4.8], p => coach(p, 1.05, 0.32, 1.15, 'back'), { from: 'right', id: 'coachBack' }));
-      f.push(put(-3.0, [-1.2, 0, 10.6, 5.2], p => { coach(p, 1.05, 0.1, 1.15, 'front'); horse(p, 5.25, 0.05, 1.12, { tone: 0.6, bow: true }); }, { from: 'right', id: 'coach' }));
-    }
+    if (coachIn) f.push(...carriage(1.05, 1.15, { z: -3.0, y: 0.05 }));
     return { flats: f, floor: snow ? FL.snow(4) : FL.road(4) };
   }
   /* "Smerdyakov went to the cellar for something and fell down from the top of the steps." (V.7) */
@@ -254,15 +263,12 @@
     f.push(put(-8.4, [0, 0, 14, 11], p => { house(p, 1.2, 12, 7.6, { cols: 5, rows: 2, stone: true, tone: 0.4, roof: 1.8, r: seeded(5) }); }, { from: 'right', self: 0.1 }));
     f.push(put(-5.2, [-12.5, 0, 10.6, 10.4], p => {
       logs(p, -12.2, 0, 9.4, 7.9, { size: 0.5, tone: 0.62, r: seeded(9), ends: -2.8 }); p.piece(poly([[-12.5, 7.8], [-2.1, 7.8], [-4.2, 10.2], [-12.5, 10.2]]), { tone: 0.42, dir: 68, puff: 0.2, edge: 0.06 });
-      window_(p, -7.15, 4.5, 2.3, 2.75, { shut: false, panes: [1, 1] }); door(p, -11.6, 0.6, 1.7, 3.2, { ajar: true }); window_(p, -6.6, 1.1, 1.3, 1.7, {});
+window_(p, -8.35, 4.5, 2.3, 2.75, { shut: false, panes: [1, 1] }); window_(p, -9.4, 1.1, 1.3, 1.7, {}); door(p, -5.5, 0.62, 1.9, 3.5, { ajar: true }); for (const [x, y, w] of [[-5.9, 0.3, 2.7], [-6.1, 0, 3.1]]) p.piece(rect(x, y, w, 0.3), { tone: 0.95, dir: 0, puff: 0.06, edge: 0.05 });
     }, { from: 'left' }));
-    f.push(put(-6.2, [-7.6, 4.0, 3.4, 3.8], p => { paper(p, -7.6, 4, 3.4, 3.8, { tone: 0.8, step: 0.7 }); }, { self: 0.45, spot: '#ffcf80', spotK: 0.7, from: 'left' }));
-    f.push(put(-5.0, [-7.6, 3.9, 3.3, 0.8], p => { p.piece(rect(-7.5, 4.05, 3.1, 0.42), { tone: 0.95, dir: 0, puff: 0.1, edge: 0.05 }); }, { from: 'left' }));
-    f.push(put(-3.4, [-1.0, 0, 12, 5.6], p => { // the covered cart
-      const q = seeded(3); p.g.save(); p.g.translate(-1.7, 0); p.g.scale(0.86, 0.86); wheel(p, 3.4, 0.8, 0.8); wheel(p, 6.2, 0.8, 0.8); p.piece(blob([[2.0, 1.2, 1], [1.9, 2.0], [7.1, 2.0], [7.3, 1.2, 1]]), { tone: 0.6, dir: 0, puff: 0.2, edge: 0.06 });
-      p.piece(blob([[2.1, 1.95, 1], [2.0, 3.6], [3.0, 4.6], [4.7, 4.9], [6.3, 4.5], [7.0, 3.4], [6.95, 1.95, 1]]), { tone: 0.55, dir: 88, puff: 0.7, edge: 0.06 }); for (const x of [3.0, 4.1, 5.2, 6.2]) p.line(open([[x, 1.98], [x + (x - 4.6) * -0.06, 3.6], [x + (x - 4.6) * -0.25, 4.72]]), 0.06, 0.95, 80);
-      horse(p, 9.3, 0.05, 1.3, { tone: 0.5, bow: true, r: q }); p.g.restore();
-    }, { from: 'right' }));
+    f.push(put(-6.2, [-8.8, 4.0, 3.4, 3.8], p => { paper(p, -8.8, 4, 3.4, 3.8, { tone: 0.8, step: 0.7 }); }, { self: 0.45, spot: '#ffcf80', spotK: 0.7, from: 'left' }));
+    f.push(put(-5.0, [-8.8, 3.9, 3.3, 0.8], p => { p.piece(rect(-8.7, 4.05, 3.1, 0.42), { tone: 0.95, dir: 0, puff: 0.1, edge: 0.05 }); }, { from: 'left' }));
+    const q = seeded(3), side = (z, x, tone, id) => put(z, [x - 2.4, 0, 4.9, 4.6], p => horse(p, x, 0, 1.12, { tone, r: q }), { from: 'right', id }); // three fresh horses, the middle one under the bow
+    f.push(side(-4.3, 6.9, 0.35, 'horseB'), ...carriage(1.9, 1.15, { z: -3.5, tone: 0.55 }), side(-3.2, 5.9, 0.8, 'horseC'));
     return { flats: f, floor: FL.road(9) };
   }
   /* Mme Khokhlakova's drawing-room */
@@ -428,5 +434,5 @@
   }
 
   Object.assign(KT.SETS, { ring, yard, cellar, vigil, street, parlour, lodgeYard, salon, wall, bedroom, armoury, troika, inn, dance, lodge, train, steppe });
-  Object.assign(KT.KIT, { paper, window_, door, table, candlestick, flames, sofa, stove, bed, mirror, picture, curtain, beamTop, skyFlat, tree, fence, house, glowFlat, wheel, horse, coach, FL, put, FULL });
+  Object.assign(KT.KIT, { paper, window_, door, table, candlestick, flames, sofa, stove, bed, mirror, picture, curtain, beamTop, skyFlat, tree, fence, house, glowFlat, wheel, horse, coach, carriage, wheelAt, flip, FL, put, FULL });
 })();

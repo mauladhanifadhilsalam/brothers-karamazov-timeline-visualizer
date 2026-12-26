@@ -87,7 +87,7 @@
         A('kolya', -2.0, -2.9, { size: 1.12 }, ...walk(0, 1.6, -200, 0), [2.4, 'point', { armF: 74, handF: 10, head: -8 }], [3.6, 'raise', { armF: 116, foreF: 40, head: -4 }], [4.8, 'hip', { head: -6, armB: 60, foreB: 30 }], [6.2, 'hip', { head: 2, armB: 64, foreB: 30, torso: 4 }]),
         A('boySmurov', -4.2, -3.4, { size: 1.04 }, ...walk(0, 1.8, -220, 0), [2.6, 'recoil', { torso: 6, armF: 60, foreF: 90, head: -4 }], [4.0, 'rejoice', { armF: 100, armB: 110 }], [6.2, 'talk', { head: -6 }]),
         A('peasantFrost', 2.75, -3.9, { size: 1.18, face: -1 }, ...throb(0, 5.8, 0.34, ['stand', { armF: 62, foreF: 44, armB: 66, foreB: 40 }], ['stand', { armF: 40, foreF: 30, armB: 86, foreB: 20 }])),
-        A('alyosha', -6.6, -3.9, { size: 1.18 }, [0, 'stand', { x: -160 }], [3.0, 'stand', { x: -160 }], ...walk(3.4, 5.2, -160, 0), [6.2, 'talk', { head: -4 }]),
+        A('alyoshaOut', -6.6, -3.9, { size: 1.18 }, [0, 'stand', { x: -160 }], [3.0, 'stand', { x: -160 }], ...walk(3.4, 5.2, -160, 0), [6.2, 'talk', { head: -4 }]),
       ],
     },
     n2: {
@@ -101,7 +101,7 @@
         A('perezvon', 3.5, -4.1, { size: 1.16 }, ...throb(0, 1.4, 0.18, [{ x: -520, y: -4, armF: 26, thF: -20, armB: -20, thB: 22 }], [{ x: -330, y: 4, armF: -20, thF: 20, armB: 24, thB: -18 }]), [1.7, { x: -170, y: 60, torso: 24, armF: 60, armB: 50, thF: -40, thB: -30 }], [2.1, { x: -30, y: 128, torso: 4, armF: 20, thF: -14 }], ...throb(2.4, 7.4, 0.22, [{ x: 0, y: 124, torso: 12, head: 10, tails: 26, armF: 8 }], [{ x: 0, y: 124, torso: 12, head: 14, tails: -16, armF: 8 }])),
         A('kolya', 0.9, -3.3, { size: 1.12 }, [0, 'behind', { head: 6 }], [1.3, 'raise', { armF: 120 }], [2.4, 'point', { torso: -8 }], [3.6, 'hip', { head: 8, torso: 5 }], [7.4, 'hip', { head: 4, torso: 4 }]),
         A('boySmurov', 3.0, -5.5, { size: 1.06 }, [0, 'stand'], [2.6, 'rejoice'], [4, 'stand', { armF: 60, foreF: 90 }], [7.4, 'stand', { armF: 60, foreF: 90, head: -8 }]),
-        A('alyosha', -0.7, -4.9, { size: 1.18 }, [0, 'stand', { head: -6 }], [2.6, 'pray', { head: -4 }], [4.8, 'stand', { armF: 30, foreF: 100 }], [5.2, 'stand', { armF: 30, foreF: 100, turn: -1 }], [7.4, 'stand', { armF: 60, foreF: 30, head: -16, turn: -1 }]),
+        A('alyoshaCoat', -0.7, -4.9, { size: 1.18 }, [0, 'stand', { head: -6 }], [2.6, 'pray', { head: -4 }], [4.8, 'stand', { armF: 30, foreF: 100 }], [5.2, 'stand', { armF: 30, foreF: 100, turn: -1 }], [7.4, 'stand', { armF: 60, foreF: 30, head: -16, turn: -1 }]),
         A('snegiryovBare', -1.7, -2.7, { size: 1.16 }, [0, 'plead'], [2.6, 'rejoice', { head: 10 }], [3.6, 'rejoice', { armF: 120, head: 6 }], [3.9, 'stand', { turn: 1 }], [4.15, 'stand', { turn: -1 }], [4.7, 'plead', { turn: -1, x: -20 }], [5.3, 'rejoice', { turn: -1, head: 20, x: -20 }], [6.2, 'kneel', { turn: -1, x: -60, torso: -34, head: -20, armF: 80, foreF: 130, armB: 76, foreB: 128 }], [6.8, 'kneel', { turn: -1, x: -60, torso: -40, head: -26, armF: 80, foreF: 130, armB: 76, foreB: 128 }], [7.4, 'kneel', { turn: -1, x: -60, torso: -35, head: -22, armF: 80, foreF: 130, armB: 76, foreB: 128 }]),
         A('doctorMoscow', -6.0, -3.5, { size: 1.2 }, [0, 'stand', { x: -200 }], [3.4, 'stand', { x: -200 }], [4.2, 'stand', { x: 0, armF: 20, foreF: 90 }], [5.2, 'stand', { x: 0, head: -10, armF: 60, foreF: 60, handF: 20 }], [6.2, 'stand', { x: 0, armF: 16, foreF: 80, torso: 5, head: 6 }], [7.4, 'stand', { x: 0, armF: 16, foreF: 80, torso: 6, head: 8 }]),
       ],
@@ -114,7 +114,7 @@
       line: 'It is the day before the trial, and Grushenka is jealous of everyone. Ivan and Mitya have a secret, she says, and Alyosha must find out what it is.',
       cast: [
         A('grushenka', -4.4, -2.9, { size: 1.24 }, [0, 'sit', { y: -60 }], [0.8, 'stand', { x: 20, armF: 60, foreF: 50 }], [1.8, 'beckon', { x: 30, torso: -6 }], [3.0, 'talk2', { x: 30, torso: -10, head: 4 }], [4.0, 'heart', { x: 24, torso: 6, head: 12 }], [5.0, 'plead', { x: 36 }], [5.8, 'plead', { x: 36, torso: -14 }]),
-        A('alyosha', 4.5, -3.0, { size: 1.24, face: -1 }, ...walk(0, 1.3, -230, 0), [2.4, 'listen'], [4.2, 'stand', { armF: 30, foreF: 90, head: -6 }], [5.8, 'talk', { head: -2 }]),
+        A('alyoshaCoat', 4.5, -3.0, { size: 1.24, face: -1 }, ...walk(0, 1.3, -230, 0), [2.4, 'listen'], [4.2, 'stand', { armF: 30, foreF: 90, head: -6 }], [5.8, 'talk', { head: -2 }]),
         A('maximovCap', -1.5, -4.75, { y: 1.1, size: 1.14, still: true }, [0, { y: -166, thF: 84, shF: -6, thB: 88, shB: 2, torso: 36, head: -14, armF: 40, foreF: 50 }], [2.0, { y: -166, thF: 84, shF: -6, thB: 88, shB: 2, torso: 28, head: -4, armF: 60, foreF: 90 }], [5.8, { y: -166, thF: 84, shF: -6, thB: 88, shB: 2, torso: 32, head: 4, armF: 44, foreF: 70 }]),
       ],
     },
@@ -126,7 +126,7 @@
       line: 'Lise tells Alyosha she wants to do something wicked and be loved for it. When he has gone she shuts her own finger in the door, on purpose.',
       cast: [
         A('lise', 1.55, -3.7, { size: 1.18, still: true }, [0, 'stand', { x: -190, armF: 60, foreF: 60 }], [1.0, 'talk2', { x: -190, head: 8 }], [1.8, 'walkA', { x: -110 }], [2.4, 'stand', { x: -12, armF: 70, foreF: 16 }], [3.2, 'stand', { x: 0, armF: 84, foreF: 8, torso: -4, head: -6 }], [3.35, 'recoil', { x: 0, armF: 86, foreF: 4, armB: -30, foreB: 60, torso: 14, head: 24 }], ...throb(3.5, 4.5, 0.12, ['recoil', { x: 0, armF: 86, foreF: 4, armB: 40, foreB: 110, torso: 12, head: 22 }], ['recoil', { x: 0, armF: 86, foreF: 4, armB: 40, foreB: 114, torso: 15, head: 26 }]), [5.2, 'stand', { x: -30, armF: 58, foreF: 100, handF: 10, head: -8 }], [6.4, 'stand', { x: -34, armF: 60, foreF: 104, handF: 10, head: -12, torso: -4 }]),
-        A('alyosha', 4.4, -2.9, { size: 1.18 }, [0, 'listen', { x: -40, turn: -1 }], [1.2, 'stand', { x: -40, turn: -1, head: -8 }], [1.45, 'stand', { x: -40, turn: 1 }], ...walk(1.7, 4.4, -40, 330, { head: -10 }), [6.4, 'stand', { x: 330 }]),
+        A('alyoshaCoat', 4.4, -2.9, { size: 1.18 }, [0, 'listen', { x: -40, turn: -1 }], [1.2, 'stand', { x: -40, turn: -1, head: -8 }], [1.45, 'stand', { x: -40, turn: 1 }], ...walk(1.7, 4.4, -40, 330, { head: -10 }), [6.4, 'stand', { x: 330 }]),
       ],
     },
     n5: {
@@ -138,7 +138,7 @@
       line: 'Mitya has found a new man in himself. If they send him to the mines he will sing to God from under the ground. But Ivan has a plan: escape to America.',
       cast: [
         A('dmitri', -0.1, -6.3, { y: 5.0, size: 0.84, face: -1 }, [0, 'talk'], [1.2, 'heart', { torso: 4 }], [2.4, 'talk2', { head: 8 }], [3.4, 'talk2', { head: 18, armF: 84, foreF: 16, armB: 78, foreB: 16, torso: 6 }], [5, 'talk2', { head: 24, armF: 98, foreF: 10, armB: 90, foreB: 12, torso: 9 }], [6.6, 'talk2', { head: 22, armF: 92, foreF: 12, armB: 84, foreB: 14, torso: 8 }]),
-        A('alyosha', -3.4, -6.7, { y: 5.12, size: 0.9 }, [0, 'sit', { torso: -4 }], [2.6, 'sit', { torso: -8, armF: 40, foreF: 80 }], [4.4, 'sit', { torso: 4, head: 14, armF: 40, foreF: 90 }], [6.6, 'sit', { torso: 5, head: 16, armF: 40, foreF: 90 }]),
+        A('alyoshaCoat', -3.4, -6.7, { y: 5.12, size: 0.9 }, [0, 'sit', { torso: -4 }], [2.6, 'sit', { torso: -8, armF: 40, foreF: 80 }], [4.4, 'sit', { torso: 4, head: 14, armF: 40, foreF: 90 }], [6.6, 'sit', { torso: 5, head: 16, armF: 40, foreF: 90 }]),
         A('miner', -4.7, -5.6, { size: 0.86 }, ...throb(0, 3.0, 0.5, ['strike', { torso: 12 }], ['struck', { armF: 74, foreF: 10, torso: -26 }]), [3.8, 'lookUp', { armF: 20, foreF: 100 }], [6.6, 'lookUp', { armF: 30, foreF: 96, head: 30 }]),
         A('minerB', -1.8, -5.5, { size: 0.84 }, [0, 'stand', { torso: -10, head: -10, armF: 60, foreF: 20 }], [3.2, 'stand', { torso: -8, armF: 60, foreF: 20 }], [4.2, 'raise', { torso: 8, head: 26, armF: 128, foreF: 10 }], [6.6, 'raise', { torso: 10, head: 30, armF: 132, foreF: 10 }]),
         A('miner#2', 4.4, -5.5, { size: 0.86, face: -1 }, ...throb(0.25, 3.25, 0.5, ['strike', { torso: 12 }], ['struck', { armF: 74, foreF: 10, torso: -26 }]), [4.0, 'lookUp', { armF: 24, foreF: 100 }], [6.6, 'lookUp', { armF: 34, foreF: 96, head: 30 }]),
@@ -154,7 +154,7 @@
       line: 'Ivan tears up Lise’s letter unread. Alyosha stops him under a lamp: he knows what Ivan has been accusing himself of, alone at night. It was not you.',
       cast: [
         A('ivanLetter', 1.75, -3.0, { size: 1.3, when: { held: [0, 1.95] } }, ...walk(0, 1.0, -160, 0, { armF: 40, foreF: 70 }), [1.4, 'hold', { foreF: 90 }], [1.8, 'hold', { armF: 60, foreF: 70, armB: 66, foreB: 60 }], [2.05, 'raise', { armF: 120, armB: 90, foreB: 20 }], [2.8, 'stand'], [3.3, 'stand', { turn: -1 }], [4.2, 'recoil', { turn: -1, torso: 8 }], [5.4, 'recoil', { turn: -1, torso: 12, armF: 66, foreF: 100, x: 26 }], [6.6, 'stand', { turn: -1, torso: 8, armF: 40, foreF: 112, head: -10, x: 34 }]),
-        A('alyosha', -2.75, -2.9, { size: 1.28 }, ...walk(0.1, 1.2, -170, 0), [2.4, 'stand'], [3.4, 'talk', { torso: -4 }], [3.9, 'point', { armF: 78, foreF: 10, torso: -8, head: 4 }], [4.6, 'point', { armF: 84, foreF: 6, torso: -10, head: 6 }], [6.6, 'point', { armF: 82, foreF: 8, torso: -10, head: 6 }]),
+        A('alyoshaOut', -2.75, -2.9, { size: 1.28 }, ...walk(0.1, 1.2, -170, 0), [2.4, 'stand'], [3.4, 'talk', { torso: -4 }], [3.9, 'point', { armF: 78, foreF: 10, torso: -8, head: 4 }], [4.6, 'point', { armF: 84, foreF: 6, torso: -10, head: 6 }], [6.6, 'point', { armF: 82, foreF: 8, torso: -10, head: 6 }]),
         A('katerina', -6.55, -6.95, { y: 1.75, size: 1.02 }, [0, 'stand'], [2, 'stand', { armF: 50, foreF: 110 }], [6.6, 'stand', { armF: 52, foreF: 114, head: -8, torso: -5 }]),
       ],
     },
@@ -171,14 +171,15 @@
       ],
     },
     n8: {
-      set: 'blizzard', length: 7.0, cam: cam(-0.8, 4.4, 0.98, 1.0, 3.9, 1.1, 1.2, 6), phonePan: [[0, -2.6], [2.4, -1.4], [6.4, 2.0]], snow: -5,
-      amb: [0.76, 0.84, 1, 0.2], lights: [L.side(1.2, COLD, [-8, 9, 3], 14), L.fill(0.7, COLD, [5, 8, 5], 12), L.lamp([5.6, 2.8, -6.6], 1.6, 4)],
+      set: 'blizzard', length: 9.0, cam: cam(-0.8, 4.4, 0.98, 1.6, 3.9, 1.06, 1.2, 6), phonePan: [[0, -2.6], [2.4, -1.4], [6.0, 2.4], [9.0, 4.0]], snow: -5,
+      amb: [0.76, 0.84, 1, 0.2], lights: [L.side(1.2, COLD, [-8, 9, 3], 14), L.fill(0.7, COLD, [5, 8, 5], 12), L.lamp([5.6, 2.8, -6.6], 1.6, 4), L.lamp([4.6, 2.6, -1.8], 1.4, 3.4, { fade: [[5.0, 0], [6.2, 1]] })],
       book: ['“Fine dry snow began falling thickly … soon there was a regular snowstorm.” (XI.8)', '“He made out at his feet the peasant he had knocked down, still lying senseless and motionless. The snow had almost covered his face.” (XI.8)', '“Ivan seized him and lifted him in his arms. Seeing a light in the little house to the right he went up, knocked at the shutters”. (XI.8)'],
-      ours: 'The tree, the fence, and how far off the light is.',
+      ours: 'The tree, the fence, the lantern, and how far off the light is.',
       line: 'Going to Smerdyakov, Ivan had knocked a singing drunkard into the snow and left him there. Going home, he picks the man up and pays to have him saved.',
       cast: [
-        A('singer', 0.1, -2.9, { size: 1.16, still: true }, [0, 'onBack', { armF: 60 }], [2.6, 'onBack', { armF: 60 }], [3.8, 'onBack', { y: 8, x: -10, lean: 80, thF: 40, shF: -60, thB: 30, shB: -60, armF: -30, head: 20 }], [4.6, 'onBack', { y: 14, x: 20, lean: 78, thF: 44, shF: -64, thB: 34, shB: -60, armF: -36, head: 24 }], [7, 'onBack', { y: 14, x: 250, lean: 78, thF: 44, shF: -64, thB: 34, shB: -60, armF: -30, head: 22 }]),
-        A('ivan', -0.5, -3.1, { size: 1.28 }, ...walk(0, 1.9, -520, -60, { torso: -14, head: 6, armF: 50, foreF: 100 }), [2.5, 'kneel', { x: -40, torso: -36, armF: 60, foreF: 20, armB: 60, foreB: 20 }], [3.0, 'kneel', { x: -40, torso: -34, armF: 70, foreF: 40, armB: 70, foreB: 40 }], [3.8, 'stand', { x: -30, torso: 6, armF: 40, foreF: 52, armB: 50, foreB: 40 }], [4.6, 'walkA', { x: 0, torso: 4, armF: 40, foreF: 52, armB: 50, foreB: 40 }], [5.1, 'walkB', { x: 46, torso: 4, armF: 40, foreF: 52, armB: 50, foreB: 40 }], [5.6, 'walkA', { x: 94, torso: 4, armF: 40, foreF: 52, armB: 50, foreB: 40 }], [6.1, 'walkB', { x: 140, torso: 4, armF: 40, foreF: 52, armB: 50, foreB: 40 }], [6.6, 'walkA', { x: 186, torso: 4, armF: 40, foreF: 52, armB: 50, foreB: 40 }], [7, 'stand', { x: 220, torso: 4, armF: 40, foreF: 52, armB: 50, foreB: 40 }]),
+        A('singer', 0.1, -2.9, { size: 1.16, still: true }, [0, 'onBack', { armF: 60 }], [2.6, 'onBack', { armF: 60 }], [3.8, 'onBack', { y: 8, x: -10, lean: 80, thF: 40, shF: -60, thB: 30, shB: -60, armF: -30, head: 20 }], [4.6, 'onBack', { y: 14, x: 20, lean: 78, thF: 44, shF: -64, thB: 34, shB: -60, armF: -36, head: 24 }], [6.4, 'onBack', { y: 14, x: 180, lean: 78, thF: 44, shF: -64, thB: 34, shB: -60, armF: -30, head: 22 }], [7.0, 'onBack', { y: 14, x: 184, lean: 82, thF: 14, shF: -10, thB: 8, shB: -8, armF: -30, head: 22 }], [9.0, 'onBack', { y: 14, x: 440, lean: 82, thF: 14, shF: -10, thB: 8, shB: -8, armF: -30, head: 22 }]),
+        A('ivan', -0.5, -3.1, { size: 1.28 }, ...walk(0, 1.9, -520, -60, { torso: -14, head: 6, armF: 50, foreF: 100 }), [2.5, 'kneel', { x: -40, torso: -36, armF: 60, foreF: 20, armB: 60, foreB: 20 }], [3.0, 'kneel', { x: -40, torso: -34, armF: 70, foreF: 40, armB: 70, foreB: 40 }], [3.8, 'stand', { x: -30, torso: 6, armF: 40, foreF: 52, armB: 50, foreB: 40 }], ...walk(4.6, 6.4, 0, 145, { torso: 4, armF: 40, foreF: 52, armB: 50, foreB: 40 }, 0.45), [7.0, 'stand', { x: 148, torso: 4, armF: 40, foreF: 52, armB: 50, foreB: 40 }], ...walk(7.1, 9.0, 148, 380, { torso: -4, armF: 40, foreF: 52, armB: 50, foreB: 40 }, 0.38)),
+        A('driver', 9.2, -3.3, { size: 1.16, face: -1 }, [0, 'stand'], [4.8, 'stand'], ...walk(4.9, 6.4, 0, 330, { armF: 100, foreF: 30 }, 0.3), [6.6, 'raise', { x: 340, armF: 110, foreF: 20 }], [7.0, 'bowed', { x: 360, torso: -26, armF: 60, foreF: 10, armB: 60, foreB: 10 }], ...walk(7.1, 9.0, 360, 104, { torso: -10, armF: 54, foreF: 30, armB: 50, foreB: 30 }, 0.38)),
       ],
     },
     n9: {
@@ -200,7 +201,7 @@
       cast: [
         A('devil', 4.7, -4.35, { size: 1.2, face: -1, still: true }, [0, 'sit', { thF: 98, shF: -58, torso: 10, armF: 46, foreF: 96 }], [1.2, 'sit', { thF: 98, shF: -58, torso: 12, head: 8, armF: 74, foreF: 60 }], [2.2, 'sit', { thF: 98, shF: -58, torso: 12, head: 10, armF: 60, foreF: 96 }], [2.9, 'sit', { thF: 98, shF: -58, torso: 12, head: 10, armF: 62, foreF: 90 }], [3.2, 'recoil', { torso: 16, head: 12 }], ...throb(3.5, 4.3, 0.14, ['recoil', { torso: 6, armF: 40, foreF: 40 }], ['recoil', { torso: 2, armF: 60, foreF: 20 }]), [4.7, 'talk2', { head: 8 }], [4.9, 'limp', { y: 20 }], [5.5, 'limp', { y: 760 }], [7.2, 'limp', { y: 760 }]),
         A('ivanTowel', -4.7, -3.4, { size: 1.24, when: { held: [0, 2.4] } }, [0, 'headInHands', { torso: -10 }], [1.0, 'folded', { torso: -4, head: 4 }], [1.8, 'stand', { torso: -6, armF: 60, foreF: 40 }], [2.15, 'strike', { torso: 14 }], [2.4, 'struck', { armF: 84, foreF: 4, torso: -18, head: 8 }], [3.4, 'struck', { armF: 60, foreF: 20, torso: -14, head: 10 }], [4.8, 'recoil', { torso: 6, head: 6 }], [5.8, 'stand', { x: 60, torso: -4, head: 8, armF: 60, foreF: 30 }], [7.2, 'stand', { x: 64, torso: -5, head: 8, armF: 64, foreF: 30 }]),
-        A('alyosha', 0.1, -7.5, { y: 1.5, size: 1.1, face: -1 }, [0, 'stand', { y: -420 }], [3.6, 'stand', { y: -420 }], [4.3, 'stand', { y: 0, armF: 90, foreF: 70 }], ...throb(4.5, 6.3, 0.18, ['stand', { armF: 92, foreF: 74 }], ['stand', { armF: 84, foreF: 50 }]), [7.2, 'stand', { armF: 70, foreF: 80, head: -6 }]),
+        A('alyoshaOut', 0.1, -7.5, { y: 1.5, size: 1.1, face: -1 }, [0, 'stand', { y: -420 }], [3.6, 'stand', { y: -420 }], [4.3, 'stand', { y: 0, armF: 90, foreF: 70 }], ...throb(4.5, 6.3, 0.18, ['stand', { armF: 92, foreF: 74 }], ['stand', { armF: 84, foreF: 50 }]), [7.2, 'stand', { armF: 70, foreF: 80, head: -6 }]),
       ],
     },
 
@@ -219,8 +220,8 @@
         A('prosecutor', -2.95, -4.7, { size: 1.12 }, [0, 'folded'], [4.0, 'point', { armF: 74, foreF: 20 }], [6.4, 'folded', { torso: 4 }]),
         A('dmitriCourt', 5.7, -3.2, { size: 1.24 }, ...walk(0, 3.0, -840, 0, { head: 4, torso: 4 }, 0.5), [3.4, 'stand', { torso: 5, head: 6 }], [3.7, 'stand', { turn: -1, torso: 5 }], [4.8, 'raise', { turn: -1, armF: 128, torso: 5, head: 8 }], [6.4, 'raise', { turn: -1, armF: 124, foreF: 20, torso: 5, head: 8 }]),
         A('katerinaBlack', -3.7, -2.5, { size: 1.12 }, [0, 'sit', SEAT], [3.0, 'sit', SEAT, { head: 6 }], [6.4, 'sit', SEAT, { head: -10 }]),
-        A('grushenka', -5.2, -2.6, { size: 1.12 }, [0, 'sit', SEAT, { head: 6 }], [2.4, 'sit', SEAT, { head: 10, torso: -8 }], [6.4, 'sit', SEAT, { armF: 40, foreF: 116 }]),
-        A('alyosha', -6.7, -2.7, { size: 1.12 }, [0, 'sit', SEAT], [6.4, 'sit', SEAT, { head: 4, torso: -5 }]),
+        A('grushenkaBlack', -5.2, -2.6, { size: 1.12 }, [0, 'sit', SEAT, { head: 6 }], [2.4, 'sit', SEAT, { head: 10, torso: -8 }], [6.4, 'sit', SEAT, { armF: 40, foreF: 116 }]),
+        A('alyoshaCoat', -6.7, -2.7, { size: 1.12 }, [0, 'sit', SEAT], [6.4, 'sit', SEAT, { head: 4, torso: -5 }]),
       ],
     },
     t2: {
@@ -233,25 +234,28 @@
         A('boyMitya', 0.9, -7.5, { y: 3.42, size: 0.98, face: -1 }, ...walk(0.6, 2.2, -330, 0, {}, 0.26), [2.6, 'offer', { armF: 80, foreF: 40, head: 10 }], ...throb(3.0, 6.6, 0.4, ['stand', { armF: 70, foreF: 70, armB: 60, foreB: 80, head: 12, y: 0 }], ['stand', { armF: 84, foreF: 60, armB: 74, foreB: 70, head: 18, y: 14 }])),
         A('herzenstube', -3.9, -3.9, { size: 1.16 }, [0, 'stand', { armF: 30, foreF: 60 }], [1.2, 'talk', { head: 8 }], [2.4, 'beckon', { armF: 74, foreF: 84, handF: 0, head: 10 }], [4.4, 'heart', { head: 6 }], [6.6, 'heart', { head: -4, torso: -5 }]),
         A('dmitriCourt', 5.8, -3.3, { size: 1.22, face: -1 }, [0, 'folded', { torso: 5 }], [2.4, 'stand', { torso: -6, head: 8 }], [3.6, 'plead', { torso: -14, head: 12 }], [4.6, 'hideFace'], [6.6, 'hideFace', { torso: -12 }]),
-        A('grushenka', -6.5, -2.6, { size: 1.12 }, [0, 'sit', SEAT], [3, 'sit', SEAT, { armF: 60, foreF: 120 }], [6.6, 'sit', SEAT, { armF: 62, foreF: 124, head: -8 }]),
+        A('grushenkaBlack', -6.5, -2.6, { size: 1.12 }, [0, 'sit', SEAT], [3, 'sit', SEAT, { armF: 60, foreF: 120 }], [6.6, 'sit', SEAT, { armF: 62, foreF: 124, head: -8 }]),
         A('katerinaBlack', 1.4, -2.7, { size: 1.14, face: -1 }, [0, 'sit', SEAT, { x: -20 }], [4.4, 'sit', SEAT, { x: -20, head: -10 }], [5.4, 'stand', { x: -10, armF: 24, foreF: 90, head: -12 }], [6.6, 'bowed', { x: 6, torso: -18, head: -18 }]),
-        A('alyosha', -1.0, -2.6, { size: 1.12 }, [0, 'sit', SEAT], [3, 'sit', SEAT, { head: 14, torso: 5 }], [6.6, 'sit', SEAT, { head: 6 }]),
+        A('alyoshaCoat', -1.0, -2.6, { size: 1.12 }, [0, 'sit', SEAT], [3, 'sit', SEAT, { head: 14, torso: 5 }], [6.6, 'sit', SEAT, { head: 6 }]),
       ],
     },
     t3: {
-      set: 'court', with: { view: 'stand' }, length: 7.0, cam: cam(-0.6, 4.5, 1, 1.0, 4.0, 1.16, 0.8, 4.6), phonePan: [[0, -1.6], [2.4, -1.4], [3.8, 1.8]],
+      set: 'court', with: { view: 'stand' }, length: 8.8, cam: cam(-0.6, 4.5, 1, 1.2, 4.0, 1.14, 0.8, 4.6), phonePan: [[0, -1.6], [2.4, -1.4], [3.8, 1.8], [6.4, 1.8], [8.6, 4.0]],
       amb: [1, 0.9, 0.76, 0.2], lights: [L.side(1.5, [1, 0.84, 0.6], [3, 12, -2], 15), L.lamp([0.6, 4.6, -1.6], 1.3, 4.2, { color: [1, 0.92, 0.8], flicker: 0 }), L.fill(0.6, DAY, [-6, 8, 6], 12)],
       moves: { notes: [[0, HIDE], [2.29, HIDE], [2.3, { y: 0.8 }], [2.7, { y: 0 }]] },
-      book: ['“Ivan suddenly pulled out a roll of notes. ‘Here’s the money ... the notes that lay in that envelope’ (he nodded towards the table on which lay the material evidence)”. (XII.5)', '“Suddenly seizing him by the shoulders, he flung him violently to the floor.” (XII.5)', '“He yelled and screamed something incoherent.” (XII.5)'],
+      book: ['“Ivan suddenly pulled out a roll of notes. ‘Here’s the money ... the notes that lay in that envelope’ (he nodded towards the table on which lay the material evidence)”. (XII.5)', '“Suddenly seizing him by the shoulders, he flung him violently to the floor.” (XII.5)', '“But the police were on the spot and he was seized.” (XII.5)'],
       ours: 'The low sun, and the court seen from the side.',
       line: 'Ivan lays the money on the table. Smerdyakov killed him, he says, and I taught him to. Asked for his witness, he offers the devil. They carry him out screaming.',
       cast: [
-        A('ivanNotes', 1.5, -2.9, { size: 1.28, face: -1, when: { held: [0.9, 2.3] } }, ...walk(0, 0.8, -100, 0, { head: -12 }), [1.3, 'stand', { armF: 40, foreF: 90 }], [1.9, 'offer', { torso: -8, x: 30 }], [2.4, 'struck', { x: 44, armF: 70, foreF: -10 }], [3.0, 'talk2', { x: 20, head: 14 }], [3.5, 'talk2', { x: 6, torso: 6, head: 16 }], [3.7, 'recoil', { x: 0, turn: -1 }], [4.0, 'plead', { x: -30, turn: -1, armF: 84, foreF: 10, armB: 84, foreB: 10 }], [4.4, 'strike', { x: -20, turn: -1, armB: 120, torso: 14 }], [4.75, 'struck', { x: -50, turn: -1, armF: 60, armB: 70, foreB: 6, torso: -34 }], [5.4, 'rejoice', { x: -10, turn: -1, head: 28, torso: 14 }], [5.9, 'rejoice', { x: 10, turn: -1, head: 30, torso: 8, armF: 124, armB: 170 }], [6.4, 'rejoice', { x: 0, turn: -1, head: 32, torso: 16, armF: 160, armB: 130 }], [7, 'rejoice', { x: 6, turn: -1, head: 30, torso: 10, armF: 128, armB: 168 }]),
-        A('usher', 4.6, -2.7, { size: 1.18, face: -1 }, [0, 'stand', { x: -420 }], [2.6, 'stand', { x: -420 }], [3.0, 'walkA', { x: -240 }], [3.3, 'walkB', { x: -90 }], [3.6, 'offer', { x: 40, armF: 86, foreF: 6 }], [4.4, 'recoil', { x: 50, torso: 4 }], [4.75, 'recoil', { x: 10, y: -30, lean: -40 }], [5.05, 'recoil', { x: -40, y: -168, lean: -86, armF: 120, armB: 90, thF: 60, shF: -30, thB: 30 }], [7, 'recoil', { x: -40, y: -168, lean: -86, armF: 70, foreF: 90, armB: 90, thF: 40, shF: -60, thB: 10 }]),
-        A('president', -7.0, -5.3, { y: 2.2, size: 0.98 }, [0, 'folded'], [2.0, 'recoil', { torso: 4 }], [3.2, 'talk', { torso: -8 }], [5.2, 'raise', { torso: -6 }], [7, 'raise', { torso: -4, armF: 130 }]),
-        A('dmitriCourt', 5.6, -6.1, { size: 1.12, face: -1 }, [0, 'folded'], [2.4, 'recoil', { torso: -8 }], [5.4, 'plead'], [7, 'plead', { torso: -14 }]),
-        A('katerinaBlack', -3.7, -2.6, { size: 1.16 }, [0, 'sit', SEAT], [2.6, 'sit', SEAT, { torso: -8 }], [4.8, 'stand', { armF: 70, foreF: 126, armB: 60, foreB: 126 }], [7, 'plead', { torso: -16, x: 26 }]),
-        A('alyosha', -5.6, -2.7, { size: 1.16 }, [0, 'sit', SEAT], [3.4, 'sit', SEAT, { torso: -8 }], [4.4, 'stand'], [7, 'stand', { x: 40, armF: 80, foreF: 20, torso: -12 }]),
+        A('ivanNotes', 1.5, -2.9, { size: 1.28, face: -1, when: { held: [0.9, 2.3] } }, ...walk(0, 0.8, -100, 0, { head: -12 }), [1.3, 'stand', { armF: 40, foreF: 90 }], [1.9, 'offer', { torso: -8, x: 30 }], [2.4, 'struck', { x: 44, armF: 70, foreF: -10 }], [3.0, 'talk2', { x: 20, head: 14 }], [3.5, 'talk2', { x: 6, torso: 6, head: 16 }], [3.7, 'recoil', { x: 0, turn: -1 }], [4.0, 'plead', { x: -30, turn: -1, armF: 84, foreF: 10, armB: 84, foreB: 10 }], [4.4, 'strike', { x: -20, turn: -1, armB: 120, torso: 14 }], [4.75, 'struck', { x: -50, turn: -1, armF: 60, armB: 70, foreB: 6, torso: -34 }], [5.3, 'talk2', { x: -20, turn: -1, head: 20, torso: 10 }],
+          [5.8, 'recoil', { x: 10, turn: -1, z: -0.3, head: 20, torso: 10 }], [6.2, 'rejoice', { x: 20, turn: -1, z: -0.5, head: 26, torso: 18, armF: 150, armB: 130 }], ...walk(6.5, 8.8, 10, -540, { turn: -1, z: -0.6, torso: 26, head: 30, armF: 146, foreF: 24, armB: 118, foreB: 40 }, 0.28)),
+        A('usher', 4.6, -2.7, { size: 1.18, face: -1 }, [0, 'stand', { x: -420 }], [2.6, 'stand', { x: -420 }], [3.0, 'walkA', { x: -240 }], [3.3, 'walkB', { x: -90 }], [3.6, 'offer', { x: 40, armF: 86, foreF: 6 }], [4.4, 'recoil', { x: 50, torso: 4 }], [4.75, 'recoil', { x: 10, y: -30, lean: -40 }], [5.05, 'recoil', { x: -40, y: -168, lean: -86, armF: 120, armB: 90, thF: 60, shF: -30, thB: 30 }], [8.8, 'recoil', { x: -40, y: -168, lean: -86, armF: 70, foreF: 90, armB: 90, thF: 40, shF: -60, thB: 10 }]),
+        A('policeman', 9.4, -3.15, { size: 1.24, face: -1 }, [0, 'stand'], [4.9, 'stand'], ...walk(4.9, 6.0, 0, 480, { armF: 70, foreF: 30, armB: 60, foreB: 30, torso: -12 }, 0.26), [6.2, 'offer', { x: 520, armF: 88, foreF: 4, armB: 76, foreB: 10, torso: -8 }], ...walk(6.5, 8.8, 520, -20, { armF: 86, foreF: 8, armB: 70, foreB: 16, torso: 14 }, 0.28)),
+        A('policemanB', 9.9, -3.9, { size: 1.24, face: -1 }, [0, 'stand'], [4.8, 'stand'], ...walk(4.8, 6.0, 0, 800, { torso: -12 }, 0.26), [6.1, 'stand', { x: 806, turn: 1 }], [6.3, 'offer', { x: 800, turn: -1, armF: 88, foreF: 4, armB: 74, foreB: 10, torso: -14 }], ...walk(6.5, 8.8, 800, 250, { turn: -1, armF: 88, foreF: 6, armB: 74, foreB: 10, torso: -18 }, 0.28)),
+        A('president', -7.0, -5.3, { y: 2.2, size: 0.98 }, [0, 'folded'], [2.0, 'recoil', { torso: 4 }], [3.2, 'talk', { torso: -8 }], [5.2, 'raise', { torso: -6 }], [8.8, 'raise', { torso: -4, armF: 130 }]),
+        A('dmitriCourt', 5.6, -6.1, { size: 1.12, face: -1 }, [0, 'folded'], [2.4, 'recoil', { torso: -8 }], [5.4, 'plead'], [8.8, 'plead', { torso: -14 }]),
+        A('katerinaBlack', -3.7, -2.6, { size: 1.16 }, [0, 'sit', SEAT], [2.6, 'sit', SEAT, { torso: -8 }], [4.8, 'stand', { armF: 70, foreF: 126, armB: 60, foreB: 126 }], [8.8, 'plead', { torso: -16, x: 26 }]),
+        A('alyoshaCoat', -5.6, -2.7, { size: 1.16 }, [0, 'sit', SEAT], [3.4, 'sit', SEAT, { torso: -8 }], [4.4, 'stand'], [8.8, 'stand', { x: 40, armF: 80, foreF: 20, torso: -12 }]),
       ],
     },
     t4: {
@@ -293,9 +297,9 @@
         A('president', 0.6, -7.6, { y: 1.0, size: 1.02 }, [0, 'folded'], [7, 'folded', { head: -14 }]),
         A('judge', 2.0, -7.6, { y: 1.0, size: 0.98, face: -1 }, [0, 'folded'], [7, 'folded', { head: -10 }]),
         A('dmitriCourt', 5.2, -3.3, { size: 1.26, face: -1 }, [0, 'stand', { torso: 5 }], [2.0, 'stand', { torso: 5, head: 4 }], [2.5, 'recoil'], [3.4, 'rejoice', { armF: 96, foreF: 6, armB: 88, foreB: 8, torso: -6, head: 16 }], [4.6, 'rejoice', { armF: 98, foreF: 6, armB: 92, foreB: 8, torso: -8, head: 18 }], [5.4, 'hideFace', { torso: -20 }], ...throb(5.8, 7.2, 0.34, ['hideFace', { torso: -26, head: -26 }], ['hideFace', { torso: -20, head: -20 }])),
-        A('grushenka', 6.5, -8.12, { y: 4.55, size: 0.86, face: -1 }, [0, 'stand', { y: -20 }], [4.5, 'stand', { y: -20 }], [5.0, 'rejoice', { head: 24, torso: 10 }], [5.6, 'hideFace', { armF: 90, armB: 100 }], [6.2, 'rejoice', { head: 26, torso: 12 }], [7.2, 'rejoice', { head: 22, torso: 10 }]),
+        A('grushenkaBlack', 6.5, -8.12, { y: 4.55, size: 0.86, face: -1 }, [0, 'stand', { y: -20 }], [4.5, 'stand', { y: -20 }], [5.0, 'rejoice', { head: 24, torso: 10 }], [5.6, 'hideFace', { armF: 90, armB: 100 }], [6.2, 'rejoice', { head: 26, torso: 12 }], [7.2, 'rejoice', { head: 22, torso: 10 }]),
         A('katerinaBlack', -1.0, -2.7, { size: 1.14 }, [0, 'sit', SEAT], [3.6, 'sit', SEAT, { head: 8 }], [4.8, 'sit', SEAT, { head: -30, torso: -18, armF: 60, foreF: 124 }], [7.2, 'sit', SEAT, { head: -32, torso: -20, armF: 60, foreF: 124 }]),
-        A('alyosha', 1.4, -2.6, { size: 1.14 }, [0, 'sit', SEAT], [2.4, 'sit', SEAT, { torso: -4, head: 6 }], [5.4, 'sit', SEAT, { torso: -12, head: 10 }], [7.2, 'sit', SEAT, { torso: -20, head: 8, armF: 74, foreF: 20 }]),
+        A('alyoshaCoat', 1.4, -2.6, { size: 1.14 }, [0, 'sit', SEAT], [2.4, 'sit', SEAT, { torso: -4, head: 6 }], [5.4, 'sit', SEAT, { torso: -12, head: 10 }], [7.2, 'sit', SEAT, { torso: -20, head: 8, armF: 74, foreF: 20 }]),
       ],
     },
 
@@ -317,7 +321,7 @@
       cast: [
         A('ivanSick', 0.95, -6.68, { y: 1.42, size: 1.04, still: true, when: { thF: [99, 100], thB: [99, 100] } }, ...throb(0, 5.8, 0.9, ['onBack', { head: -6, armF: 40, foreF: 70 }], ['onBack', { head: 14, armF: 58, foreF: 40, torso: 3 }])),
         A('katerina', 3.5, -3.0, { size: 1.26, face: -1 }, [0, 'stand', { armF: 24, foreF: 96 }], [1.4, 'talk', { torso: 4 }], [2.6, 'point', { armF: 70, foreF: 20, head: 6 }], [3.8, 'stand', { armF: 60, foreF: 124, head: -14 }], [4.4, 'stand', { armF: 60, foreF: 124, head: -16 }], [6, 'hideFace', { torso: -4, head: -12 }]),
-        A('alyosha', -3.1, -3.0, { size: 1.24 }, [0, 'stand', { armF: 20, foreF: 80 }], [2.0, 'listen'], [4.2, 'talk', { torso: -5 }], [6, 'plead', { torso: -8 }]),
+        A('alyoshaCoat', -3.1, -3.0, { size: 1.24 }, [0, 'stand', { armF: 20, foreF: 80 }], [2.0, 'listen'], [4.2, 'talk', { torso: -5 }], [6, 'plead', { torso: -8 }]),
       ],
     },
     e3: {
@@ -330,7 +334,7 @@
         A('dmitriWard', -2.7, -4.0, { size: 1.2 }, [0, 'sit', { torso: -14, head: -14 }], [1.0, 'sit', { torso: 4, head: 8 }], [1.7, 'sit', { torso: -8, head: 10, armF: 84, foreF: 8, armB: 78, foreB: 10 }], [2.6, 'sit', { torso: -8, head: 10, armF: 78, foreF: 16, armB: 72, foreB: 18 }], [4.6, 'sit', { torso: -8, head: 8, armF: 74, foreF: 20, armB: 70, foreB: 20 }], [5.4, 'sit', { torso: 6, head: 12, armF: 60, foreF: 40 }], [7.4, 'sit', { torso: 4, head: 10, armF: 56, foreF: 50 }]),
         A('katerinaBlack', -0.1, -3.7, { size: 1.2, face: -1 }, [0, 'stand', { x: -330 }], [0.6, 'stand', { x: -330, armF: 50, foreF: 100 }], ...walk(1.1, 2.1, -330, -10, { armF: 70, foreF: 20 }, 0.25), [2.6, 'stand', { x: 0, torso: -10, armF: 74, foreF: 8, armB: 68, foreB: 10 }], [4.6, 'stand', { x: 0, torso: -10, armF: 72, foreF: 12, armB: 66, foreB: 14 }], [5.0, 'stand', { x: -10 }], [5.25, 'stand', { x: -10, turn: -1 }], [5.9, 'plead', { x: -40, turn: -1, head: 0 }], [6.5, 'plead', { x: -46, turn: -1, torso: -20, head: -6 }], [7.4, 'plead', { x: -46, turn: -1, torso: -20, head: -10 }]),
         A('grushenka', 6.0, -5.5, { size: 1.2, face: -1 }, [0, 'stand', { x: -300 }], [4.2, 'stand', { x: -300 }], [4.9, 'recoil', { x: 0 }], [5.8, 'folded', { x: 0, torso: 5 }], [6.6, 'folded', { x: 0, torso: 9, head: 10 }], [7.4, 'folded', { x: 0, torso: 9, head: 12 }]),
-        A('alyosha', 3.7, -5.7, { size: 1.12, face: -1 }, [0, 'stand', { armF: 30, foreF: 90 }], [2.4, 'stand', { armF: 30, foreF: 90, head: -14 }], [5.4, 'stand', { armF: 30, foreF: 100, head: -8 }], [7.4, 'stand', { armF: 34, foreF: 106, head: -16 }]),
+        A('alyoshaCoat', 3.7, -5.7, { size: 1.12, face: -1 }, [0, 'stand', { armF: 30, foreF: 90 }], [2.4, 'stand', { armF: 30, foreF: 90, head: -14 }], [5.4, 'stand', { armF: 30, foreF: 100, head: -8 }], [7.4, 'stand', { armF: 34, foreF: 106, head: -16 }]),
       ],
     },
     e4: {
@@ -340,7 +344,7 @@
       ours: 'About twelve boys came; the stage holds seven. It is the stone where the captain once trampled the money.',
       line: 'By Ilyusha’s stone Alyosha asks the boys to remember one another, and this day, all their lives. “Hurrah for Karamazov!” It is the last line of the novel.',
       cast: [
-        A('alyosha', -0.4, -3.3, { size: 1.26 }, [0, 'stand', { armF: 20, foreF: 90 }], [1.2, 'talk', { torso: -3 }], [2.4, 'heart', { head: 8 }], [3.6, 'talk2', { armB: 60, foreB: 30, head: 6 }], [4.8, 'stand', { armF: 62, foreF: 6, armB: -58, foreB: -4, head: 8 }], [7, 'stand', { armF: 64, foreF: 6, armB: -60, foreB: -4, head: 12 }]),
+        A('alyoshaOut', -0.4, -3.3, { size: 1.26 }, [0, 'stand', { armF: 20, foreF: 90 }], [1.2, 'talk', { torso: -3 }], [2.4, 'heart', { head: 8 }], [3.6, 'talk2', { armB: 60, foreB: 30, head: 6 }], [4.8, 'stand', { armF: 62, foreF: 6, armB: -58, foreB: -4, head: 8 }], [7, 'stand', { armF: 64, foreF: 6, armB: -60, foreB: -4, head: 12 }]),
         A('kolya', 2.0, -2.8, { size: 1.16, face: -1 }, [0, 'stand', { head: 8 }], [3.4, 'heart', { head: 10 }], [4.4, 'offer', { head: 10 }], ...throb(5.0, 7, 0.3, ['offer', { armB: 160, foreB: 10, head: 16, y: 0 }], ['offer', { armB: 172, foreB: 4, head: 20, y: 12 }])),
         A('boySmurov', -2.6, -2.8, { size: 1.06 }, [0, 'stand', { head: 10 }], [4.4, 'offer', { armF: 70 }], ...throb(5.1, 7, 0.32, ['offer', { armB: 150, head: 16, y: 0 }], ['offer', { armB: 168, head: 20, y: 12 }])),
         A('boyFat', -4.2, -3.3, { size: 1.06 }, [0, 'stand', { head: 8 }], [3.0, 'hideFace', { torso: 0 }], [4.6, 'offer'], ...throb(5.2, 7, 0.3, ['rejoice', { y: 0 }], ['rejoice', { y: 14, armF: 160 }])),
