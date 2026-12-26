@@ -49,6 +49,13 @@
   Object.assign(CAST, {
     /* "exceptionally tall", "great glowing black eyes ... pale, even rather sallow, longish face" (III.10) */
     katerina: () => womanRig('ka', '#9085e9', head({ female: 1, hair: 'bun', hairTone: 0.3, nose: 10, chin: 3, eye: 1.6, browW: 3.8, browTone: 0.02, browY: 63 }), { tone: 0.6, dressSpot: 1, leg: 1.08, w: 1.02 }),
+    katerinaNotes: () => { const r = CAST.katerina(); Object.assign(r.parts, held('notes', { at: [4, -28], z: 4, rot: 90, spot: '#f2c8d4' })); return r; },
+    /* "her sumptuous black silk dress", "a costly cashmere shawl"; her mantle lay on the sofa (III.10) */
+    grushenkaMantle: () => womanRig('gr', '#d55181', head({ female: 1, hair: 'abundant', lip: 3, chin: 1, browW: 3.6, eye: 1.3, smile: 0.7 }), { tone: 0.2, shawl: {}, w: 0.98, props: heldB('coat', { at: [2, -14], z: -3.4, scale: 0.86 }) }),
+    /* "She lived with two aunts": one "a woman of little education", the other "a Moscow lady of style and consequence"; and a maid (III.10) */
+    auntPlain: () => womanRig(null, null, head({ female: 1, old: 1, hat: 'lace', hair: 'bun', hairTone: 0.7, fat: 11, nose: 8 }), { tone: 0.62, w: 1.12, leg: 0.9 }),
+    auntFine: () => womanRig(null, null, head({ female: 1, old: 1, hair: 'bun', hairTone: 0.85, nose: 14, gaunt: 1, browY: 67, chin: 3 }), { tone: 0.3, w: 0.96, leg: 1.06, shawl: { tone: 0.8 } }),
+    maid: () => { const r = womanRig(null, null, head({ female: 1, hat: 'lace', hair: 'bun', hairTone: 0.3, nose: 6, eye: 1.4 }), { tone: 0.4, w: 0.84, leg: 0.92, apron: 1, buttons: false }); r.parts.candle = held('candle', { at: [2, -26], z: 4.2 }).held; return r; },
     /* "a gleam of mischief in her big dark eyes"; fourteen (II.3) */
     lise: () => womanRig(null, null, head({ kid: 1, hair: 'ringlets', hairTone: 0.62, nose: 6, eye: 1.75, smile: 1, browW: 2.4, after: lashes }), { tone: 0.95, w: 0.78, leg: 0.8, headScale: 1.1, buttons: false }),
     /* "a light-blue dress with a train two yards long ... her face was so round and terribly freckled" (V.2) */

@@ -75,17 +75,17 @@ const PEOPLE = {
 const PUPPETS = {
   adelaida: 'adelaida', sofia: 'sofia', sofiaLoose: 'sofia', lizaveta: 'lizaveta', generalWidow: 'widow', generalWidowRug: 'widow', grigoryRug: 'grigory', seminarist: 'student', nurse: 'nurse',
   fyodor: 'fy', fyodorYoung: 'fy', fyodorGlass: 'fy', fyodorBottle: 'fy', fyodorGown: 'fy', fyodorBandage: 'fy',
-  dmitri: 'dm', dmitriTot: ['dm', 'Dmitri, three'], dmitriBanknote: 'dm', dmitriNotes: 'dm', dmitriHat: 'dm', dmitriGlass: 'dm', dmitriBare: 'dm', dmitriNight: 'dm', dmitriFence: 'dm', dmitriBlood: 'dm', dmitriQuilt: 'dm', dmitriRag: 'dm', dmitriCourt: 'dm', dmitriWard: 'dm', boyMitya: ['dm', 'Dmitri as a child', ''],
+  dmitri: 'dm', dmitriTot: ['dm', 'Dmitri, three'], dmitriBanknote: 'dm', dmitriVisit: 'dm', dmitriNotes: 'dm', dmitriHat: 'dm', dmitriGlass: 'dm', dmitriBare: 'dm', dmitriNight: 'dm', dmitriFence: 'dm', dmitriBlood: 'dm', dmitriQuilt: 'dm', dmitriRag: 'dm', dmitriCourt: 'dm', dmitriWard: 'dm', boyMitya: ['dm', 'Dmitri as a child', ''],
   babyIv: ['iv', 'Ivan, a baby'], ivanBoy: ['iv', 'Ivan, about six'], ivan: 'iv', ivanBag: 'iv', ivanTicket: 'iv', ivanLetter: 'iv', ivanTowel: 'iv', ivanNotes: 'iv', ivanSick: 'iv',
   babyAl: ['al', 'Alyosha, a baby'], alyoshaTot: ['al', 'Alyosha, three'], alyoshaBoy: ['al', 'Alyosha, three'], alyoshaSchool: 'al', alyosha: 'al', alyoshaOut: 'al', alyoshaCoat: 'al',
   babySm: ['sm', 'The baby', 'later called Smerdyakov'], smerdyakov: 'sm', smerdyakovNapkin: 'sm', smerdyakovGuitar: 'sm', smerdyakovBed: 'sm', smerdyakovHanky: 'sm', smerdyakovNotes: 'sm',
-  grushenkaGirl: ['gr', 'Grushenka, seventeen', ''], grushenkaPaper: 'gr', grushenka: 'gr', grushenkaLace: 'gr', grushenkaBlack: 'gr',
-  katerinaShawl: ['ka', '', 'the colonel’s daughter'], katerina: 'ka', katerinaLetter: 'ka', katerinaBlack: 'ka', katerinaBlackLetter: 'ka',
-  grigory: 'grigory', marfa: 'marfa', samsonov: 'samsonov', fenyaBread: 'fenya', rakitin: 'rakitin', marya: 'marya',
+  grushenkaGirl: ['gr', 'Grushenka, seventeen', ''], grushenkaPaper: 'gr', grushenka: 'gr', grushenkaMantle: 'gr', grushenkaLace: 'gr', grushenkaBlack: 'gr',
+  katerinaShawl: ['ka', '', 'the colonel’s daughter'], katerinaVisit: ['ka', '', 'the colonel’s daughter'], katerinaNotes: 'ka', katerina: 'ka', katerinaLetter: 'ka', katerinaBlack: 'ka', katerinaBlackLetter: 'ka',
+  grigory: 'grigory', grigoryLantern: 'grigory', marfa: 'marfa', samsonov: 'samsonov', fenyaBread: 'fenya', rakitin: 'rakitin', marya: 'marya',
   zosima: 'zo', zosimaStole: 'zo', zosimaCassock: 'zo', zosimaBoy: ['zo', 'Zosima, nine', ''], zosimaOfficer: ['zo', '', 'then a young officer'], zosimaCivil: ['zo', '', 'about to become a monk'],
   paissy: 'paissy', ferapont: 'ferapont', superior: 'superior', obdorsk: 'obdorsk', miusov: 'miusov', kalganov: 'kalganov', maximov: 'maximov', maximovCap: 'maximov',
   khokhlakova: 'kh', khokhlakovaIkon: 'kh', lise: 'li', liseNote: 'li', perkhotin: 'perkhotin', crazed: 'sick', mother: 'mother', mourner: 'mother',
-  snegiryov: 'sn', snegiryovBare: 'sn', ilyusha: 'il', ilyushaBed: 'il', kolya: 'ko', boySmurov: 'smurov', perezvon: 'dog', herzenstube: 'herzenstube', doctorMoscow: 'moscow',
+  snegiryov: 'sn', snegiryovBare: 'sn', captainPaper: ['sn', 'A captain', 'Fyodor’s agent'], ilyusha: 'il', ilyushaBed: 'il', kolya: 'ko', boySmurov: 'smurov', perezvon: 'dog', herzenstube: 'herzenstube', doctorMoscow: 'moscow',
   lyagavy: 'timber', pole: 'pole', vrublevsky: 'vrublevsky', trifonCards: 'trifon', andreyWhip: 'andrey',
   captain: 'captain', prosecutor: 'prosecutor', prosecutorCoat: 'prosecutor', nelyudov: 'nelyudov', fetyukovich: 'fetyukovich', president: 'president', foreman: 'foreman',
   markel: 'markel', markelMother: 'markelMother', rival: 'rival', mikhail: 'mikhail', inquisitor: 'inquisitor', inquisitorDay: 'inquisitor', prisoner: 'christ', wicked: 'wicked', angel: 'angel', devil: 'devil',
@@ -94,7 +94,7 @@ const PUPPETS = {
 
 /* What someone is changes as the story goes on. [scenes, person, role] or [scenes, person, role, name] */
 const CHANGES = [
-  ['b1', 'fy', 'he will be the father'], ['b1', 'adelaida', 'a rich heiress'], ['b3', 'grigory', 'Fyodor’s servant'],
+  ['b1', 'fy', 'he will be the father'], ['b1', 'adelaida', 'a rich heiress'], ['b3', 'grigory', 'Fyodor’s servant'], ['b14', 'dm', 'he watches the house'],
   ['b7', 'dm', 'a young officer'], ['b9', 'zo', 'a monk, an elder'], ['b10', 'gr', 'the woman Fyodor wants'],
   ['d1a', 'li', 'her daughter, fourteen'], ['m1', 'pole', 'the officer Grushenka loved'], ['m8', 'mother', 'in Dmitri’s dream'], ['d2c', 'smurov', 'a schoolboy'], ['d2j', 'christ', 'Christ, who never speaks', 'The prisoner'],
   ['m4 m8 g1 n3 t1 t2 t6 e3', 'gr', 'in love with Dmitri'], ['t1 t2 t3 t4 t5 t6', 'dm', 'on trial for murder'], ['e3', 'dm', 'convicted of murder'], ['t1 t2 t3 t4 t6 e2 e3', 'ka', 'once engaged to Dmitri'], ['n4', 'li', 'once engaged to Alyosha'], ['n2', 'il', 'the captain’s son'],
@@ -102,7 +102,7 @@ const CHANGES = [
 
 /* The rest of the crowd, scene by scene. */
 const CROWD = {
-  b1: 'the coachman', b4: 'the priest', b6: 'the coachman', b9: 'pilgrims', b12: 'gypsies and villagers', b13: 'schoolboys and passers-by', d1a: 'peasant women', d1c: 'a monk, the librarian', d1d: 'the librarian, and the coachman', d2c: 'schoolboys', x2: 'the other man’s second',
+  b1: 'the coachman', b4: 'the priest', b3: 'an old midwife', b6: 'the coachman', b9: 'pilgrims', b12: 'gypsies and villagers', b13: 'schoolboys and passers-by', d1a: 'peasant women', d1c: 'a monk, the librarian', d1d: 'the librarian, and the coachman', d1i: 'Katerina’s two aunts, and a maid', d2c: 'schoolboys', x2: 'the other man’s second',
   x3: 'his wife and his birthday guests', d2l: 'monks', d3a: 'the coachman', d3c: 'monks', d3f: 'the coachman', x4: 'the people of Seville, a guard, and the girl who is raised', x5: 'other sinners', m2: 'village girls, two of them dressed as bears, and a fiddler', m4: 'peasants', m6: 'peasants, brought in as witnesses',
   g2: 'the priest and the bearers', n1: 'a peasant Kolya likes to tease', n5: 'convicts at work underground', n8: 'the drunken peasant, and a man with a lantern', t1: 'two more judges, and the public', t3: 'an usher and two policemen', t4: 'two more judges, and an usher', t6: 'the judges and the jury', e4: 'the other schoolboys', f3: 'printers, and a boy selling the magazine',
 };
@@ -158,7 +158,7 @@ const MEET = [
     whose: 'What he wants', why: 'To find one answer that he can live by. He cannot believe, and he cannot stop asking. He tells almost nobody.',
     names: 'Ivan Fyodorovich Karamazov. Vanya is the usual short form, but in this family nobody uses it.',
     quote: 'he grew into a somewhat morose and reserved, though far from timid boy.', cite: 'The narrator, Book I, ch. 3' },
-  { id: 'meet-sn', now: true, who: ['sn'], title: 'Meet Captain Snegiryov and Ilyusha', ref: 'IV.6',
+  { id: 'meet-sn', now: true, who: ['sn'], skip: ['b10'], title: 'Meet Captain Snegiryov and Ilyusha', ref: 'IV.6',
     line: 'Snegiryov was once an officer. Now he is poor, drinks, does odd jobs for Fyodor, and makes jokes about himself before other people can. His son Ilyusha is nine, small, proud and quick to fight, and loves his father more than anyone.',
     text: 'They live in one room of a sinking cottage with the captain’s wife, who is ill in mind and body, and two grown-up daughters, one of them unable to walk. The captain is forty-five. He had to leave the army in disgrace.',
     whose: 'What they want', why: 'To feed the family, and to be treated with respect. It is not possible to have both.',
