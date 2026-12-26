@@ -43,12 +43,13 @@
   /* What is heard, and when. Times are seconds into the scene and follow the acting in the cues. */
   const AMB = { b1: 'crickets', b3: 'crickets', b10: 'rain', b12: 'fire', d1c: 'room', d1e: 'birds', d1j: 'crickets', d2a: 'birds', d2c: 'birds', d2f: 'room', d2h: 'birds', d2k: 'crickets', d3a: 'birds', d3c: 'room', d3f: 'crickets', d3h: 'crickets', d3i: 'crickets', d3l: 'troika', d3m: 'crickets', m3: 'room', m5: 'train', m8: 'wind', g1: 'room', g5: 'room', n1: 'wind', n5: 'drip', n6: 'wind', n7: 'room', n8: 'wind', n9: 'room', n10: 'wind', e1: 'room', e4: 'wind', f1: 'room', f2: 'birds', f3: 'press', f5: 'wind', x1: 'birds', x4: 'fire', x5: 'fire', d2j: 'drip' };
   const HIT = {
-    b4: [[0.2, 'bell', 0.6]], b6: [[0.85, 'slap'], [1.45, 'slap']], b10: [[2.55, 'thunder']], d1a: [[0.2, 'bell', 0.6]], d1d: [[2.3, 'thud'], [3, 'thud'], [4.7, 'thud']], d1h: [[2, 'thud'], [2.9, 'thud', 0.6], [3.8, 'thud', 0.6]],
+    b4: [[0.2, 'bell', 0.6]], b6: [[0.88, 'slap'], [1.48, 'slap'], [4.93, 'slap', 0.8], [8.45, 'slam', 0.5]], b10: [[2.62, 'thunder']], d1a: [[0.2, 'bell', 0.6]], d1d: [[2.7, 'thud'], [3.3, 'thud'], [4.6, 'thud']], d1h: [[2.1, 'thud'], [2.9, 'thud', 0.6], [3.75, 'thud', 0.6]],
     d2c: [[1.0, 'knock', 0.6], [1.75, 'knock', 0.6], [2.55, 'knock', 0.6]], d2l: [[5.6, 'bell'], [9, 'bell', 0.7]], d3b: [[1.5, 'creak'], [2.4, 'thud']], d3c: [[0.3, 'bell', 0.6]], d3h: [[0.4, 'creak', 0.7]], d3i: [[2.2, 'thud']],
-    m1: [[3.4, 'rustle']], m2: [[0.5, 'knock', 0.6], [1, 'knock', 0.6], [1.5, 'knock', 0.6], [2, 'knock', 0.6], [2.5, 'knock', 0.6], [3, 'knock', 0.6]], m3: [[2.6, 'creak'], [3.6, 'knock'], [3.85, 'knock'], [4.1, 'knock']],
-    g2: [[0.4, 'bell'], [3.4, 'bell', 0.7]], g4: [[2.3, 'slap']], n4: [[3.5, 'slam']], n6: [[2.0, 'rustle'], [2.3, 'rustle']], n7: [[2.6, 'rustle']], n8: [[2.5, 'thud']], n9: [[1.2, 'creak', 0.7], [4.4, 'bell', 0.8]], n10: [[3, 'glass'], [4.4, 'knock'], [4.65, 'knock'], [4.9, 'knock']],
+    m1: [[3.4, 'rustle']], m2: [[0.5, 'knock', 0.6], [1, 'knock', 0.6], [1.5, 'knock', 0.6], [2, 'knock', 0.6], [2.5, 'knock', 0.6], [3, 'knock', 0.6]], m3: [[1.5, 'creak', 0.8], [2.3, 'thud', 0.25], [3, 'thud', 0.25], [3.8, 'thud', 0.25]],
+    g2: [[0.4, 'bell'], [3.4, 'bell', 0.7]], g4: [[2.3, 'slap']], n4: [[3.33, 'slam']], n6: [[2.0, 'rustle'], [2.3, 'rustle']], n7: [[2.6, 'rustle']], n8: [[3.5, 'thud', 0.8]], n9: [[1.2, 'creak', 0.7], [4.4, 'bell', 0.8]], n10: [[3, 'glass'], [4.5, 'knock'], [4.86, 'knock'], [5.22, 'knock']],
     t1: [[0.3, 'knock'], [0.6, 'knock']], t3: [[2.4, 'rustle']], t4: [[1.2, 'rustle']], t6: [[0.4, 'bell', 0.7]], e1: [[0.5, 'bell', 0.7]], e4: [[0.6, 'bell', 0.5]], f1: [[2.2, 'bell', 0.6]], f5: [[0.8, 'bell', 0.7]], x2: [[1.3, 'shot'], [4.4, 'rustle', 0.6]], x5: [[4.1, 'creak', 0.6]],
   };
+  for (const m of KT.MEET || []) HIT[m.id] = m.id === 'meet-now' ? [1.2, 2.3, 3.4, 4.5, 6.1, 7.4].map(t => [t, 'rustle', 0.7]) : [1.5, 2.9, 4.3].map(t => [t, 'thud', 0.35]); // ribbons drawn; things let down on their cords
 
   function desk(ctx) { // the mixing desk; also used by the test with an offline context
     const made = new Map(), out = ctx.createDynamicsCompressor(), bus = ctx.createGain(), wet = ctx.createGain(), room = ctx.createConvolver(), master = ctx.createGain();

@@ -110,6 +110,7 @@
     markelMother: () => womanRig(null, null, head({ female: 1, hat: 'lace', hair: 'bun', hairTone: 0.4, nose: 9, gaunt: 1, smile: -0.8, lid: 1 }), { tone: 0.3, w: 0.92 }),
     zosimaOfficer: () => { const r = uniform('zo', ZO, head({ hair: 'parted', hairTone: 0.4, beard: 'droop', beardTone: 0.3, nose: 10, smile: 1.2, eye: 1.2 }), { leg: 1.02, tone: 0.8 }); Object.assign(r.parts, held('pistol', { at: [2, -18], z: 4 })); r.parts.head.box = [-76, -96, 158, 244]; return r; },
     rival: () => { const r = gentleman(head({ hair: 'short', hairTone: 0.15, beard: 'whiskers', beardTone: 0.15, nose: 13, frown: 1, hat: 'top' }), { tone: 0.35, leg: 1.04 }); Object.assign(r.parts, held('pistol', { at: [2, -18], z: 4 })); return r; },
+    secondB: () => uniform(null, null, head({ hair: 'fringe', hairTone: 0.9, beard: 'whiskers', beardTone: 0.9, nose: 8, smile: 0.3 }), { tone: 0.3 }),
     second: () => uniform(null, null, head({ hair: 'short', hairTone: 0.5, hat: 'cap', beard: 'droop', nose: 12, fat: 6 }), { tone: 0.55 }),
     afanasy: () => { const r = peasant(head({ hair: 'short', hairTone: 0.7, nose: 8, eye: 1.4, browY: 67, after: bruise }), { tone: 0.75, len: 70 }); Object.assign(r.parts, held('coat', { at: [4, -10], z: 4, scale: 0.9 })); return r; },
     /* "a man of about fifty, almost stern in appearance" (VI.2) */

@@ -15,7 +15,7 @@
     const lights = KT.makeLights(THREE);
     const BASE = 18; // camera distance at which 1 unit is measured
     let quality = 1;
-    let W = 1, H = 1, view = { h: 9.7, half: 8, phone: false };
+    let W = 1, H = 1, view = { h: 9.7, half: 8, phone: false, drape: 1.55 };
 
     /* ---------- building ---------- */
     const lineFreq = z => 13.5 * BASE / (BASE - z);
@@ -26,7 +26,7 @@
       node.add(m);
       if (f.floor !== undefined) { m.rotation.x = -Math.PI / 2; m.position.set(p.x0 + p.w / 2, f.floor, z + p.h / 2); }
       else { const k = f.scale || 1; m.scale.setScalar(k); m.position.set((p.x0 + p.w / 2) * k + (f.shift || 0), (p.y0 + p.h / 2) * k, z); }
-      node.userData = { from: f.from, z, id: f.id, drift: f.drift, jog: f.jog, mesh: m, home: m.position.clone(), plate: p, k: f.scale || 1, hinge: f.hinge === undefined ? undefined : f.hinge * (f.scale || 1) + (f.shift || 0) };
+      node.userData = { from: f.from, z, id: f.id, drift: f.drift, jog: f.jog, near: f.near, mesh: m, home: m.position.clone(), plate: p, k: f.scale || 1, hinge: f.hinge === undefined ? undefined : f.hinge * (f.scale || 1) + (f.shift || 0) };
       return node;
     }
     const built = new Map(); // most recently used last
@@ -64,9 +64,10 @@
     };
     function moveFlats(cue, time, t) {
       for (const n of cur.nodes) {
-        const u = n.userData; if (!u.mesh || !(u.drift || u.jog || (cue.moves && cue.moves[u.id]))) continue;
+        const u = n.userData; if (!u.mesh || !(u.drift || u.jog || u.near || (cue.moves && cue.moves[u.id]))) continue;
         const m = cue.moves && cue.moves[u.id] ? track(cue.moves[u.id], time) : {}, go = still ? 0 : t;
         let x = m.x || 0, y = m.y || 0, r = m.r || 0;
+        if (u.near && view.phone) x -= Math.sign(u.home.x) * u.near; // closer to the middle on a narrow screen
         if (u.drift) x += ((go * u.drift.v) % u.drift.every + u.drift.every) % u.drift.every - u.drift.every;
         if (u.jog) { const p = go * u.jog.rate + (u.jog.phase || 0); y += Math.abs(Math.sin(p)) * u.jog.up; r += Math.sin(p * 2) * (u.jog.tip || 0); }
         const w = m.w ?? 1, hx = u.hinge ?? u.home.x;
@@ -136,7 +137,7 @@
     function stepStrings(t) {
       const top = view.top - 0.55;
       for (const s of STR) {
-        const y = top - s.i * 0.07, z = -0.45, a = actors.find(q => q.id === s.id && q.on), cut = s.end && order.indexOf(s.end) < order.indexOf(state.id);
+        const y = top - s.i * 0.07, z = -0.45, a = actors.find(q => q.id === s.id && q.on), cut = s.end && order.indexOf(s.end) < order.indexOf(KT.CUES[state.id].before || state.id); // an introduction stands before a scene
         s.amt += ((a ? 1 : 0) - s.amt) * 0.12;
         const pts = [], n = 40, sway = still ? 0 : Math.sin(t * 0.7 + s.i) * 0.02;
         const pegX = a ? anchor(a.puppet, 'head')[0] * 0.96 : s.peg; if (a) s.peg = pegX;
@@ -271,7 +272,7 @@
     function frameCamera(cue, time) {
       const c = cue.cam, k = still ? 1 : ease((time - c.over[0]) / (c.over[1] - c.over[0]));
       const z = lerp(c.from[2], c.to[2], k) * look.zoom, d = view.h / 2 / Math.tan(Math.PI / 12) / z;
-      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), still ? 1e9 : time).x : cue.phoneX || 0) : lerp(c.from[0], c.to[0], k), base = view.h > 9.8 ? -1.0 + view.h / 2 / z : lerp(c.from[1], c.to[1], k);
+      const cx = view.phone ? (cue.phonePan ? track(cue.phonePan.map(q => [q[0], { x: q[1] }]), still ? 1e9 : time).x : cue.phoneX || 0) : lerp(c.from[0], c.to[0], k), base = view.phone && view.h > 9.8 ? -1.0 + view.h / 2 / z : lerp(c.from[1], c.to[1], k) + (view.h - 9.7) / 2 / z; // extra height goes above, the floor stays where it is
       look.yaw += (look.tx + look.hx - look.yaw) * 0.08; look.pitch += (look.ty + look.hy - look.pitch) * 0.08; look.zoom += (look.tz - look.zoom) * 0.1;
       const T = [cx, base, -3.2], r = d + 3.2;
       camera.position.set(T[0] + Math.sin(look.yaw) * r, T[1] + Math.sin(look.pitch) * r, T[2] + Math.cos(look.yaw) * Math.cos(look.pitch) * r);
@@ -282,17 +283,27 @@
       view.half = half; view.top = base + view.h / 2 * zf;
       const e = view.h / 2;
       const wing = Math.min(e * view.aspect, HOUSE);
-      FRAME_FLATS.L.position.x = -wing + (view.phone ? 0.1 : 1.55); FRAME_FLATS.R.position.x = wing - (view.phone ? 0.1 : 1.55);
+      FRAME_FLATS.L.position.x = -wing + view.drape; FRAME_FLATS.R.position.x = wing - view.drape;
       for (const w of walls) { w.m.visible = e * view.aspect > HOUSE; w.m.position.x = w.d * (HOUSE + 15.6); }
       FRAME_FLATS.L.position.y = FRAME_FLATS.R.position.y = e - 11.2; FRAME_FLATS.valance.position.y = e - 1.12; FRAME_FLATS.apron.position.y = -e + 0.2;
     }
     function resize() {
       W = host.clientWidth || 1; H = host.clientHeight || 1;
-      view.aspect = W / H; view.phone = view.aspect < 1; view.h = Math.max(9.7, 9.1 / view.aspect);
+      view.aspect = W / H; view.phone = view.aspect < 1.15; // a narrow stage shows part of the set and follows the action
+      view.drape = view.phone ? 0.1 : Math.min(1.55, lerp(0.4, 1.55, (view.aspect - 1.15) / 0.45)); // on a squarish one the drapes draw back and the whole set stays in view
+      view.h = Math.max(9.7, (view.phone ? 9.1 : 2 * (7.1 + view.drape)) / view.aspect);
       renderer.setPixelRatio(Math.max(0.75, Math.min(devicePixelRatio || 1, view.phone ? 2 : 1.75) * quality)); renderer.setSize(W, H);
       camera.aspect = view.aspect; camera.updateProjectionMatrix();
     }
     new ResizeObserver(resize).observe(host); resize();
+
+    /* Where everybody's head is in the picture, for the name labels: crown and middle of the face in pixels, r half the height of the head.
+       A cue says quiet: [from, to] for someone who is on stage but cannot be seen, behind a door or below the flames. */
+    function heads() {
+      const up = cur && lower >= 1 && veil.k < 0.02, e = view.h / 2 * view.aspect, edge = view.phone ? 1 : (Math.min(e, HOUSE) - view.drape + 0.3) / e, high = 1 - 1.9 / view.h, T = state.time;
+      const at = (n, x, y) => { n.localToWorld(v.set(x, y, 0)).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H, v.x, v.y]; };
+      return actors.map(a => { const n = a.puppet.nodes.head || a.puppet.nodes.torso, [x, y, k] = at(n, 0.02, 0.96), [cx, cy, , top] = at(n, 0.02, 0.48), q = a.cue.quiet; return { who: a.cue.who, x, y, cx, cy, r: Math.hypot(x - cx, y - cy), on: !!(up && a.on && Math.abs(k) < edge && top < high && !(q && T >= q[0] && T < q[1])) }; });
+    }
 
     /* ---------- hands on ---------- */
     let drag = null; const el = renderer.domElement;
@@ -336,7 +347,7 @@
       if (slow > 0.7 && quality > 0.62) { quality *= 0.8; slow = 0; resize(); }
       tick(now);
     }
-    const stage = { show, replay, curtain: drawCurtain, get covered() { return veil.k > 0; }, get done() { return !!cur && !stage.busy && veil.k === 0 && state.time >= KT.CUES[state.id].length; }, state, look, view, tick, lights, get busy() { return !!old || setIn < 1 || lower < 1; }, get frames() { return frames; }, get memory() { return { ...renderer.info.memory, sets: built.size, puppets: Object.keys(puppets).length }; }, warm: id => { const c = KT.CUES[id]; if (!c) return; buildSet(c); c.cast.forEach(q => { const p = callPuppet(q); p.group.visible = p.shadow.visible = actors.some(a => a.puppet === p); }); } };
+    const stage = { show, replay, heads, curtain: drawCurtain, get covered() { return veil.k > 0; }, get done() { return !!cur && !stage.busy && veil.k === 0 && state.time >= KT.CUES[state.id].length; }, state, look, view, tick, lights, get busy() { return !!old || setIn < 1 || lower < 1; }, get frames() { return frames; }, get memory() { return { ...renderer.info.memory, sets: built.size, puppets: Object.keys(puppets).length }; }, warm: id => { const c = KT.CUES[id]; if (!c) return; buildSet(c); c.cast.forEach(q => { const p = callPuppet(q); p.group.visible = p.shadow.visible = actors.some(a => a.puppet === p); }); } };
     requestAnimationFrame(loop);
     onReady && onReady(stage);
     return stage;

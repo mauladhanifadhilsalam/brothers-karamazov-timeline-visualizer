@@ -68,6 +68,7 @@
     } else {
       f.push(put(-4.9, [-4.2, 0, 8, 3.6], p => sofa(p, -3.4, 0, 5.8, { tone: 0.34, h: 1.55 }), { from: 'down' }));
       f.push(put(-4.6, [3.6, 0, 5, 3], p => { for (const x of [4.6, 6.0, 7.4]) chair(p, x, 0.02, 1.1); }, { from: 'right' }));
+      f.push(put(-4.7, [-6.4, 0, 1.6, 3], p => chair(p, -5.55, 0.02, 1.1), { from: 'left' })); // "the only empty chair, near Father Païssy" (II.6)
     }
     f.push(beamTop(8.9, 0.45));
     return { flats: f, floor: FL.wood(23, night ? 0.35 : 0.62) };

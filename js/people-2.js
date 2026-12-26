@@ -63,6 +63,7 @@
     ilyusha: () => { const r = child('il', '#bdb5a7', kid({ hair: 'short', hairTone: 0.35, gaunt: 1, eye: 1.8, frown: 1, tone: 1 }), { tone: 0.55, leg: 0.7, len: 40, headScale: 1.24 }); r.parts.foreF = { ...r.parts.foreF, ...outgrown(0.55) }; r.parts.foreB = { ...r.parts.foreB, ...outgrown(0.42) }; return over(r, 'thF', patch(4, -84, 12)); },
     boyCap: () => child(null, null, kid({ hair: 'short', hat: 'cap', nose: 7, smile: 0.4 }), { tone: 0.62, extra: satchel, props: held('stone', { z: 4 }) }),
     boySmurov: () => child(null, null, kid({ hair: 'parted', hairTone: 0.85, nose: 4 }), { tone: 0.42, leg: 0.8, extra: satchel, props: heldB('stone', { z: -3.4 }) }),
+    boyCurly: () => child(null, null, kid({ hair: 'fringe', hairTone: 0.35, nose: 6, smile: 0.4 }), { tone: 0.55, leg: 0.92, extra: strap }),
     boyFat: () => child(null, null, kid({ hair: 'short', hairTone: 0.6, fat: 10, nose: 4, smile: 1 }), { tone: 0.8, leg: 0.68, extra: strap }),
     /* "a lean, middle-aged peasant, with a very long face, flaxen curls, and a long, thin, reddish beard" (VIII.2) */
     lyagavy: () => peasant(head({ hair: 'none', beard: 'long', beardTone: 0.75, nose: 13, gaunt: 1, lid: 5, chin: 5, after: p => { curls(p); mouth(p); } }), { tone: 0.75, len: 60 }),
