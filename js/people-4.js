@@ -41,6 +41,12 @@
     bag: prop([-46, -76, 92, 84], p => { p.line(open([[-14, -18], [-8, 2], [8, 2], [14, -18]]), 5, 0.9, 0); p.piece(blob([[-34, -18, 1], [-40, -66, 1], [40, -66, 1], [34, -18, 1], [0, -12]]), { tone: 0.5, dir: 20, puff: 14, edge: 2.4 }); p.piece(rect(-35, -24, 70, 8), { tone: 1, dir: 0, edge: 2 }); for (const x of [-20, 20]) p.piece(rect(x - 4, -64, 8, 44), { tone: 0.9, dir: 90, edge: 1.8 }); p.piece(oval(0, -23, 4), { tone: 1, edge: 1.6 }); }),
     bundle: prop([-40, -66, 80, 78], p => { p.piece(blob([[-26, -20], [-32, -44], [-10, -60], [20, -58], [32, -38], [22, -18], [0, -14]]), { tone: 0.95, dir: 40, puff: 14, edge: 2.4 }); for (const [x, y] of [[-14, -34], [2, -46], [16, -32], [0, -26]]) p.cut(oval(x, y, 3), { tone: 0 }); p.piece(blob([[-6, -16], [-22, 2, 1], [-8, -4], [0, 6, 1], [6, -4], [20, 4, 1], [6, -16]]), { tone: 1, dir: 70, edge: 2 }); }),
     tambourine: prop([-34, -34, 68, 68], p => { p.piece(oval(0, 0, 30), { tone: 0.6, dir: 0, edge: 2.4 }); p.piece(oval(0, 0, 24), { tone: 1, dir: 40, puff: 5, edge: 2 }); for (let i = 0; i < 8; i++) p.piece(oval(Math.cos(i * 0.785) * 27, Math.sin(i * 0.785) * 27, 4.6, 3.4), { tone: 1, edge: 1.6 }); }),
+    /* the waiter's tray: "ordered soup, jam and tea" (V.3) */
+    tray: prop([-52, -16, 104, 62], p => {
+      p.piece(poly([[-46, 2], [46, 2], [40, -8], [-40, -8]]), { tone: 0.8, dir: 0, puff: 3, edge: 2 }); p.piece(blob([[-34, 22, 1], [4, 22, 1], [-4, 4], [-26, 4]]), { tone: 1, dir: 0, puff: 7, edge: 2 }); p.piece(oval(-15, 22, 19, 4), { tone: 0.6, dir: 0, edge: 1.6 }); for (const x of [-22, -9]) p.line(open([[x, 28], [x + 3, 34], [x - 2, 40]]), 1.6, 0.9, 90);
+      p.piece(blob([[16, 4, 1], [15, 16], [25, 21], [35, 16], [34, 4, 1]]), { tone: 0.9, dir: 0, puff: 5, edge: 2 }); }),
+    /* "The children throw flowers before Him" (V.5) */
+    flowers: prop([-24, -46, 48, 58], p => { for (const [x, y] of [[-10, -30], [3, -36], [13, -27]]) { p.line(open([[0, 6], [x * 0.5, -14], [x, y]]), 2, 0.7, 90); for (let k = 0; k < 5; k++) p.piece(oval(x + Math.cos(k * 1.257) * 5, y + Math.sin(k * 1.257) * 5, 4.2), { tone: 1, dir: k * 60, puff: 2, edge: 1.4 }); p.cut(oval(x, y, 2), { tone: 0 }); } }),
     sheet: prop([-40, -58, 80, 66], p => { p.piece(poly([[-32, -52], [32, -48], [30, 4], [-33, 0]]), { tone: 1, dir: 2, edge: 2.4 }); p.line(open([[-18, -8], [16, -6]]), 4); for (const x of [-26, 3]) for (let i = 0; i < 6; i++) p.line(open([[x, -16 - i * 5.4], [x + 22, -14.6 - i * 5.4]]), 1.5); }),
   });
 
@@ -111,6 +117,15 @@
     captainPaper: () => { const r = CAST.snegiryovBare(); Object.assign(r.parts, held('paper', { at: [2, -24], z: 4, rot: 170 })); return r; },
     /* from IV.3 on he has a bandaged finger: his handkerchief first, then what Lise puts on it (IV.4). wrapF or wrapB: the hand towards us, or the other */
     alyoshaWrap: () => robeRig('al', '#199e70', 'alyosha', { torsoSpot: 0, w: 0.94, props: { wrapF: { ...bound, on: 'handF', at: [0, 0], z: 3.5 }, wrapB: { ...bound, on: 'handB', at: [0, 0], z: -3.7 }, ...held('notes', { at: [4, -28], z: 4, rot: 90, spot: '#f2c8d4' }) } }),
+    /* V.1: "Alyosha pulled the letter out laughing, and showed it her at a distance" */
+    alyoshaLetter: () => { const r = CAST.alyoshaWrap(); Object.assign(r.parts, held('letter', { at: [4, -26], z: 4, rot: 180, spot: '#f2c8d4' })); return r; },
+    /* V.3: a waiter, one of those who "were continually darting to and fro in the room" */
+    waiter: () => peasant(head({ hair: 'pomade', hairTone: 0.25, nose: 9, smile: 0.6, browW: 2.4 }), { tone: 0.95, len: 64, leg: 1.0, props: { ...held('tray', { at: [16, -16], z: 4.6, rot: -84 }), cloth: heldB('towel', { on: 'foreB', at: [2, -40], z: -3.2 }).held } }),
+    /* V.7: the same evening, not yet gone to bed */
+    ivanNight: () => CAST.ivan(),
+    /* "Then she takes a towel, wets it with the stuff, and rubs his whole back" (V.6) */
+    marfaTowel: () => { const r = CAST.marfa(); delete r.parts.held; Object.assign(r.parts, held('towel', { at: [4, -16], z: 4, scale: 0.8 })); r.parts.bottle = held('bottle', { at: [4, -22], z: 4, rot: -90, scale: 1.1 }).held; return r; },
+    sevBearer: () => gentleman(head({ hair: 'fringe', hairTone: 0.15, beard: 'full', beardTone: 0.1, nose: 13 }), { tone: 0.4, torso: { lapel: false, shirt: false, extra: ruff }, tails: { len: 56 } }),
     alyoshaRoll: () => robeRig('al', '#199e70', 'alyosha', { torsoSpot: 0, w: 0.94, props: held('bread', { at: [2, -20], z: 4, scale: 0.8 }) }),
     /* "wearing slippers and a little old overcoat", "loose greasy overcoat made of yellow cotton material", and a red handkerchief round his forehead (IV.2) */
     fyodorMorning: () => coatRig('fy', FY, 'fyodor', { belly: 24, armW: 19, headX: 10, leg: 0.88, tone: 0.9, head: { bandage: true }, torso: { lapel: false }, tails: { len: 104 }, props: { bandage: { ...CAST.fyodorGown().parts.bandage, spot: '#c23a3f' }, ...held('glass', { at: [6, -24], z: 4, scale: 1.3 }), accounts: heldB('paper', { at: [2, -26], z: -4.9, rot: 170 }).held } }),
@@ -155,6 +170,8 @@
     sevMother: () => womanRig(null, null, head({ female: 1, hat: 'kerchief', hatTone: 0.18, hair: 'none', nose: 9, eye: 1.6, browY: 67, gaunt: 1 }), { tone: 0.24, w: 0.95, buttons: false }),
     sevMan: () => gentleman(head({ hair: 'short', hairTone: 0.1, beard: 'goatee', beardTone: 0.08, nose: 14 }), { tone: 0.6, torso: { lapel: false, shirt: false, extra: ruff }, tails: { len: 60 } }),
     sevOld: () => { const r = peasant(head({ hair: 'fringe', hairTone: 0.95, beard: 'long', beardTone: 0.98, old: 1, nose: 12, lid: 5 }), { tone: 0.7 }); Object.assign(r.parts, held('stick', { at: [2, -16], z: 3 })); return r; },
+    sevChild: () => womanRig(null, null, kid({ hair: 'long', hairTone: 0.08, smile: 1.2, female: 1 }), { tone: 0.85, w: 0.72, leg: 0.56, headScale: 1.12, buttons: false, flounce: false, props: held('flowers', { at: [2, -20], z: 4, rot: 180 }) }),
+    sevChildB: () => child(null, null, kid({ hair: 'curls', hairTone: 0.1, smile: 1.2 }), { tone: 0.7, leg: 0.62, len: 40, props: held('flowers', { at: [2, -20], z: 4, rot: 180 }) }),
     sevGuard: () => { const r = gentleman(head({ hair: 'none', beard: 'goatee', beardTone: 0.1, nose: 13, frown: 1, after: morion }), { tone: 0.3, torso: { lapel: false, shirt: false, extra: q => { ruff(q); for (const x of [-20, 0, 20]) q.line(open([[x, 100], [x * 1.1, 0]]), 3, 1, 90); } }, tails: { len: 50 } }); Object.assign(r.parts, held('halberd', { at: [0, -8], z: 4, rot: 0 })); return r; },
     inquisitorDay: () => { const r = CAST.inquisitor(); delete r.parts.held; return r; },
     /* the wicked woman wears Grushenka's shawl, "for I am that wicked woman myself" (VII.3) */

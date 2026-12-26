@@ -65,8 +65,15 @@
       turn = p.turn ?? (X < x0 ? -1 : X > x0 ? 1 : turn);
       for (let i = 1; i <= n; i++) { dz = z0 + (z1 - z0) * i / n; dh = h0 + (h1 - h0) * i / n; put(t0 + (T - t0) * i / n, x0 + (X - x0) * i / n, i < n ? P(i % 2 ? a : b, keep, { y: i % 2 ? 4 : 0 }) : p, 1); }
     }
+    /* the bandaged finger is on his left hand: the far one when he faces right, the near one when he faces left */
+    if (BITTEN.includes(who)) {
+      const near = [], far = [0]; let last = 1;
+      play.forEach(([T, p], i) => { if (p.turn === last) return; const at = i ? +((play[i - 1][0] + T) / 2).toFixed(2) : 0; (last > 0 ? near : far).push(at); (last > 0 ? far : near).push(at); last = p.turn; });
+      o = { ...o, when: { held: [99], wrapF: near.length ? near : [99], wrapB: far, ...o.when } };
+    }
     return { who, x: 0, z, ...o, size, play };
   }
+  const BITTEN = ['alyoshaWrap', 'alyoshaLetter'];
   /* for M: two poses in turn at one place, a step apart */
   const beat = (t0, t1, step, X, a, b) => { const o = []; for (let t = t0, i = 0; t <= t1 + 0.001; t += step, i++) o.push([+t.toFixed(3), X, ...(i % 2 ? b : a)]); return o; };
   /* the same keys, moving evenly into the depth of the stage from z0 to z1 */
