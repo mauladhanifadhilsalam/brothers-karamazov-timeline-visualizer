@@ -132,9 +132,9 @@
     return { flats: f, floor: FL.wood(75, 0.4) };
   }
 
-  /* I.4: "in a remote corner a cast-iron tombstone, cheap but decently kept"; a corner of Fyodor's room; the gate of the hermitage */
+  /* I.4: "in a remote corner a cast-iron tombstone, cheap but decently kept"; I.5: the gate of the hermitage */
   function novice() {
-    const f = [skyFlat('day', { seed: 77 })], r = seeded(21);
+    const f = [skyFlat('day', { seed: 77 })], r = seeded(21), hillock = p => p.piece(blob([[-3.4, 0, 1], [-2.6, 0.9], [0.2, 1.3], [3.0, 0.8], [4.0, 0, 1]]), { tone: 0.5, dir: 0, puff: 0.3, edge: 0.06 });
     f.push(put(-9.8, [2, 0, 13, 14], p => { p.piece(rect(4.6, 2, 6.8, 4.6), { tone: 0.95, dir: 90, edge: 0.06 }); dome(p, 7.9, 6.4, 2.6, 3.6, 0.75); dome(p, 5.4, 6.0, 1.3, 2.2, 0.75); dome(p, 10.3, 6.0, 1.3, 2.2, 0.75); }, { from: 'right' }));
     f.push(put(-9.4, [-13, 0, 11, 12], p => { tree(p, -10.4, 9.6, { lean: 0.4, birch: true, leaves: 3, r }); tree(p, -4.4, 8.8, { lean: -0.3, birch: true, leaves: 3, r }); }, { from: 'left' }));
     const cross = (p, x, y, s, t, a = 0) => { const c = Math.cos(a), n = Math.sin(a), q = (u, v) => [x + (u * c - v * n) * s, y + (u * n + v * c) * s], R = (u, v, w, h) => p.piece(poly([q(u, v), q(u + w, v), q(u + w, v + h), q(u, v + h)]), { tone: t, dir: w > h ? 0 : 90, puff: 0.05, edge: 0.05 }); R(-0.09, 0, 0.18, 2.4); R(-0.62, 1.5, 1.24, 0.17); R(-0.34, 1.95, 0.68, 0.14); };
@@ -142,10 +142,7 @@
     f.push(put(-5.3, [-7.9, 0, 3.6, 4.6], p => { // Grigory had put it up at his own expense
       p.piece(blob([[-7.7, 0, 1], [-7.2, 0.4], [-6.1, 0.5], [-5.0, 0.4], [-4.5, 0, 1]]), { tone: 0.4, dir: 0, puff: 0.14, edge: 0.06 }); p.piece(rect(-7.1, 0.36, 2.0, 0.36), { tone: 0.35, dir: 0, puff: 0.08, edge: 0.06 }); p.piece(blob([[-6.95, 0.7, 1], [-6.95, 2.3], [-6.6, 2.85], [-6.1, 3.0], [-5.6, 2.85], [-5.25, 2.3], [-5.25, 0.7, 1]]), { tone: 0.3, dir: 90, puff: 0.12, edge: 0.07 }); p.piece(blob([[-6.75, 0.86, 1], [-6.75, 2.2], [-6.1, 2.72], [-5.45, 2.2], [-5.45, 0.86, 1]]), { tone: 1, dir: 0, edge: 0.05 }); text(p, 'Sofia', -6.1, 2.04, 0.42, { face: 'bold' }); for (let i = 0; i < 4; i++) p.line(open([[-6.56 + (i % 2) * 0.08, 1.72 - i * 0.2], [-5.66 - (i % 2) * 0.06, 1.72 - i * 0.2]]), 0.055); cross(p, -6.1, 2.95, 0.58, 0.5);
     }, { from: 'down' }));
-    f.push(put(-6.7, [-3.2, 0, 6.2, 12.4], p => { paper(p, -2.6, 0, 5.0, 11.4, { tone: 0.4, motif: 'flower', step: 1.25, dado: 1.5 }); picture(p, -1.9, 4.2, 1.7, 2.3, 2); for (const x of [-2.9, 2.2]) p.piece(rect(x, 0, 0.5, 11.4), { tone: 1, dir: 90, puff: 0.14, edge: 0.07 }); p.piece(rect(-2.9, 11.0, 5.6, 0.5), { tone: 0.9, dir: 0, puff: 0.12, edge: 0.07 }); }, { from: 'up' })); // a room cut out of its house
-    f.push(put(-5.6, [-2.8, 0, 3, 4.2], p => { table(p, -1.7, 0, 1.5, 1.7, { tone: 0.9 }); bottle(p, -1.95, 1.78, 1.2, 0.4); cup(p, -1.35, 1.78); }, { from: 'down' }));
-    const hook = (p, x, y, m) => { const q = open([[x, y + 5], [x, y], [x + 0.08 * m, y - 0.5], [x + 0.5 * m, y - 0.72], [x + 0.86 * m, y - 0.44], [x + 0.84 * m, y - 0.02]]); p.line(q, 0.26, 0); p.line(q, 0.14, 1); };
-    f.push(put(-5.9, [-2.6, 4.4, 5.4, 9], p => { for (const [x, y, m] of [[-1.6, 6.2, 1], [0.1, 6.9, 1], [1.9, 6.2, -1]]) hook(p, x, y, m); imp(p, -0.75, 6.4, 0.9, 1); imp(p, 1.05, 6.5, 0.9, -1); }, { id: 'hooks', self: 0.25, jog: { rate: 1.6, up: 0.04, tip: 0.01 } })); // only in his talk
+    f.push(put(-8.6, [-3.4, 0, 7.4, 9.6], p => { hillock(p); tree(p, 0.4, 8.4, { lean: 0.2, birch: true, leaves: 3, r }); fence(p, -3.2, 3.2, 1.3, { tone: 0.35, r: seeded(9) }); }, { from: 'down' })); // the road from the churchyard to the monastery
     f.push(put(-6.2, [2.6, 0, 11.6, 7], p => { p.piece(rect(3.0, 0, 11, 4.2), { tone: 0.95, dir: 0, edge: 0.07 }); p.piece(rect(3.0, 4.1, 11, 0.34), { tone: 0.6, dir: 0, edge: 0.06 }); p.piece(blob([[4.5, 0, 1], [4.5, 4.4], [6.9, 6.2], [9.3, 4.4], [9.3, 0, 1]]), { tone: 0.9, dir: 0, puff: 0.2, edge: 0.08 }); p.piece(blob([[5.3, 0, 1], [5.3, 3.5], [6.9, 4.75], [8.5, 3.5], [8.5, 0, 1]]), { tone: 0.07, edge: 0.07 }); icon(p, 6.5, 4.85, 0.8, 0.95); }, { from: 'right' }));
     return { flats: f, floor: FL.grass(19) };
   }

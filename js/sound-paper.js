@@ -38,38 +38,41 @@
     blow: ['card', [9.261, 0.27, 0.035], [9.632, 0.37, 0.057], [10.102, 0.35, 0.107], [10.551, 0.37, 0.095], [11.021, 0.23, 0.039], [11.348, 0.38, 0.114], [11.823, 0.59, 0.215]],
     fall: ['card', [12.517, 0.7, 0.259], [13.314, 0.43, 0.14], [13.841, 0.27, 0.042], [14.212, 0.69, 0.348], [15.002, 0.61, 0.044]],
     shot: ['sharp', [0.25, 0.84, 0.01], [1.193, 0.8, 0.018]],
-    pop: ['sharp', [2.097, 0.23, 0.007], [2.429, 0.25, 0.007]],
-    blade: ['sharp', [2.783, 0.89, 0.302]],
-    lash: ['sharp', [3.77, 0.3, 0.025], [4.173, 0.33, 0.03], [4.605, 0.34, 0.029], [5.041, 0.34, 0.029]],
-    rod: ['sharp', [5.476, 0.31, 0.121], [5.885, 0.36, 0.027], [6.346, 0.34, 0.134], [6.787, 0.35, 0.029], [7.239, 0.36, 0.093]],
-    glass: ['sharp', [7.698, 0.77, 0.012], [8.571, 0.93, 0.012], [9.604, 1.01, 0.006]],
-    crash: ['sharp', [10.717, 0.65, 0.012]],
-    slam: ['sharp', [11.465, 0.43, 0.004]],
-    iron: ['sharp', [11.999, 1.11, 0.434], [13.209, 1.09, 0.029]],
-    clank: ['sharp', [14.394, 0.32, 0.076], [14.819, 0.28, 0.071]],
-    nail: ['sharp', [15.201, 0.22, 0.009], [15.519, 0.2, 0.01], [15.823, 0.2, 0.008], [16.119, 0.19, 0.007]],
-    sword: ['sharp', [16.413, 0.53, 0.12], [17.048, 0.81, 0.12]],
-    tear: ['sharp', [17.962, 0.62, 0.12], [18.679, 0.68, 0.12], [19.46, 0.64, 0.12]],
-    crumple: ['sharp', [20.196, 0.96, 0.12], [21.257, 1.25, 0.12]],
+    pop: ['sharp', [2.097, 0.23, 0.009], [2.431, 0.24, 0.01]],
+    blade: ['sharp', [2.773, 0.89, 0.302]],
+    lash: ['sharp', [3.76, 0.33, 0.096], [4.189, 0.32, 0.095], [4.613, 0.34, 0.111], [5.056, 0.28, 0.053], [5.436, 0.26, 0.068], [5.791, 0.33, 0.116]],
+    rod: ['sharp', [6.225, 0.16, 0.054], [6.488, 0.15, 0.065], [6.74, 0.16, 0.057], [7, 0.27, 0.087], [7.371, 0.32, 0.109]],
+    glass: ['sharp', [7.786, 0.96, 0.012], [8.851, 0.97, 0.013], [9.919, 1.11, 0.013]],
+    crash: ['sharp', [11.125, 0.73, 0.012]],
+    slam: ['sharp', [11.958, 0.43, 0.004]],
+    iron: ['sharp', [12.492, 1.11, 0.434], [13.701, 1.09, 0.029]],
+    clank: ['sharp', [14.887, 0.37, 0.012], [15.359, 0.33, 0.003]],
+    anvil: ['sharp', [15.784, 0.39, 0.006], [16.272, 0.41, 0.006], [16.78, 0.29, 0.006], [17.173, 0.38, 0.006]],
+    nail: ['sharp', [17.651, 0.21, 0.006], [17.965, 0.2, 0.006], [18.262, 0.19, 0.006], [18.555, 0.19, 0.006]],
+    sword: ['sharp', [18.849, 0.54, 0.12], [19.494, 0.81, 0.12]],
+    tear: ['sharp', [20.404, 0.62, 0.12], [21.12, 0.68, 0.12], [21.902, 0.64, 0.12]],
+    crumple: ['sharp', [22.638, 0.96, 0.12], [23.699, 1.25, 0.12]],
     knock: ['props', [0.25, 0.27, 0.023], [0.615, 0.31, 0.027], [1.023, 0.67, 0.018], [1.791, 0.28, 0.01], [2.166, 0.29, 0.013], [2.56, 0.63, 0.011]],
     ring: ['props', [3.288, 3.35, 0.02], [6.743, 3.44, 0.02]],
     bell: ['props', [10.282, 8.24, 0.26]],
+    chime: ['props', [18.621, 0.77, 0.004], [19.496, 0.77, 0.012], [20.367, 0.78, 0.014]],
+    splash: ['props', [21.242, 0.98, 0.197], [22.322, 0.9, 0.092], [23.322, 1.08, 0.189]],
     thunder: ['thunder', [0.15, 8.38, 0], [8.633, 8.07, 0]],
   };
   const LONG = { candle: 1, hearth: 1, blaze: 1, rain: 1 }, KEEP = ['step', 'paper', 'card', 'sheet']; // one long recording each, for the background; and the files that every scene needs
 
   /* ---------- reading the files ---------- */
-  const RATE = 32000; // enough for what is in them, and a third less to hold than 48000
+  const RATE = { sharp: 44100 }; // samples a second. 32000 is enough for paper and fire, and a third less to hold than 48000; a whip, glass and steel need all their highs
   function zero(b) { // a file of takes starts with a click. All seconds are counted from it, because every decoder puts its own bit of silence in front
     const x = b.getChannelData(0), n = Math.min(x.length, Math.round(0.25 * b.sampleRate)); let top = 0, i = 0; for (let j = 0; j < n; j++) top = Math.max(top, Math.abs(x[j])); while (i < n && Math.abs(x[i]) < top / 2) i++; return i / b.sampleRate;
   }
   function library(ctx, ready = () => {}) { // the files, read one at a time in the order they are asked for. One that cannot be read is left out: its noises are simply not heard
     const have = new Map(), tries = new Map(); let queue = [], busy = false, done = null;
-    const decode = data => new Promise((yes, no) => { let c = ctx; try { c = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, RATE); } catch { /* an old browser: at the rate of the loudspeaker then */ } c.decodeAudioData(data, yes, no)?.catch(no); });
+    const decode = (n, data) => new Promise((yes, no) => { let c = ctx; try { c = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, RATE[n] || 32000); } catch { /* an old browser: at the rate of the loudspeaker then */ } c.decodeAudioData(data, yes, no)?.catch(no); });
     const due = n => { const [k, at] = tries.get(n) || [0, 0]; return !have.has(n) && k < 4 && (!k || performance.now() - at > k * 8000); };
     async function read() {
       for (let n; (n = queue.find(due));) {
-        try { const r = await fetch(`snd/${n}.mp3`, { signal: AbortSignal.timeout?.(90000) }); if (!r.ok) throw 0; const b = await decode(await r.arrayBuffer()); have.set(n, { b, zero: LONG[n] ? 0 : zero(b) }); tries.delete(n); } catch { tries.set(n, [(tries.get(n)?.[0] || 0) + 1, performance.now()]); }
+        try { const r = await fetch(`snd/${n}.mp3`, { signal: AbortSignal.timeout?.(90000) }); if (!r.ok) throw 0; const b = await decode(n, await r.arrayBuffer()); have.set(n, { b, zero: LONG[n] ? 0 : zero(b) }); tries.delete(n); } catch { tries.set(n, [(tries.get(n)?.[0] || 0) + 1, performance.now()]); }
         if (have.has(n)) ready(n);
       }
     }

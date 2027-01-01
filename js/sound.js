@@ -8,14 +8,14 @@
   const LEVEL = {
     step: 1, run: 0.96, sweep: 0.93, arm: 0.74, walk: 0.7, brush: 0.7, stir: 0.8, // people
     rustle: 0.98, page: 0.98, slide: 1, tap: 1.05, open: 1.1, shut: 1.2, haul: 1.2, unfold: 1.15, curtain: 1.15, crumple: 1.15, fall: 1.15, blow: 1.2, knock: 1.2, // paper, card and scenery
-    shot: 2.2, blade: 2, slam: 1.35, lash: 1.35, glass: 1.45, crash: 1.35, iron: 1.45, pop: 1.05, tear: 1.2, rod: 1.2, nail: 1.2, clank: 1.2, sword: 1, ring: 0.8, bell: 0.84, thunder: 1.1, // the sharp ones, and the weather
+    shot: 2.2, blade: 2, slam: 1.35, lash: 2, glass: 1.45, crash: 1.35, iron: 1.45, pop: 1.05, tear: 1.2, rod: 1.35, nail: 1.2, clank: 1.2, anvil: 1.2, sword: 1, splash: 0.9, chime: 0.7, ring: 0.8, bell: 0.84, thunder: 1.1, // the sharp ones, water, and the weather
   };
   /* the background. The wind is one sound at four distances: driving snow, a winter night, a summer day, and outside the wall. The others: [file, level, cut off above so many hertz] */
   const WIND = { storm: [0.105], wind: [0.056], breeze: [0.049], indoors: [0.037, 420] };
   const BEDS = { candle: ['candle', 0.096], embers: ['hearth', 0.104, 1800], stove: ['hearth', 0.117], blaze: ['blaze', 0.115], rain: ['rain', 0.122] };
-  const SHARP = new Set(['shot', 'blade', 'slam', 'lash', 'glass', 'crash', 'iron', 'pop', 'tear', 'rod', 'nail', 'clank', 'sword', 'ring', 'bell', 'thunder']); // these keep all their highs; the paper loses a little of them, so that much of it does not become harsh
+  const SHARP = new Set(['shot', 'blade', 'slam', 'lash', 'glass', 'crash', 'iron', 'pop', 'tear', 'rod', 'nail', 'clank', 'anvil', 'sword', 'splash', 'chime', 'ring', 'bell', 'thunder']); // these keep all their highs; the paper loses a little of them, so that much of it does not become harsh
   const COME = 1.3, GO = 0.9; // it comes and goes slowly (time constants in seconds)
-  const LOOSE = { shot: 0.03, blade: 0, bell: 0, ring: 0, step: 0.24, sweep: 0.24, arm: 0.24, run: 0.18, stir: 0.2, brush: 0.2 }; // how far, in octaves, a noise may be played faster or slower than it was recorded; the others 0.12
+  const LOOSE = { shot: 0.03, blade: 0, bell: 0, ring: 0, chime: 0, step: 0.24, sweep: 0.24, arm: 0.24, run: 0.18, stir: 0.2, brush: 0.2 }; // how far, in octaves, a noise may be played faster or slower than it was recorded; the others 0.12
 
   function desk(ctx, ready) { // also used by the tests, with an offline context: await its load() first
     const node = v => { const g = ctx.createGain(); g.gain.value = v; return g; }, join = way => way.reduce((a, b) => (a.connect(b), b)), files = P.library(ctx, ready);

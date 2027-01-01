@@ -1,10 +1,10 @@
 # Where the sounds come from
 
-Every recording in this folder is in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The licence was read on the page of each recording on Freesound in December 2026. What was used is the MP3 version that Freesound offers there for listening. CC0 asks for nothing in return, but the people who made the recordings are named here with thanks.
+Every recording in this folder is in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The licence was read on the page of each recording on Freesound in December 2026 and January 2027. What was used is the MP3 version that Freesound offers there for listening. CC0 asks for nothing in return, but the people who made the recordings are named here with thanks.
 
 The wind is not among them: it is drawn in code, in `js/sound-paper.js`.
 
-What was done to the recordings: the parts named below were cut out and mixed to mono, clicks were softened, the highest notes taken down, the noise of the room between the takes removed and the ends faded; large sheets and doors were made up to a third slower, so that they sound bigger, and so were the pistol, the pestle and the hand bell. The takes were set to equal loudness and stored one after another as MP3. Every file of takes starts with a short click that is never heard: the page counts the seconds from it. Which part of a file belongs to which noise is written in `js/sound-paper.js`.
+What was done to the recordings: the parts named below were cut out and mixed to mono, the noise of the room between the takes was removed and the ends faded. In paper, fire and rain, and in the pistol and the guillotine, clicks were softened and the highest notes taken down; the other sharp noises keep theirs. Large sheets and doors were made up to a third slower, so that they sound bigger, and so were the pistol, the pestle and the hand bell; the clock was made faster, because it is a small one. The takes were set to equal loudness and stored one after another as MP3. Every file of takes starts with a short click that is never heard: the page counts the seconds from it. Which part of a file belongs to which noise is written in `js/sound-paper.js`.
 
 ## `step.mp3`: people of paper
 
@@ -105,14 +105,17 @@ The seventh noise in this file, `stir`, the shuffle of a crowd, is mixed from so
 | `blade`: the guillotine: the blade comes down | [Metal Scrape Slide on Metal](https://freesound.org/people/steprock/sounds/860672/) | steprock | CC0 1.0 | 7.55 to 8.3 |
 | and the chop: a model guillotine, with a heavy door under it | [Guillotine Rec 6.wav](https://freesound.org/people/jameswrowles/sounds/207397/) | jameswrowles | CC0 1.0 | 0.44 to 1.12 |
 |  | [Door slamming hard](https://freesound.org/people/NachtmahrTV/sounds/571797/) | NachtmahrTV | CC0 1.0 | 1.02 to 1.5 |
-| `lash`: a whip | [FX SaSc Whip Lash Hit Karbatsche.wav](https://freesound.org/people/Profispiesser/sounds/583067/) | Profispiesser | CC0 1.0 | 8.34 to 8.78, 10.76 to 11.2, 13.2 to 13.64, 15.68 to 16.12 |
-| `rod`: strokes behind a door | [Fishing Rod Swish Swoosh.wav](https://freesound.org/people/Mrthenoronha/sounds/371313/) | Mrthenoronha | CC0 1.0 | 5.26 to 5.68, 4.03 to 4.45 |
-|  | [FX SaSc Whip Lash Hit Karbatsche.wav](https://freesound.org/people/Profispiesser/sounds/583067/) | Profispiesser | CC0 1.0 | 10.76 to 11.18, 15.68 to 16.1 |
+| `lash`: a whip. Three recordings lie over one another in each stroke: a bullwhip, with the swish before it | [Whip breaking sound barrier (recording)](https://freesound.org/people/modusmogulus/sounds/817032/) | modusmogulus | CC0 1.0 | 32.84 to 33.36, 4.78 to 5.3, 63.97 to 64.49, 6.35 to 6.87, 73.63 to 74.15, 61.56 to 62.08 |
+| the first instant of the crack of another whip | [Whip Cracks.WAV](https://freesound.org/people/G.Lamont/sounds/118068/) | G.Lamont | CC0 1.0 | a tenth of a second from 13.62, 1.57, 11.49, 3.55 and 7.49 |
+| and a switch | [whip.mp3](https://freesound.org/people/animationIsaac/sounds/149897/) | animationIsaac | CC0 1.0 | 4.59 to 5.15, 1.58 to 2.14 |
+| `rod`: strokes behind a door, without their highest notes | [whip.mp3](https://freesound.org/people/animationIsaac/sounds/149897/) | animationIsaac | CC0 1.0 | 1.58 to 2.14, 4.59 to 5.15 |
+|  | [Whip breaking sound barrier (recording)](https://freesound.org/people/modusmogulus/sounds/817032/) | modusmogulus | CC0 1.0 | 32.84 to 33.36, 63.97 to 64.49 |
 | `glass`: a glass is smashed | [Glass breaks 3 variations Léo 06.mp3](https://freesound.org/people/TRP/sounds/574882/) | TRP | CC0 1.0 | 0.12 to 1.34, 2.96 to 4.18, 7.04 to 8.26 |
 | `crash`: a vase | [BreakingVase01.wav](https://freesound.org/people/kingsrow/sounds/194685/) | kingsrow | CC0 1.0 | 0.42 to 1.44 |
 | `slam`: a door | [Door slamming hard](https://freesound.org/people/NachtmahrTV/sounds/571797/) | NachtmahrTV | CC0 1.0 | 1 to 1.74 |
 | `iron`: a prison door | [locking cell's door1 .wav](https://freesound.org/people/bruno.auzet/sounds/661641/) | bruno.auzet | CC0 1.0 | 8.18 to 9.63, 1.3 to 2.43 |
 | `clank`: a brass pestle | [Knife scrape and hit](https://freesound.org/people/draftcraft/sounds/434338/) | draftcraft | CC0 1.0 | 9.6 to 10.11, 16.72 to 17.23 |
+| `anvil`: a smith at work | [Hammer hitting an anvil](https://freesound.org/people/draftcraft/sounds/434339/) | draftcraft | CC0 1.0 | 7.58 to 8.59, 8.95 to 9.96, 18.69 to 19.64, 15.44 to 16.45 |
 | `nail`: a hammer | [Hitting nails with Hammer.wav](https://freesound.org/people/aidansamuel/sounds/540139/) | aidansamuel | CC0 1.0 | 0.28 to 0.59, 0.98 to 1.29, 1.59 to 1.9, 2.15 to 2.46 |
 | `sword`: a sword is drawn | [Quick Sword Draw.mp3](https://freesound.org/people/FunWithSound/sounds/417035/) | FunWithSound | CC0 1.0 | 0.05 to 0.62 |
 |  | [Sword or knife draw](https://freesound.org/people/2create/sounds/668607/) | 2create | CC0 1.0 | 0.05 to 0.95 |
@@ -121,13 +124,15 @@ The seventh noise in this file, `stir`, the shuffle of a crowd, is mixed from so
 | `crumple`: banknotes are crumpled | [Paper handling](https://freesound.org/people/xkeril/sounds/856496/) | xkeril | CC0 1.0 | 0 to 1.2 |
 |  | [Handling Paper](https://freesound.org/people/IENBA/sounds/850700/) | IENBA | CC0 1.0 | 15.95 to 17.2 |
 
-## `props.mp3`: knocks and bells
+## `props.mp3`: knocks, bells and water
 
 | Noise | Recording | Recorded by | Licence | Part used, in seconds |
 | --- | --- | --- | --- | --- |
 | `knock`: a knock at a door or a window | [soft knocks on door](https://freesound.org/people/DrFahrts/sounds/635282/) | DrFahrts | CC0 1.0 | 1.325 to 1.59, 1.585 to 1.9, 1.895 to 2.6, 4.395 to 4.67, 4.665 to 4.96, 4.955 to 5.6 |
 | `ring`: a hand bell | [Campanilla](https://freesound.org/people/_rociiofg_/sounds/626816/) | _rociiofg_ | CC0 1.0 | 0.88 to 3.6, 2.05 to 5 |
 | `bell`: a church bell | [bec low bell solo.wav](https://freesound.org/people/HMTSCCSound/sounds/554655/) | HMTSCCSound | CC0 1.0 | 0.25 to 9.2 |
+| `chime`: a small clock strikes | [Clock chime 5](https://freesound.org/people/dianegray26/sounds/724190/) | dianegray26 | CC0 1.0 | 3.67 to 4.84, 6.16 to 7.33, 9.39 to 10.56 |
+| `splash`: water | [Small Bucket of Water.m4a](https://freesound.org/people/jbregler/sounds/693570/) | jbregler | CC0 1.0 | 5.52 to 6.5, 6.85 to 7.75, 7.42 to 8.5 |
 
 ## `thunder.mp3`: thunder
 

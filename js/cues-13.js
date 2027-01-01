@@ -146,5 +146,4 @@
       ],
     },
   });
-  KT.PLATES = KT.ORDER.filter(e => KT.CUES[e.id]).map(e => e.id); // the last file of cues: every scene has its cue by now
 })();
