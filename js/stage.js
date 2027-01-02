@@ -175,7 +175,7 @@
     }
     const drawCurtain = (down, instant = still) => { veil.to = down ? 1 : 0; if (instant) veil.k = veil.to; };
 
-    /* ---------- strings: one per character, running the length of the novel. Someone hidden behind a wall (quiet) has none ---------- */
+    /* ---------- strings: one per character, running the length of the novel. Someone hidden behind a wall (quiet) or waiting under the stage has none ---------- */
     const strings = new THREE.Group(); scene.add(strings);
     const ribbon = (color, n, w) => {
       const g = new THREE.BufferGeometry(), pos = new Float32Array(n * 6), idx = [];
@@ -199,7 +199,7 @@
     function stepStrings(t) {
       const top = view.top - 0.55;
       for (const s of STR) {
-        const y = top - s.i * 0.07, z = -0.45, a = actors.find(q => q.id === s.id && q.on && !hushed(q.cue.quiet, state.time)), cut = s.end && order.indexOf(s.end) < order.indexOf(KT.CUES[state.id].before || state.id); // an introduction stands before a scene
+        const y = top - s.i * 0.07, z = -0.45, a = actors.find(q => q.id === s.id && q.on && q.puppet.now.y > -1900 && !hushed(q.cue.quiet, state.time)), cut = s.end && order.indexOf(s.end) < order.indexOf(KT.CUES[state.id].before || state.id); // an introduction stands before a scene
         s.amt += ((a ? 1 : 0) - s.amt) * 0.12;
         const pts = [], n = 60, sway = still ? 0 : Math.sin(t * 0.7 + s.i) * 0.02;
         const pegX = a ? anchor(a.puppet, 'head')[0] * 0.96 : s.peg; if (a) s.peg = pegX;

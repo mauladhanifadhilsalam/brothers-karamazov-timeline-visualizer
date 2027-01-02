@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Karamazov paper theatre</title>
-<meta name="description" content="Dostoevsky’s novel, played by paper puppets in a hundred and thirty-two scenes, in the order things happen. You need not have read it: everyone is introduced before their first scene.">
-<meta name="claude:search" content="An interactive paper theatre of the whole of The Brothers Karamazov, in the look of a black-and-white wood engraving. Jointed puppets on coloured strings act out 132 scenes step by step, in the order they happen. Everyone is introduced before their first scene, and a People page shows who is related to whom, so nobody needs to have read the novel. A thread chart shows who is in each scene, where the book tells it, and where the two sums of 3,000 roubles go. A page of ten questions sets Ivan’s case against God’s world beside what Zosima teaches and what Alyosha does. Readers can hide chapters they have not reached. A text in numbered steps follows each scene and says what happens and why; a card holds the rest and the quotations.">
+<meta name="description" content="Dostoevsky’s novel, played by paper puppets in a hundred and thirty-seven scenes, in the order things happen. You need not have read it: everyone is introduced before their first scene.">
+<meta name="claude:search" content="An interactive paper theatre of the whole of The Brothers Karamazov, in the look of a black-and-white wood engraving. Jointed puppets on coloured strings act out 137 scenes step by step, in the order they happen. Everyone is introduced before their first scene, and a People page shows who is related to whom, so nobody needs to have read the novel. A thread chart shows who is in each scene, where the book tells it, and where the two sums of 3,000 roubles go. A page of ten questions sets Ivan’s case against God’s world beside what Zosima teaches and what Alyosha does. Readers can hide chapters they have not reached. A text in numbered steps follows each scene and says what happens and why; a card holds the rest and the quotations.">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
 <style>
@@ -165,7 +165,7 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
   </nav>
 </header>
 <main id="stage" aria-label="The stage"><p id="wait">Setting the stage…</p><div id="tags" aria-hidden="true"></div>
-  <div id="bill"><div class="bill"><h2>The Brothers Karamazov</h2><hr><p>Dostoevsky’s novel, played by paper puppets in a hundred and thirty-two scenes, in the order things happen. You need not have read it: everyone is introduced before their first scene.</p>
+  <div id="bill"><div class="bill"><h2>The Brothers Karamazov</h2><hr><p>Dostoevsky’s novel, played by paper puppets in a hundred and thirty-seven scenes, in the order things happen. You need not have read it: everyone is introduced before their first scene.</p>
     <p id="from" hidden></p><button id="raise" class="solid" type="button">Raise the curtain</button><button id="begin" type="button" hidden>Start from the beginning</button>
     <p>Still reading it? Show <select class="upto" aria-label="How much of the novel to show"></select></p></div></div>
   <div id="notice" hidden><div class="bill"><p id="w-say" tabindex="-1"></p><button id="w-show" class="solid" type="button">Show them</button><button id="w-skip" type="button"></button></div></div>
@@ -193,7 +193,7 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
   <div class="chart"><div id="lanes"></div><div id="plot" role="slider" tabindex="0" aria-label="Scenes in the order they happen" aria-valuemin="1"></div></div>
   <div id="about"></div>
   <div class="notes">
-    <h3>The upper chart</h3><p>Each column is a scene, left to right in the order things happen. A bead means that person is there, and a cross ends the thread of someone who dies. Hollow beads are stories told inside the novel. Columns are evenly spaced, so the width says nothing about how long anything takes: twenty-eight years of family history get fourteen columns, and the three and a half days around the murder get eighty-one. The introductions are not on the chart. A death, or a secret, is marked only when you have been to the scene that tells it.</p>
+    <h3>The upper chart</h3><p>Each column is a scene, left to right in the order things happen. A bead means that person is there, and a cross ends the thread of someone who dies. Hollow beads are stories told inside the novel. Columns are evenly spaced, so the width says nothing about how long anything takes: twenty-eight years of family history get fifteen columns, and the three and a half days around the murder get eighty-five. The introductions are not on the chart. A death, or a secret, is marked only when you have been to the scene that tells it.</p>
     <h3>The lower chart</h3><p>The same columns, but the height shows where Dostoevsky tells the scene, from Book I at the top to the Epilogue at the bottom. If he told it in order, the marks would run straight down to the right. The gold dashes are the places where the book goes back in time.</p>
     <h3>The money</h3><p>Two different sums of 3,000 roubles drive the plot, and the town confuses them. Each gold line runs under the thread of whoever has the money, with a coin at each turn of its story.</p>
     <h3>What the text leaves open</h3><p>No year is given. The book says that the murder happened “thirteen years ago”, which suggests about 1866. Where the book gives no day or hour, the time is worked out from the order of events. Dmitri’s visit to Samsonov and his night at the forester’s are placed on Day 2 because Book VIII speaks of “two terrible days”; the chapter does not name them. Which scenes to include, and how to divide them, was an editorial choice.</p>
@@ -223,6 +223,7 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
 <script src="js/people-11.js"></script>
 <script src="js/people-12.js"></script>
 <script src="js/people-13.js"></script>
+<script src="js/people-14.js"></script>
 <script src="js/poses.js"></script>
 <script src="js/feet.js"></script>
 <script src="js/sets.js"></script>
@@ -244,6 +245,7 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
 <script src="js/sets-16.js"></script>
 <script src="js/sets-17.js"></script>
 <script src="js/sets-18.js"></script>
+<script src="js/sets-19.js"></script>
 <script src="js/blood.js"></script>
 <script src="js/cues.js"></script>
 <script src="js/cues-1.js"></script>
@@ -259,6 +261,7 @@ input[type="search"] { font: inherit; color: var(--ink); background: #1b1819; bo
 <script src="js/cues-11.js"></script>
 <script src="js/cues-12.js"></script>
 <script src="js/cues-13.js"></script>
+<script src="js/cues-14.js"></script>
 <script src="js/say.js"></script>
 <script src="js/say-1.js"></script>
 <script src="js/say-2.js"></script>

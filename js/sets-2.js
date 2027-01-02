@@ -33,14 +33,14 @@
 
   /* =====================================================================  Day 1  ===================================================================== */
   /* The elder's cell from its other side, facing "one huge ancient ikon of the Virgin" with the lamp before it (II.2) */
-  function ikonwall({ night = false } = {}) {
+  function ikonwall({ night = false, hour = 12, min = 0 } = {}) {
     const f = [];
     f.push(put(-6.4, FULL, p => {
       boards(p, -13, 0, 26, 12.4, { n: 17, tone: night ? 0.3 : 0.4, r: seeded(19) });
       if (!night) { p.g.save(); p.g.clip(poly([[7.6, 9.4], [4.9, 9.4], [-4.4, 0], [1.6, 0]])); const q = seeded(4); for (let i = 0; i < 17; i++) p.cut(rect(-13, i * 0.73, 26, 0.7), { tone: 0.75 + q() * 0.14, dir: (q() - 0.5) * 3 }); p.g.restore(); }
       icon(p, -1.75, 3.55, 3.5, 4.7); icon(p, -3.55, 5.0, 1.35, 1.8, { child: false }); icon(p, 2.2, 5.0, 1.35, 1.8, { child: false }); icon(p, -3.3, 7.1, 0.9, 1.2, { child: false }); icon(p, 2.4, 7.1, 0.9, 1.2, { child: false });
       picture(p, -6.8, 4.9, 1.7, 1.4, 1); picture(p, -6.6, 6.7, 1.3, 1.1, 0); // "engravings from the great Italian artists" and "the roughest Russian prints"
-      window_(p, night ? 4.6 : 5.2, 3.9, 2.2, 3.4, { night, panes: [2, 3] });
+      window_(p, night ? 4.6 : 5.2, 3.9, 2.2, 3.4, { night, panes: [2, 3] }); if (!night) KT.KIT.clock(p, -5.0, 6.5, hour, min, 0.72); // "a cheap little clock on the wall"
       if (night) { p.piece(rect(7.7, 0, 2.5, 5.7), { tone: 0.85, dir: 90, puff: 0.12, edge: 0.06 }); p.hole(rect(8.0, 0, 1.9, 5.4)); }
     }));
     if (night) f.push(put(-7.6, [6.6, -0.1, 5, 7], p => p.piece(rect(6.7, 0, 4.8, 6.8), { tone: 0.05, dir: 90 })));
@@ -53,7 +53,7 @@
       f.push(put(-4.2, [-1.4, 0, 3, 3.6], p => armchair(p, 0.1, 0, 1.08, 1, 0.5), { from: 'down' }));
     } else {
       f.push(put(-4.9, [-2.4, 0, 6.4, 3.6], p => sofa(p, -1.6, 0, 4.6, { tone: 0.34, h: 1.55 }), { from: 'down' }));
-      f.push(put(-4.6, [-8.6, 0, 5.4, 3], p => { for (const x of [-7.7, -6.5, -5.3, -4.1]) chair(p, x, 0.02, 1.1); }, { from: 'left' })); // "in a row along the opposite wall on four mahogany chairs" (II.2)
+      f.push(put(-4.6, [-8.6, 0, 5.4, 3], p => { for (const x of [-7.7, -6.5, -5.3, -4.1]) chair(p, x, 0.02, 1.1); }, { from: 'left' }), put(-4.62, [-10.9, 0, 1.8, 3], p => chair(p, -10.0, 0.02, 1.1), { from: 'left' })); // "in a row along the opposite wall on four mahogany chairs"; the monks "one at the door and the other at the window" (II.2)
       f.push(put(-4.6, [5, 0, 3.6, 3], p => { for (const x of [5.9, 7.35]) chair(p, x, 0.02, 1.1); }, { from: 'right' })); // by the window: "the only empty chair, near Father Païssy" (II.6)
     }
     f.push(beamTop(8.9, 0.45));

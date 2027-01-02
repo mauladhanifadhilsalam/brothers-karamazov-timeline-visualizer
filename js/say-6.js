@@ -56,9 +56,9 @@ Object.assign((window.KT.SAY ||= {}), {
   e3b: [
     [0, 'Alyosha is late for Ilyusha’s funeral. The dead boy’s school friends are waiting for him outside the house.'],
     [4.4, 'Kolya has not slept for four nights. He has to know: is your brother guilty or innocent?'],
-    [7.6, '“The valet killed him, my brother is innocent,” says Alyosha. An innocent victim! Kolya admires that so much that he “could envy him”.'],
+    [7.6, '“The valet killed him, my brother is innocent,” says Alyosha. He means Smerdyakov. An innocent victim! Kolya admires that so much that he “could envy him”.'],
     [14, 'Inside, the captain strews flowers over his son. He looks at nobody, not even at his wife.'],
-    [19.4, 'She begs for one white flower from the boy’s hand. “They are his flowers, not yours!” he cries.'],
+    [19.4, 'She begs for one white flower from the boy’s hand. “They are his flowers, not yours!” he cries. She took the boy’s toy cannon too, and he cannot forget it.'],
     [24.6, 'He will not share the boy with anyone, and he will not let them carry him out. He must lie by the big stone, where the two of them used to walk.'],
     [31.3, 'The old landlady is shocked. The churchyard is holy ground, and they will pray for him there. He gives in.'],
     [36.4, 'The boys stop, so that the mother can say goodbye. She trembles all over, and cannot say a word.'],

@@ -7,8 +7,8 @@
   /* The background, "from this second on"; two at once where there are two, "-" for silence. A scene that is not named here has none: a room is quiet.
      storm: driving snow. wind: snow, night, empty places. breeze: a late summer day. indoors: the winter wind outside the wall. candle, embers, stove, blaze: fire, by its size. rain. */
   const AMB = {
-    b1: 'breeze', b3: 'wind', b4: 'candle', b5: 'candle', b6: 'breeze', b9: 'breeze', b7: 'candle', b11: 'breeze; 3.8 candle', b10: 'candle; 26.8 rain', b12: 'breeze; 3 stove', b13: 'breeze',
-    d1p: 'breeze; 14 -; 35.6 breeze', d1q: 'breeze; 7.2 wind; 14.2 breeze; 16.6 candle; 35 -; 46.4 breeze', d1d: '-; 11 breeze', d1e: 'breeze; 36.6 -; 57.2 breeze', d1k: 'breeze; 14.6 -; 27.8 breeze; 57.6 wind; 64 breeze', d1l: 'breeze; 12.4 embers; 46 breeze', d1m: 'wind; 14.4 candle; 23 breeze', d1n: 'breeze', d1i: '-; 5.4 candle', d1j: 'wind',
+    b1: 'breeze', b3: 'wind', b4: 'candle', b5: 'candle', b6: 'breeze', b9: 'breeze', b9b: 'candle; 10.6 blaze; 44.2 candle', b7: 'candle', b11: 'breeze; 3.8 candle', b10: 'candle; 26.8 rain', b12: 'breeze; 3 stove', b13: 'breeze',
+    d1u: '-; 14 breeze; 20.6 -', d1p: 'breeze; 14 -; 35.6 breeze', d1q: 'breeze; 7.2 wind; 14.2 breeze; 16.6 candle; 35 -; 46.4 breeze', d1d: '-; 11 breeze', d1e: 'breeze; 36.6 -; 57.2 breeze', d1k: 'breeze; 14.6 -; 27.8 breeze; 57.6 wind; 64 breeze', d1l: 'breeze; 12.4 embers; 46 breeze', d1m: 'wind; 14.4 candle; 23 breeze', d1n: 'breeze', d1i: '-; 5.4 candle', d1j: 'wind',
     d2a: 'breeze; 9.6 -', d2c: 'breeze', d2d: 'candle', d2e: 'breeze', d2f: '-; 17 stove; 41.2 -', d2h: 'breeze', d2i: '-; 10.8 breeze; 30.4 -', d2p: '-; 7 breeze; 33 -', d2q: '-; 2.6 wind; 18.4 breeze; 37.6 -',
     d2qb: 'blaze; 27.4 -; 37.2 blaze; 48.2 -', d2qc: 'wind; 36 -; 44 wind; 47.4 -', d2qd: '-; 21.2 breeze; 40.8 -; 44.6 wind; 51.2 -', d2qe: 'wind; 21.2 -; 43.2 wind; 51.2 -',
     d2r: 'wind', d2s: 'breeze; 13 wind; 41.4 -', d2t: '-; 6 breeze; 21 wind', x4: 'embers', d2u: '-; 2.4 candle; 19 blaze; 27.4 candle', d2v: 'wind', d2w: 'wind', d2x: 'wind', d2j: 'candle; 18 -; 34.6 breeze', d2k: 'breeze; 23.6 -', d2y: 'candle',
@@ -25,13 +25,18 @@
   };
 
   /* Single noises: name@strength, then the seconds. "blow" and "lash" fall with the arm that comes down nearest to that second; "hit" is a blow exactly on it.
-     The sharp ones: shot (a pistol), pop (a toy cannon), blade (of the guillotine), lash (a whip), rod (strokes behind a door), glass, crash (a vase), slam (a door), iron (a prison door), sword, nail, tear (a letter, a coat), ring (a hand bell), clank (a pestle). */
+     The sharp ones: shot (a pistol), pop (a toy cannon), blade (of the guillotine), lash (a whip), rod (strokes behind a door), glass, crash (a vase), slam (a door), iron (a prison door), sword, nail, tear (a letter, a coat), ring (a hand bell), clank (a pestle), anvil (a smith at work), splash (water), chime (a small clock strikes). */
   const HIT = {
     b2: 'page@.7 10.4',
     b6: 'blow 1.95 2.6; blow@.8 6.6; rustle@.9 7.8',
     b7: 'sword@.8 17.34; sword@.4 19.2; slide@.6 9.6',
+    b9b: 'tap@.6 9.3; tear 10.3; anvil@.8 24.2 25.1 26 26.9; clank@.5 28.9 29.3; hit@.5 41.3 42.4; sweep@.45 52.95 53.55 54.15 54.75 55.35 55.95 56.55 57.15',
     b10: 'page@.5 9.4; thunder 36.6',
     b14: 'tap@.6 4.5 6.9; knock 12.8 13.3 13.75 13.95 14.15',
+    d1a: 'chime 19.95 20.3 20.66 21 21.36 21.7 22.06 22.4 22.76 23.1 23.46 23.8',
+    d1r: 'tap@.5 14.55 14.8; stir@.5 15 17.2; slam@.7 28.42; tear@.9 30.5; rod@.5 42.95 43.7 45.3',
+    d1s: 'splash@.8 32.2 33.5',
+    d1u: 'sword@.5 3.6; hit@.7 5.8; fall@.6 6.15',
     d1q: 'stir@.5 23.4',
     d1d: 'blow@.6 9.45 9.95 10.45; blow@.9 16.85; fall@.7 17.2',
     d1e: 'blow 24.1; fall@.9 37.05',
@@ -45,7 +50,7 @@
     d2qb: 'nail@.8 1 1.9 2.8; shot 33.9',
     d2qc: 'hit@.5 32.45',
     d2qd: 'stir@.5 22.5; open@.6 31; slide 40.9; blade 41.7',
-    d2qe: 'lash@.45 10.7 11.9; lash@.5 12.9; lash@.55 13.7 14.38; lash@.6 14.96 15.46; lash@.85 26.4 29.2; lash 31.6; open@.6 45.5; lash@.5 47.2',
+    d2qe: 'lash@.6 10.7 11.9; lash@.65 12.9; lash@.7 13.7 14.38; lash@.8 14.96 15.46; lash@.9 26.4 29.2; lash 31.6; open@.6 45.5; lash@.7 47.2',
     d2qf: 'rod@.45 17; rod@.5 18.1; rod@.55 19; rod@.6 19.8 20.5; rod@.65 21.1 21.6; rod@.7 22; stir@.9 37.8; stir@.7 41.5', // "for a minute, for five minutes, more often and more savagely" (V.4)
     d2r: 'slam@.55 7.6', // they lock her in
     d2s: 'tap@.6 2.56',
@@ -70,7 +75,7 @@
     d3h: 'shut@.7 0.4; clank@.5 9.55; knock@.9 39 39.6 40.05 40.3 40.55',
     d3i: 'blow 17.4; clank@.6 20.72',
     d3k: 'shut@.7 0.25; rustle@.5 29.05',
-    d3l: 'lash@.3 1.65 8.5 23; hit@.35 35.16 36.6; page@.5 55.4',
+    d3l: 'lash@.5 1.65 8.5 23; hit@.35 35.16 36.6; page@.5 55.4',
     d3n: 'stir@.4 12.5',
     m1: 'blow@.4 38.6; shut@.8 70.65',
     m3: 'rustle@.5 40.2; knock@.6 47.1 47.45 47.8; page@.5 66.8',
@@ -106,14 +111,14 @@
     e3b: 'bell 44.6; bell@.8 50.8; bell@.6 57; tap 38.9 82.8; tap@.6 63; shut@.8 76.3; tap@.5 86.2 87.6',
     e3c: 'rustle@.7 8.6; tap@.6 13.75',
     e4: 'stir@.6 56.2 72',
-    f2: 'lash@.3 14.1; rustle@.6 66.9',
+    f2: 'lash@.5 14.1; rustle@.6 66.9',
     f3: 'page@.6 22.5 74.5',
     f4: 'page@.6 14.6',
     f5: 'tap@.5 4.05; slide@.7 8.6; rustle@.4 26.2; tap@.6 38',
   };
 
   /* ---------- read from the cues ---------- */
-  const DOOR = /door|gate$|leaf[AB]|^leaf[LR]|case[LR]$|pane|sash|shut|cover$|roomD$/, DRAPE = /cur[LR]$|port[LR]$|^cdrape|^vheav/, AIR = /sky|dawn|morning|day$|glow|sun|moon|light|night|dark|void|black|fog|mist|smoke|star|ray|beam|cloud|breath|floor|ember|flame|glory|bits/;
+  const DOOR = /door|gate$|leaf[AB]|^leaf[LR]|case[LR]$|pane|sash|shut|cover$|roomD$/, DRAPE = /cur[LRAB]$|port[LR]$|^cdrape|^vheav/, AIR = /sky|dawn|morning|day$|glow|sun|moon|light|night|dark|void|black|fog|mist|smoke|star|ray|beam|cloud|breath|floor|ember|flame|glory|bits/;
   const SHEETS = /^(notes|letter|paper|envelope|form|wire|issue|open|cards?|packB?|own|note|sheet|sheetsB|gospel|bigBook|volume|accounts|pamphlet|packet|steno|parcel|roll|fold)$/;
   const of = (o, k) => o[k] || 0, ARMS = ['armF', 'foreF', 'armB', 'foreB'], rigs = {}, rig = who => rigs[who = who.split('#')[0]] ??= KT.CAST?.[who]?.().rig || 'coat';
 
@@ -216,7 +221,7 @@
 
   /* Who is heard. Not a wall of noise: the ear is to follow the one who matters.
      Of several people who walk at the same time the foremost is heard clearly, and the next ones more and more faintly. Five or more are the soft shuffle of many sheets, with two or three pairs of feet in it. Of the small noises that come together the louder ones are kept, and round a sharp noise everything else holds its breath. */
-  const NEXT = [1, 0.58, 0.36, 0.23], MANY = [0.8, 0.38, 0.23], CLEAR = { shot: [0.5, 2.4], blade: [0.7, 1.6], pop: [0.3, 0.9], slam: [0.3, 0.9], glass: [0.3, 0.8], crash: [0.3, 0.7], iron: [0.3, 0.8], lash: [0.25, 0.3], thunder: [0.2, 1.2], sword: [0.2, 0.5], tear: [0.15, 0.5] }; // seconds before it and after it
+  const NEXT = [1, 0.58, 0.36, 0.23], MANY = [0.8, 0.38, 0.23], CLEAR = { shot: [0.5, 2.4], blade: [0.7, 1.6], pop: [0.3, 0.9], slam: [0.3, 0.9], glass: [0.3, 0.8], crash: [0.3, 0.7], iron: [0.3, 0.8], lash: [0.35, 0.4], rod: [0.15, 0.25], thunder: [0.2, 1.2], sword: [0.2, 0.5], tear: [0.15, 0.5], anvil: [0.15, 0.4], splash: [0.3, 0.8] }; // seconds before it and after it
   const ROOM = { fall: 0.4, shut: 0.6, open: 0.8, haul: 2, page: 0.6, slide: 1, tap: 0.4, rustle: 0.5, brush: 0 }, RANK = { fall: 7, haul: 6, shut: 5, open: 4, page: 3, slide: 2, tap: 2, rustle: 1, brush: 0 };
   const shelf = (list = []) => { // noises, kept by their second, so that one need not look at all of them to know how many are less than w seconds away
     const B = new Map(), put = e => { const k = Math.floor(e.t); if (B.has(k)) B.get(k).push(e); else B.set(k, [e]); }; list.forEach(put);

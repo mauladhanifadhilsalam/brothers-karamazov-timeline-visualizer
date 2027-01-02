@@ -271,7 +271,7 @@
   /* Three feet stand while the other three go forward: the first and the last of one side, and the middle one of the other. As soon as three of them are left behind by FAR, they are put down again where the body will be in a moment. So it finds its feet on every way, also when it turns, and on somebody's coat (pin) as on the ground. If it only rocks, they are put down anew now and then. Its legs are of one piece: they turn on the body, and are drawn out or in a little. When they are curled up, the pose has them. */
   const SIX = { armF: 0, armB: 0, skU: 0, thF: 1, thB: 1, shF: 1 }, FAR = 0.13, REPOSE = 0.55;
   function crawls(c) {
-    const d = KT.CAST[c.who.split('#')[0]]?.(); if (d?.rig !== 'beast' || !d.parts.armF.tip) return null; const K = c.play, pins = c.pin, sizes = Object.fromEntries((cueOf(c)?.cast || []).map(a => [a.who, a.size ?? 1.2]));
+    const d = KT.CAST[c.who.split('#')[0]]?.(); if (d?.rig !== 'beast' || !d.parts.armF?.tip) return null; const K = c.play, pins = c.pin, sizes = Object.fromEntries((cueOf(c)?.cast || []).map(a => [a.who, a.size ?? 1.2]));
     const at = reader(K);
     const legs = Object.keys(SIX).map(j => { const p = d.parts[j], [x, y] = p.at.map(v => v / 100), [a, b] = p.tip.map(v => v / 100), r = RAD * REST[j]; return { j, x, y, long: hypot(a, b), way: atan2(b, a), rest: [x + a * cos(r) - b * sin(r), y + a * sin(r) + b * cos(r)], set: SIX[j] }; }), big = legs[0].long / 0.71; // big: against the one that is drawn in its own size
     const frame = t => { // the middle of its body, which way that is turned, and what it sits on
